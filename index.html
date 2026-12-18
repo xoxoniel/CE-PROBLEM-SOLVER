@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CE 410 Hydraulics Hub — Rayniel B. Macatangay</title>
+  <title>Rayniel B. Macatangay — Civil Engineering Problem Solver Hub</title>
   <style>
     :root {
       --navy: #081529;
-      --navy-header: #0b192c;
+      --navy-bar: #0b192c;
       --navy-pill: #13233b;
       --navy-border: #2a3f5f;
       --yellow: #facc15;
@@ -31,19 +31,23 @@
       color: var(--text);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
 
-    /* Header & Pill Navigation */
+    /* ===== HEADER & TAB PILLS ===== */
     .site-header {
       background-color: var(--navy);
       color: #ffffff;
       border-bottom: 4px solid var(--yellow);
-      padding: 22px 24px 24px;
+      padding: 20px 24px 22px;
     }
 
     .header-inner, .container, .site-footer {
       max-width: 1120px;
       margin: 0 auto;
+      width: 100%;
     }
 
     .brand-row {
@@ -66,14 +70,14 @@
     }
 
     .brand-text h1 {
-      font-size: 1.65rem;
+      font-size: 1.6rem;
       font-weight: 800;
       line-height: 1.25;
       color: #ffffff;
     }
 
     .brand-text p {
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       color: #cbd5e1;
       margin-top: 3px;
     }
@@ -84,9 +88,8 @@
       gap: 10px;
     }
 
-    .nav-btn {
-      display: inline-block;
-      text-decoration: none;
+    .nav-tab {
+      font-family: inherit;
       background-color: var(--navy-pill);
       color: #ffffff;
       border: 1px solid var(--navy-border);
@@ -94,27 +97,30 @@
       border-radius: 10px;
       font-size: 0.93rem;
       font-weight: 600;
+      cursor: pointer;
       transition: background-color 0.2s, color 0.2s, border-color 0.2s;
     }
 
-    .nav-btn:hover { border-color: var(--yellow); }
+    .nav-tab:hover { border-color: var(--yellow); }
 
-    .nav-btn.active {
+    .nav-tab.active {
       background-color: var(--yellow);
       color: var(--navy);
       border-color: var(--yellow);
     }
 
-    /* Main Layout */
+    /* ===== MAIN & CARDS ===== */
     .container {
+      flex: 1;
       margin: 28px auto 48px;
       padding: 0 24px;
+    }
+
+    .tab-panel {
       display: flex;
       flex-direction: column;
       gap: 24px;
     }
-
-    section[id] { scroll-margin-top: 24px; }
 
     .card {
       background-color: var(--card);
@@ -122,6 +128,10 @@
       border-radius: 16px;
       padding: 28px;
       box-shadow: 0 2px 12px rgba(8, 21, 41, 0.05);
+    }
+
+    .hero-card {
+      border-left: 6px solid var(--navy-bar);
     }
 
     .pill-tag {
@@ -152,6 +162,7 @@
     }
 
     .muted { color: var(--muted); font-size: 0.95rem; }
+    .prose p + p { margin-top: 12px; }
 
     .section-head {
       display: flex;
@@ -162,64 +173,23 @@
       margin-bottom: 6px;
     }
 
-    /* Buttons */
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 16px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      text-decoration: none;
-      font-family: inherit;
-      font-weight: 600;
-      font-size: 0.9rem;
-      padding: 10px 18px;
-      border-radius: 8px;
-      border: 1.5px solid var(--navy);
-      cursor: pointer;
-      transition: background-color 0.2s, color 0.2s, border-color 0.2s;
-    }
-
-    .btn-primary { background-color: var(--navy); color: #ffffff; }
-    .btn-primary:hover { background-color: var(--yellow); color: var(--navy); border-color: var(--yellow); }
-
-    .btn-outline { background-color: #ffffff; color: var(--navy); }
-    .btn-outline:hover { background-color: var(--navy); color: #ffffff; }
-
-    .btn-small { padding: 7px 14px; font-size: 0.85rem; }
-    .btn-disabled, .btn:disabled {
-      background-color: var(--border-light);
-      color: var(--muted);
-      border-color: var(--border);
-      cursor: not-allowed;
-    }
-
-    /* Home Section with Profile Photo */
-    .home-grid {
+    /* ===== HOME TWO-COLUMN LAYOUT ===== */
+    .two-col {
       display: grid;
-      grid-template-columns: 320px 1fr;
+      grid-template-columns: 1fr 1fr;
       gap: 24px;
       align-items: stretch;
     }
 
-    .profile-card {
-      text-align: center;
+    .avatar-wrap {
       display: flex;
-      flex-direction: column;
-      align-items: center;
       justify-content: center;
-      border-top: 5px solid var(--yellow);
+      margin: 14px 0 18px;
     }
 
     .avatar-ring {
-      width: 170px;
-      height: 170px;
+      width: 175px;
+      height: 175px;
       border-radius: 50%;
       border: 5px solid var(--yellow);
       background-color: #ffffff;
@@ -228,7 +198,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 12px 0 16px;
     }
 
     .avatar-ring img {
@@ -248,28 +217,16 @@
       justify-content: center;
     }
 
-    .profile-name {
-      font-size: 1.25rem;
-      font-weight: 800;
+    .profile-meta {
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.9rem;
       color: var(--navy);
-      margin-bottom: 4px;
-    }
-
-    .profile-sub {
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--muted);
-    }
-
-    .hero-card {
-      border-left: 6px solid var(--navy);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      margin-bottom: 14px;
     }
 
     .guide-list {
-      margin-top: 14px;
+      margin-top: 10px;
       padding-left: 20px;
       color: var(--muted);
       font-size: 0.94rem;
@@ -278,12 +235,62 @@
     .guide-list li { margin-bottom: 8px; }
     .guide-list strong { color: var(--navy); }
 
-    /* Hydraulics Folders */
+    /* ===== BUTTONS ===== */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 16px 0 22px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: 1.5px solid var(--navy);
+      cursor: pointer;
+      transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+    }
+
+    .btn-primary { background-color: var(--navy); color: #ffffff; }
+    .btn-primary:hover { background-color: var(--yellow); color: var(--navy); border-color: var(--yellow); }
+
+    .btn-outline { background-color: #ffffff; color: var(--navy); }
+    .btn-outline:hover { background-color: var(--navy); color: #ffffff; }
+
+    .btn-fb { background-color: #1877f2; border-color: #1877f2; color: #ffffff; }
+    .btn-fb:hover { background-color: #145dbf; border-color: #145dbf; }
+
+    .btn-ig { background-color: #c13584; border-color: #c13584; color: #ffffff; }
+    .btn-ig:hover { background-color: #9e266b; border-color: #9e266b; }
+
+    .btn-small { padding: 7px 14px; font-size: 0.85rem; }
+    .btn-full { width: 100%; }
+
+    .btn-disabled, .btn:disabled {
+      background-color: var(--border-light);
+      color: var(--muted);
+      border-color: var(--border);
+      cursor: not-allowed;
+    }
+
+    /* ===== FOLDERS (SUBJECTS & MODULES) ===== */
     .folder-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 18px;
-      margin-top: 24px;
+      margin-top: 22px;
+    }
+
+    .folder-grid-2 {
+      grid-template-columns: repeat(2, 1fr);
     }
 
     .folder-card {
@@ -336,50 +343,53 @@
       margin-bottom: 10px;
     }
 
-    .folder-meta {
+    .badge-dark {
       font-size: 0.72rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       background-color: var(--navy);
       color: var(--yellow);
-      padding: 3px 8px;
+      padding: 3px 9px;
       border-radius: 6px;
+      white-space: nowrap;
     }
 
-    .folder-title {
-      font-size: 1.08rem;
-      font-weight: 800;
-      color: var(--navy);
-    }
-
-    .folder-desc {
-      font-size: 0.85rem;
+    .badge-muted {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      background-color: var(--border-light);
       color: var(--muted);
-      margin-top: 4px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
     }
+
+    .folder-title { font-size: 1.08rem; font-weight: 800; color: var(--navy); }
+    .folder-desc { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
 
     .folder-panel {
       margin-top: 20px;
-      padding: 20px 22px;
+      padding: 22px;
       border-radius: 12px;
       background-color: var(--card-alt);
       border: 1px solid var(--border);
       border-left: 5px solid var(--yellow);
     }
 
-    .folder-panel-header {
+    .folder-panel-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .code-inline {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       background-color: #ffffff;
       border: 1px solid var(--border-light);
       color: var(--navy);
@@ -387,13 +397,51 @@
       border-radius: 5px;
     }
 
-    /* Filters & Search */
+    /* ===== SOLVER CARDS ===== */
+    .solver-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .solver-card {
+      background-color: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .solver-card.alt { background-color: var(--card-alt); }
+
+    .solver-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .solver-specs {
+      margin-top: 8px;
+      padding-left: 18px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .solver-specs li { margin-bottom: 4px; }
+
+    /* ===== FILTERS & SEARCH ===== */
     .filter-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 10px;
-      margin: 16px 0 18px;
+      margin: 14px 0 18px;
     }
 
     .search-input {
@@ -408,11 +456,7 @@
       border-radius: 8px;
     }
 
-    .search-input:focus {
-      outline: 2px solid var(--yellow);
-      border-color: var(--navy);
-    }
-
+    .search-input:focus { outline: 2px solid var(--yellow); border-color: var(--navy); }
     .filter-group { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .filter-btn {
@@ -435,7 +479,7 @@
       border-color: var(--navy);
     }
 
-    /* Formula Sheets */
+    /* ===== FORMULA SHEETS ===== */
     .formula-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -476,42 +520,33 @@
 
     .formula-note { font-size: 0.87rem; color: var(--muted); }
 
-    .empty-state {
-      text-align: center;
-      padding: 22px;
-      color: var(--muted);
-      background-color: var(--card-alt);
-      border: 1px dashed var(--border);
-      border-radius: 12px;
-    }
-
-    /* Modules & YouTube Links */
-    .modules-layout {
+    /* ===== LESSONS & YOUTUBE VIDEOS ===== */
+    .lesson-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 16px;
-      margin: 16px 0 24px;
+      margin-top: 12px;
     }
 
-    .module-box {
-      background-color: var(--card-alt);
+    .lesson-card {
+      background-color: #ffffff;
       border: 1px solid var(--border);
       border-top: 4px solid var(--navy);
       border-radius: 12px;
       padding: 18px;
     }
 
-    .module-box p { font-size: 0.9rem; color: var(--muted); margin-top: 4px; }
+    .lesson-card p { font-size: 0.89rem; color: var(--muted); margin-top: 4px; }
 
     .video-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 16px;
-      margin-top: 12px;
+      margin-top: 10px;
     }
 
     .video-card {
-      background-color: var(--card-alt);
+      background-color: #ffffff;
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 18px;
@@ -536,585 +571,691 @@
 
     .video-card p { font-size: 0.88rem; color: var(--muted); }
 
-    /* Personal Information */
-    .info-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      margin-top: 16px;
-    }
-
-    .info-item {
-      background-color: var(--card-alt);
-      border: 1px solid var(--border-light);
-      border-radius: 12px;
-      padding: 16px;
-    }
-
-    .info-label {
-      font-size: 0.75rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+    .empty-state {
+      text-align: center;
+      padding: 24px;
       color: var(--muted);
-      margin-bottom: 4px;
+      background-color: #ffffff;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      margin-top: 12px;
     }
 
-    .info-value {
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: var(--navy);
-      word-break: break-word;
-    }
-
-    .info-value a { color: var(--navy); text-decoration: none; border-bottom: 2px solid var(--yellow); }
-    .info-value a:hover { background-color: var(--yellow-soft); }
-
-    /* Footer */
+    /* ===== FOOTER ===== */
     .site-footer {
       text-align: center;
       color: var(--muted);
       font-size: 0.88rem;
-      padding: 20px 24px 36px;
+      padding: 20px 24px 32px;
       border-top: 1px solid var(--border);
     }
 
-    .site-footer p + p { margin-top: 4px; }
-    .back-top { display: inline-block; margin-top: 10px; color: var(--navy); font-weight: 700; text-decoration: none; }
-    .back-top:hover { text-decoration: underline; }
-
-    /* Responsive */
-    @media (max-width: 960px) {
-      .home-grid { grid-template-columns: 1fr; }
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 920px) {
+      .two-col, .formula-grid, .lesson-grid { grid-template-columns: 1fr; }
       .folder-grid { grid-template-columns: repeat(2, 1fr); }
-      .modules-layout, .info-grid { grid-template-columns: repeat(2, 1fr); }
+      .solver-grid { grid-template-columns: 1fr; }
     }
 
-    @media (max-width: 680px) {
-      .folder-grid, .formula-grid, .video-grid, .modules-layout, .info-grid { grid-template-columns: 1fr; }
+    @media (max-width: 640px) {
+      .folder-grid, .folder-grid-2, .video-grid { grid-template-columns: 1fr; }
       .card { padding: 20px; }
       .brand-text h1 { font-size: 1.32rem; }
+      .nav-tab { padding: 9px 14px; font-size: 0.86rem; }
     }
 
-    /* Print */
+    /* ===== PRINT ===== */
     @media print {
       body { background-color: #ffffff; }
       .site-header { background: #ffffff; color: #000000; border-bottom: 2px solid #000000; padding: 0 0 12px; }
       .brand-badge { border: 1px solid #000000; }
       .brand-text h1, .brand-text p { color: #000000; }
-      .nav-pills, .filter-bar, .no-print, .back-top { display: none !important; }
-      .container { margin: 16px auto; padding: 0; gap: 16px; }
+      .nav-pills, .filter-bar, .no-print { display: none !important; }
+      .container { margin: 16px auto; padding: 0; }
       .card { box-shadow: none; border: 1px solid #94a3b8; padding: 16px; break-inside: avoid; }
     }
   </style>
 </head>
-<body id="top">
+<body>
 
+  <!-- ===== HEADER & TAB NAVIGATION ===== -->
   <header class="site-header">
     <div class="header-inner">
       <div class="brand-row">
         <div class="brand-badge">RBM</div>
         <div class="brand-text">
-          <h1>Civil Engineering Hydraulics Problem Solver Hub</h1>
-          <p>Hydraulics Folders, Printable Formula Sheets &amp; Video Modules • CE 410 • BSCE-3105</p>
+          <h1>Civil Engineering Problem Solver Hub</h1>
+          <p>Structured Subject Folders, Formula Sheets, Modules &amp; Interactive Problem Solvers</p>
         </div>
       </div>
 
-      <nav class="nav-pills" aria-label="Main navigation">
-        <a href="#home" class="nav-btn active">Home</a>
-        <a href="#folders" class="nav-btn">Hydraulics Folders</a>
-        <a href="#formulas" class="nav-btn">Formula Sheets</a>
-        <a href="#modules" class="nav-btn">Modules &amp; YouTube Links</a>
-        <a href="#personal-info" class="nav-btn">Personal Info</a>
+      <nav class="nav-pills" role="tablist" aria-label="Main navigation tabs">
+        <button type="button" class="nav-tab active" data-tab="home" role="tab" aria-selected="true">Home</button>
+        <button type="button" class="nav-tab" data-tab="subjects" role="tab" aria-selected="false">Subjects</button>
+        <button type="button" class="nav-tab" data-tab="formulas" role="tab" aria-selected="false">Formula Sheets</button>
+        <button type="button" class="nav-tab" data-tab="modules" role="tab" aria-selected="false">Modules</button>
+        <button type="button" class="nav-tab" data-tab="solvers" role="tab" aria-selected="false">Interactive Problem Solvers</button>
       </nav>
     </div>
   </header>
 
   <main class="container">
 
-    <section id="home" class="home-grid">
-      <article class="card profile-card">
-        <span class="pill-tag">Student Profile</span>
-        <div class="avatar-ring">
-          <!-- Upload your portrait image to the root of this repo named: profile.jpg -->
-          <img id="profile-img" src="profile.jpg" alt="Portrait of Rayniel B. Macatangay" />
-          <div id="profile-fallback" class="avatar-fallback" hidden>
-            <svg width="80" height="80" viewBox="0 0 24 24" fill="none" role="img" aria-label="Profile silhouette">
-              <circle cx="12" cy="8" r="4" fill="#facc15" />
-              <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" fill="#facc15" />
-            </svg>
-          </div>
-        </div>
-        <h2 class="profile-name">Rayniel B. Macatangay</h2>
-        <p class="profile-sub">3rd Year BS Civil Engineering</p>
-        <p class="profile-sub">Batangas State University • BSCE-3105</p>
-        <div class="btn-row no-print" style="justify-content: center;">
-          <a href="https://github.com/xoxoniel" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-small">GitHub</a>
-          <a href="https://github.com/xoxoniel/CE-PROBLEM-SOLVER" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-small">Repository</a>
-        </div>
+    <!-- ==================== TAB 1: HOME ==================== -->
+    <section id="tab-home" class="tab-panel" role="tabpanel">
+      <article class="card hero-card">
+        <span class="pill-tag">About the Student</span>
+        <h2>Welcome to Rayniel B. Macatangay — Civil Engineering Problem Solver Hub</h2>
+        <p class="muted">
+          BSCE-3105 • Hydraulics (CE 410) interactive problem solvers, printable SI-unit
+          formula sheets, and organized study modules for Batangas State University — The
+          National Engineering University.
+        </p>
       </article>
 
-      <article class="card hero-card">
-        <div>
-          <span class="pill-tag">Welcome</span>
-          <h2>Welcome to My CE 410 Hydraulics Hub</h2>
+      <div class="two-col">
+        <article class="card prose">
+          <span class="pill-tag">Student Profile</span>
+          <h2>Rayniel B. Macatangay</h2>
+
+          <div class="avatar-wrap">
+            <div class="avatar-ring">
+              <img id="profile-img" src="profile.jpg" alt="Portrait of Rayniel B. Macatangay" />
+              <div id="profile-fallback" class="avatar-fallback" hidden>
+                <svg width="80" height="80" viewBox="0 0 24 24" fill="none" role="img" aria-label="Profile icon">
+                  <circle cx="12" cy="8" r="4" fill="#facc15" />
+                  <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" fill="#facc15" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <p class="profile-meta">3rd Year BS Civil Engineering • BSCE-3105 • SR Code: 24-08199</p>
+
           <p class="muted">
-            A centralized civil engineering workspace built for CE 410 featuring organized
-            <strong>Hydraulics</strong> folders for my problem solvers, searchable SI-unit
-            formula sheets, curated YouTube video walkthroughs, and study references to
-            verify manual calculations step by step.
+            I am <strong>Rayniel B. Macatangay</strong>, a third-year Bachelor of Science in Civil
+            Engineering student in section <strong>BSCE-3105</strong> at Batangas State University —
+            The National Engineering University.
+          </p>
+          <p class="muted">
+            This hub centers on <strong>Hydraulics (CE 410)</strong>, covering fluid properties,
+            hydrostatic pressure and forces on submerged surfaces, buoyancy, continuity,
+            Bernoulli's and the general energy equation, Darcy–Weisbach pipe friction losses,
+            orifices, weirs, and Manning's open-channel flow.
+          </p>
+          <p class="muted">
+            Every interactive solver pairs SI-unit inputs with live step-by-step intermediate
+            solutions and SVG diagrams so manual calculations can be verified clearly. This hub is
+            an ongoing project, with additional subjects and problem solvers being added over time.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="pill-tag">Connect &amp; Socials</span>
+          <h2>Social Media &amp; Project Links</h2>
+          <p class="muted">
+            Connect with me on social media or view the source repository for this project:
           </p>
 
+          <div class="btn-row">
+            <a href="https://www.facebook.com/renren.macatangay.13" target="_blank" rel="noopener noreferrer" class="btn btn-fb">Facebook</a>
+            <a href="https://www.instagram.com/xoxonieel/" target="_blank" rel="noopener noreferrer" class="btn btn-ig">Instagram</a>
+            <a href="https://github.com/xoxoniel" target="_blank" rel="noopener noreferrer" class="btn btn-primary">GitHub Profile</a>
+            <a href="https://github.com/xoxoniel/CE-PROBLEM-SOLVER" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Source Repository</a>
+          </div>
+
+          <h3>Quick Hub Guide</h3>
           <ul class="guide-list">
-            <li><strong>Hydraulics Folders:</strong> Click any folder below to inspect problem solver files, assigned IDs, and links.</li>
-            <li><strong>Formula Sheets:</strong> Filter core Hydraulics equations by topic or search keywords, then print or save as a PDF.</li>
-            <li><strong>Modules &amp; YouTube Links:</strong> Review study steps and open verified video tutorials covering hydrostatics, Bernoulli, pipe flow, and open channels.</li>
-            <li><strong>Personal Info:</strong> View my complete academic details and repository links at the bottom of the page.</li>
+            <li><strong>Subjects:</strong> Open folders for Hydraulics (CE 410) and upcoming subjects to access each subject's interactive problems.</li>
+            <li><strong>Formula Sheets:</strong> Search or filter Hydraulics equations by topic, then print or save as a clean PDF.</li>
+            <li><strong>Modules:</strong> Browse the Lessons folder and YouTube Links folder for guided study references.</li>
+            <li><strong>Interactive Problem Solvers:</strong> View every created interactive calculator together in one place.</li>
           </ul>
-        </div>
-
-        <div class="btn-row no-print">
-          <a href="#folders" class="btn btn-primary">Open Hydraulics Folders</a>
-          <a href="#formulas" class="btn btn-outline">Browse Formula Sheets</a>
-          <a href="#modules" class="btn btn-outline">Watch Video Guides</a>
-        </div>
-      </article>
-    </section>
-
-    <section id="folders" class="card">
-      <span class="pill-tag">Problem Solvers &amp; Files</span>
-      <h2>Hydraulics Folders</h2>
-      <p class="muted">
-        Select any <strong>Hydraulics</strong> folder below to preview its contents, solver identifier, and file path.
-      </p>
-
-      <div class="folder-grid" role="tablist" aria-label="Hydraulics Folders">
-        <button type="button" class="folder-card active" data-folder="p1" role="tab" aria-selected="true">
-          <div class="folder-icon-row">
-            <svg width="34" height="28" viewBox="0 0 24 20" fill="none" aria-hidden="true">
-              <path d="M1 3C1 1.9 1.9 1 3 1H9L11 3.5H21C22.1 3.5 23 4.4 23 5.5V17C23 18.1 22.1 19 21 19H3C1.9 19 1 18.1 1 17V3Z" fill="#081529"/>
-              <rect x="3" y="6" width="18" height="10" rx="1.5" fill="#facc15" opacity="0.22"/>
-            </svg>
-            <span class="folder-meta">P1</span>
-          </div>
-          <div class="folder-title">Hydraulics</div>
-          <p class="folder-desc">Folder 01 • Interactive Problem P1</p>
-        </button>
-
-        <button type="button" class="folder-card" data-folder="p2" role="tab" aria-selected="false">
-          <div class="folder-icon-row">
-            <svg width="34" height="28" viewBox="0 0 24 20" fill="none" aria-hidden="true">
-              <path d="M1 3C1 1.9 1.9 1 3 1H9L11 3.5H21C22.1 3.5 23 4.4 23 5.5V17C23 18.1 22.1 19 21 19H3C1.9 19 1 18.1 1 17V3Z" fill="#081529"/>
-              <rect x="3" y="6" width="18" height="10" rx="1.5" fill="#facc15" opacity="0.22"/>
-            </svg>
-            <span class="folder-meta">P2</span>
-          </div>
-          <div class="folder-title">Hydraulics</div>
-          <p class="folder-desc">Folder 02 • Interactive Problem P2</p>
-        </button>
-
-        <button type="button" class="folder-card" data-folder="p3" role="tab" aria-selected="false">
-          <div class="folder-icon-row">
-            <svg width="34" height="28" viewBox="0 0 24 20" fill="none" aria-hidden="true">
-              <path d="M1 3C1 1.9 1.9 1 3 1H9L11 3.5H21C22.1 3.5 23 4.4 23 5.5V17C23 18.1 22.1 19 21 19H3C1.9 19 1 18.1 1 17V3Z" fill="#081529"/>
-              <rect x="3" y="6" width="18" height="10" rx="1.5" fill="#facc15" opacity="0.22"/>
-            </svg>
-            <span class="folder-meta">P3</span>
-          </div>
-          <div class="folder-title">Hydraulics</div>
-          <p class="folder-desc">Folder 03 • Interactive Problem P3</p>
-        </button>
-
-        <button type="button" class="folder-card" data-folder="refs" role="tab" aria-selected="false">
-          <div class="folder-icon-row">
-            <svg width="34" height="28" viewBox="0 0 24 20" fill="none" aria-hidden="true">
-              <path d="M1 3C1 1.9 1.9 1 3 1H9L11 3.5H21C22.1 3.5 23 4.4 23 5.5V17C23 18.1 22.1 19 21 19H3C1.9 19 1 18.1 1 17V3Z" fill="#081529"/>
-              <rect x="3" y="6" width="18" height="10" rx="1.5" fill="#facc15" opacity="0.22"/>
-            </svg>
-            <span class="folder-meta">Files</span>
-          </div>
-          <div class="folder-title">Hydraulics</div>
-          <p class="folder-desc">Folder 04 • Modules, Notes &amp; Formulas</p>
-        </button>
-      </div>
-
-      <div id="folder-panel-p1" class="folder-panel" role="tabpanel">
-        <div class="folder-panel-header">
-          <h3>Hydraulics — Folder 01 (Problem P1)</h3>
-          <span class="folder-meta">ID: P1</span>
-        </div>
-        <p class="muted">
-          Standalone HTML interactive calculator for <strong>Problem P1</strong> with live SI-unit inputs,
-          intermediate steps, validation, and dynamic SVG diagrams.
-          Expected file: <span class="code-inline">3105-hydraulics-p1-macatangay.html</span>
-        </p>
-        <div class="btn-row no-print">
-          <!-- When uploaded, replace button with: <a href="3105-hydraulics-p1-macatangay.html" class="btn btn-primary btn-small">Open P1 Solver</a> -->
-          <button type="button" class="btn btn-disabled btn-small" disabled>Solver Coming Soon</button>
-          <a href="#modules" class="btn btn-outline btn-small">Related Video Guides</a>
-        </div>
-      </div>
-
-      <div id="folder-panel-p2" class="folder-panel" role="tabpanel" hidden>
-        <div class="folder-panel-header">
-          <h3>Hydraulics — Folder 02 (Problem P2)</h3>
-          <span class="folder-meta">ID: P2</span>
-        </div>
-        <p class="muted">
-          Standalone HTML interactive calculator for <strong>Problem P2</strong> with live SI-unit inputs,
-          intermediate steps, validation, and dynamic SVG diagrams.
-          Expected file: <span class="code-inline">3105-hydraulics-p2-macatangay.html</span>
-        </p>
-        <div class="btn-row no-print">
-          <!-- When uploaded, replace button with: <a href="3105-hydraulics-p2-macatangay.html" class="btn btn-primary btn-small">Open P2 Solver</a> -->
-          <button type="button" class="btn btn-disabled btn-small" disabled>Solver Coming Soon</button>
-          <a href="#formulas" class="btn btn-outline btn-small">Open Formula Sheets</a>
-        </div>
-      </div>
-
-      <div id="folder-panel-p3" class="folder-panel" role="tabpanel" hidden>
-        <div class="folder-panel-header">
-          <h3>Hydraulics — Folder 03 (Problem P3)</h3>
-          <span class="folder-meta">ID: P3</span>
-        </div>
-        <p class="muted">
-          Standalone HTML interactive calculator for <strong>Problem P3</strong> with live SI-unit inputs,
-          intermediate steps, validation, and dynamic SVG diagrams.
-          Expected file: <span class="code-inline">3105-hydraulics-p3-macatangay.html</span>
-        </p>
-        <div class="btn-row no-print">
-          <!-- When uploaded, replace button with: <a href="3105-hydraulics-p3-macatangay.html" class="btn btn-primary btn-small">Open P3 Solver</a> -->
-          <button type="button" class="btn btn-disabled btn-small" disabled>Solver Coming Soon</button>
-          <a href="#modules" class="btn btn-outline btn-small">Open Modules</a>
-        </div>
-      </div>
-
-      <div id="folder-panel-refs" class="folder-panel" role="tabpanel" hidden>
-        <div class="folder-panel-header">
-          <h3>Hydraulics — Folder 04 (Reference Materials)</h3>
-          <span class="folder-meta">Archive</span>
-        </div>
-        <p class="muted">
-          Quick shortcuts to printable Hydraulics formula sheets, study workflow notes,
-          and curated YouTube problem-solving videos in this repository.
-        </p>
-        <div class="btn-row no-print">
-          <a href="#formulas" class="btn btn-primary btn-small">Go to Formula Sheets</a>
-          <a href="#modules" class="btn btn-outline btn-small">Go to Modules &amp; Videos</a>
-          <a href="https://github.com/xoxoniel/CE-PROBLEM-SOLVER" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-small">Browse GitHub Files</a>
-        </div>
-      </div>
-    </section>
-
-    <section id="formulas" class="card">
-      <div class="section-head">
-        <div>
-          <span class="pill-tag">Printable Reference</span>
-          <h2>Hydraulics Formula Sheets</h2>
-        </div>
-        <button type="button" id="print-btn" class="btn btn-outline btn-small no-print">Print / Save PDF</button>
-      </div>
-      <p class="muted">
-        Search by keyword or filter by Hydraulics topic below. All units strictly follow SI standards.
-      </p>
-
-      <div class="filter-bar no-print">
-        <input
-          type="search"
-          id="formula-search"
-          class="search-input"
-          placeholder="Search formulas (e.g., pressure, Bernoulli, Manning, Darcy, SI)..."
-          aria-label="Search hydraulics formulas"
-        />
-        <div class="filter-group" role="group" aria-label="Filter formulas by topic">
-          <button type="button" class="filter-btn active" data-formula-filter="all" aria-pressed="true">All</button>
-          <button type="button" class="filter-btn" data-formula-filter="hydrostatics" aria-pressed="false">Hydrostatics</button>
-          <button type="button" class="filter-btn" data-formula-filter="pipe" aria-pressed="false">Pipe &amp; Energy</button>
-          <button type="button" class="filter-btn" data-formula-filter="open" aria-pressed="false">Open Channel</button>
-          <button type="button" class="filter-btn" data-formula-filter="si" aria-pressed="false">SI Constants</button>
-        </div>
-      </div>
-
-      <div class="formula-grid" id="formula-grid">
-        <article class="formula-card" data-category="hydrostatics">
-          <span class="formula-cat">Hydrostatics</span>
-          <h3>Fluid Properties</h3>
-          <div class="formula-eq">ρ = m / V &nbsp;|&nbsp; γ = ρ · g = W / V &nbsp;|&nbsp; SG = ρ / ρ_water</div>
-          <p class="formula-note">Density ρ (kg/m³), specific weight γ (kN/m³), specific gravity SG (dimensionless).</p>
-        </article>
-
-        <article class="formula-card" data-category="hydrostatics">
-          <span class="formula-cat">Hydrostatics</span>
-          <h3>Hydrostatic Pressure</h3>
-          <div class="formula-eq">P = γ · h &nbsp;|&nbsp; P_abs = P_atm + P_gauge</div>
-          <p class="formula-note">Pressure P in kPa (kN/m²), vertical depth h in m, P_atm = 101.325 kPa.</p>
-        </article>
-
-        <article class="formula-card" data-category="hydrostatics">
-          <span class="formula-cat">Hydrostatics</span>
-          <h3>Hydrostatic Force on Plane Surface</h3>
-          <div class="formula-eq">F = γ · h̄ · A &nbsp;|&nbsp; yₚ = ȳ + Iᶜ / (ȳ · A)</div>
-          <p class="formula-note">Total force F in kN; centroidal depth h̄ and center of pressure yₚ in m.</p>
-        </article>
-
-        <article class="formula-card" data-category="hydrostatics">
-          <span class="formula-cat">Hydrostatics</span>
-          <h3>Buoyancy (Archimedes' Principle)</h3>
-          <div class="formula-eq">F_b = γ_fluid · V_submerged</div>
-          <p class="formula-note">Upward buoyant force F_b in kN equals weight of displaced fluid.</p>
-        </article>
-
-        <article class="formula-card" data-category="pipe">
-          <span class="formula-cat">Pipe &amp; Energy</span>
-          <h3>Continuity Equation</h3>
-          <div class="formula-eq">Q = A · v &nbsp;|&nbsp; A₁ · v₁ = A₂ · v₂</div>
-          <p class="formula-note">Discharge Q in m³/s, flow area A in m², mean velocity v in m/s.</p>
-        </article>
-
-        <article class="formula-card" data-category="pipe">
-          <span class="formula-cat">Pipe &amp; Energy</span>
-          <h3>Bernoulli &amp; General Energy Equation</h3>
-          <div class="formula-eq">P₁/γ + z₁ + v₁²/(2g) + hₚ = P₂/γ + z₂ + v₂²/(2g) + hₜ + hₗ</div>
-          <p class="formula-note">All head terms in m; pump head hₚ, turbine head hₜ, total head loss hₗ.</p>
-        </article>
-
-        <article class="formula-card" data-category="pipe">
-          <span class="formula-cat">Pipe &amp; Energy</span>
-          <h3>Darcy–Weisbach Head Loss</h3>
-          <div class="formula-eq">hᶠ = f · (L / D) · (v² / 2g)</div>
-          <p class="formula-note">Friction factor f (Moody chart), pipe length L (m), inside diameter D (m).</p>
-        </article>
-
-        <article class="formula-card" data-category="pipe">
-          <span class="formula-cat">Pipe &amp; Energy</span>
-          <h3>Orifice Flow &amp; Jet Velocity</h3>
-          <div class="formula-eq">v_a = Cᵥ · √(2gH) &nbsp;|&nbsp; Q = C_d · A · √(2gH)</div>
-          <p class="formula-note">Head above orifice center H in m; discharge coefficient C_d = C_c · Cᵥ.</p>
-        </article>
-
-        <article class="formula-card" data-category="open">
-          <span class="formula-cat">Open Channel</span>
-          <h3>Manning's Equation (SI)</h3>
-          <div class="formula-eq">v = (1 / n) · R^(2/3) · S^(1/2) &nbsp;|&nbsp; Q = A · v</div>
-          <p class="formula-note">Hydraulic radius R = A / P (m), channel slope S (m/m), roughness coefficient n.</p>
-        </article>
-
-        <article class="formula-card" data-category="open">
-          <span class="formula-cat">Open Channel</span>
-          <h3>Rectangular Weir Discharge (SI)</h3>
-          <div class="formula-eq">Q = C_w · L · H^(3/2) &nbsp;(suppressed weir)</div>
-          <p class="formula-note">Crest length L and head H in m; C_w typically ~1.84 in SI units.</p>
-        </article>
-
-        <article class="formula-card" data-category="si">
-          <span class="formula-cat">SI Constants</span>
-          <h3>Standard Water &amp; Gravity Constants</h3>
-          <div class="formula-eq">g = 9.81 m/s² • γ_water = 9.81 kN/m³ • ρ_water = 1,000 kg/m³</div>
-          <p class="formula-note">At standard conditions (approx. 4°C–15°C for typical CE problem solving).</p>
-        </article>
-
-        <article class="formula-card" data-category="si">
-          <span class="formula-cat">SI Constants</span>
-          <h3>Quick Unit Conversions</h3>
-          <div class="formula-eq">1 kN = 1,000 N • 1 m³ = 1,000 L • 1 kPa = 1 kN/m² • 1 MPa = 1,000 kPa</div>
-          <p class="formula-note">Always convert mm to m and L/s to m³/s before substituting into head equations.</p>
-        </article>
-      </div>
-
-      <p id="formula-empty" class="empty-state" hidden>
-        No matching formulas found. Clear the search bar or switch to "All".
-      </p>
-    </section>
-
-    <section id="modules" class="card">
-      <span class="pill-tag">Study Guides &amp; Video Walkthroughs</span>
-      <h2>Modules, Resources &amp; YouTube Links</h2>
-      <p class="muted">
-        Reference study guides and YouTube tutorials to help solve Hydraulics problems accurately.
-      </p>
-
-      <div class="modules-layout">
-        <article class="module-box">
-          <h3>Module 1: Problem Setup</h3>
-          <p>Read the problem carefully, list all given values, sketch the pipe/gate/channel, and label your datum line (z = 0) before solving.</p>
-        </article>
-        <article class="module-box">
-          <h3>Module 2: Unit Discipline</h3>
-          <p>Convert every quantity to consistent SI units first (m, s, N, kN, kPa, m³/s). Check dimensions on every intermediate equation.</p>
-        </article>
-        <article class="module-box">
-          <h3>Module 3: Cross-Check Answers</h3>
-          <p>Verify pressure magnitudes, signs, and head-loss direction (HGL/EGL always slope downward in the direction of unpumped flow).</p>
-        </article>
-      </div>
-
-      <h3 style="margin-top: 8px;">Helpful Hydraulics YouTube Tutorials</h3>
-      <div class="filter-bar no-print" style="margin-top: 10px;">
-        <div class="filter-group" role="group" aria-label="Filter videos by topic">
-          <button type="button" class="filter-btn active" data-video-filter="all" aria-pressed="true">All Videos</button>
-          <button type="button" class="filter-btn" data-video-filter="hydrostatics" aria-pressed="false">Hydrostatics</button>
-          <button type="button" class="filter-btn" data-video-filter="pipe" aria-pressed="false">Bernoulli &amp; Pipe Flow</button>
-          <button type="button" class="filter-btn" data-video-filter="open" aria-pressed="false">Open Channel &amp; Weirs</button>
-        </div>
-      </div>
-
-      <div class="video-grid" id="video-grid">
-        <article class="video-card" data-topic="hydrostatics">
-          <div>
-            <span class="video-tag">YouTube • Hydrostatics</span>
-            <h3>Hydrostatic Pressure Sample Problem</h3>
-            <p>Tutor Jack Ph — Step-by-step calculations finding fluid pressures at multiple depths (Fluid Mechanics Lesson 6).</p>
-          </div>
-          <a href="https://www.youtube.com/watch?v=6Cv9ptGckGY" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-small">Watch on YouTube</a>
-        </article>
-
-        <article class="video-card" data-topic="hydrostatics">
-          <div>
-            <span class="video-tag">YouTube • Hydrostatics</span>
-            <h3>Hydrostatic Force on Plane Surfaces</h3>
-            <p>The Organic Chemistry Tutor — Worked practice problems computing resultant fluid force on submerged vertical plates.</p>
-          </div>
-          <a href="https://www.youtube.com/watch?v=3jG-hWgUJko" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-small">Watch on YouTube</a>
-        </article>
-
-        <article class="video-card" data-topic="hydrostatics">
-          <div>
-            <span class="video-tag">YouTube • Hydrostatics</span>
-            <h3>Fluid Pressure on Plane Surfaces (Ex. 43)</h3>
-            <p>StilHOT's CORNER — Civil engineering example solving submerged plane surface forces and center of pressure.</p>
-          </div>
-          <a href="https://www.youtube.com/watch?v=2FqPBiRFqzs" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-small">Watch on YouTube</a>
-        </article>
-
-        <article class="video-card" data-topic="hydrostatics">
-          <div>
-            <span class="video-tag">YouTube • Fluid Properties</span>
-            <h3>Viscosity Sample Problem &amp; Lecture</h3>
-            <p>Tutor Jack Ph — Clear walkthrough of viscosity, shear stress, and velocity gradient calculations (Lesson 3).</p>
-          </div>
-          <a href="https://www.youtube.com/watch?v=QR-z6z8bkbg" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-small">Watch on YouTube</a>
-        </article>
-
-        <article class="video-card" data-topic="pipe">
-          <div>
-            <span class="video-tag">YouTube • Energy &amp; Flow</span>
-            <h3>Energy Equation, Pressure &amp; Flow Rate</h3>
-            <p>Tutor Jack Ph — Hydraulics sample problem combining hydrostatic pressure with continuity and energy head.</p>
-          </div>
-          <a href="https://www.youtube.com/watch?v=A9pCuydJapE" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-small">Watch on YouTube</a>
-        </article>
-
-        <article class="video-card" data-topic="pipe">
-          <div>
-            <span class="video-tag">YouTube • Bernoulli</span>
-            <h3>Bernoulli's Equation Example Problems</h3>
-            <p>The Organic Chemistry Tutor — Guided fluid dynamics examples linking pressure, velocity, and elevation heads.</p>
-          </div>
-          <a href="https://www.youtube.com/watch?v=xTAfyc06ZxQ" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-small">Watch on YouTube</a>
-        </article>
-
-        <article class="video-card" data-topic="pipe">
-          <div>
-            <span class="video-tag">YouTube • Pipe Friction</span>
-            <h3>Head Loss via Darcy–Weisbach &amp; Moody Diagram</h3>
-            <p>Fluids Explained — Worked pipe-flow example determining friction factor f and major friction head loss.</p>
-          </div>
-          <a href="https://www.youtube.com/watch?v=FkjAIhZ5Wbc" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-small">Watch on YouTube</a>
-        </article>
-
-        <article class="video-card" data-topic="pipe">
-          <div>
-            <span class="video-tag">YouTube • Pipe Friction</span>
-            <h3>Major Head Loss Calculation Procedure</h3>
-            <p>Dr. Simeng Li — Clear step-by-step workflow for solving pressurized pipe friction loss with Darcy–Weisbach.</p>
-          </div>
-          <a href="https://www.youtube.com/watch?v=j7jGMQ8UEtk" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-small">Watch on YouTube</a>
-        </article>
-
-        <article class="video-card" data-topic="open">
-          <div>
-            <span class="video-tag">YouTube • Open Channel</span>
-            <h3>Manning's Equation for Steady Uniform Flow</h3>
-            <p>HydroMohsen — Concept breakdown connecting channel velocity, area, hydraulic radius, and slope.</p>
-          </div>
-          <a href="https://www.youtube.com/watch?v=Rkbj15Iy1v4" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-small">Watch on YouTube</a>
-        </article>
-
-        <article class="video-card" data-topic="open">
-          <div>
-            <span class="video-tag">YouTube • Orifice &amp; Weir</span>
-            <h3>Orifice Discharge &amp; Jet Velocity</h3>
-            <p>Tutor Jack Ph — Calculating actual discharge, contracted jet diameter, and velocity using C_c and Cᵥ.</p>
-          </div>
-          <a href="https://www.youtube.com/watch?v=ozGQ7j_iyE4" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-small">Watch on YouTube</a>
-        </article>
-
-        <article class="video-card" data-topic="open">
-          <div>
-            <span class="video-tag">YouTube • Flow Measurement</span>
-            <h3>Rectangular Weir Flow Measurement</h3>
-            <p>Tutor Jack Ph — Step-by-step example solving for the weir constant and discharge on a suppressed rectangular weir.</p>
-          </div>
-          <a href="https://www.youtube.com/watch?v=Bbm3BTUfYKI" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-small">Watch on YouTube</a>
         </article>
       </div>
     </section>
 
-    <section id="personal-info" class="card">
-      <span class="pill-tag">About the Student</span>
-      <h2>Personal Information</h2>
-      <p class="muted">Academic details and project repository links for submission verification.</p>
+    <!-- ==================== TAB 2: SUBJECTS ==================== -->
+    <section id="tab-subjects" class="tab-panel" role="tabpanel" hidden>
+      <div class="card">
+        <span class="pill-tag">Course Folders</span>
+        <h2>Subjects</h2>
+        <p class="muted">
+          Select a subject folder below to open its respective interactive problems.
+        </p>
 
-      <div class="info-grid">
-        <div class="info-item">
-          <div class="info-label">Full Name</div>
-          <div class="info-value">Rayniel B. Macatangay</div>
+        <div class="folder-grid" role="tablist" aria-label="Subject folders">
+          <button type="button" class="folder-card active" data-subject-folder="hydraulics" role="tab" aria-selected="true">
+            <div class="folder-icon-row">
+              <svg width="34" height="28" viewBox="0 0 24 20" fill="none" aria-hidden="true">
+                <path d="M1 3C1 1.9 1.9 1 3 1H9L11 3.5H21C22.1 3.5 23 4.4 23 5.5V17C23 18.1 22.1 19 21 19H3C1.9 19 1 18.1 1 17V3Z" fill="#081529"/>
+                <rect x="3" y="6" width="18" height="10" rx="1.5" fill="#facc15" opacity="0.25"/>
+              </svg>
+              <span class="badge-dark">CE 410</span>
+            </div>
+            <div class="folder-title">Hydraulics</div>
+            <p class="folder-desc">CE 410 • Problems P1–P3</p>
+          </button>
+
+          <button type="button" class="folder-card" data-subject-folder="sub1" role="tab" aria-selected="false">
+            <div class="folder-icon-row">
+              <svg width="34" height="28" viewBox="0 0 24 20" fill="none" aria-hidden="true">
+                <path d="M1 3C1 1.9 1.9 1 3 1H9L11 3.5H21C22.1 3.5 23 4.4 23 5.5V17C23 18.1 22.1 19 21 19H3C1.9 19 1 18.1 1 17V3Z" fill="#081529"/>
+                <rect x="3" y="6" width="18" height="10" rx="1.5" fill="#facc15" opacity="0.25"/>
+              </svg>
+              <span class="badge-muted">Soon</span>
+            </div>
+            <div class="folder-title">Subject 1</div>
+            <p class="folder-desc">Upcoming course folder</p>
+          </button>
+
+          <button type="button" class="folder-card" data-subject-folder="sub2" role="tab" aria-selected="false">
+            <div class="folder-icon-row">
+              <svg width="34" height="28" viewBox="0 0 24 20" fill="none" aria-hidden="true">
+                <path d="M1 3C1 1.9 1.9 1 3 1H9L11 3.5H21C22.1 3.5 23 4.4 23 5.5V17C23 18.1 22.1 19 21 19H3C1.9 19 1 18.1 1 17V3Z" fill="#081529"/>
+                <rect x="3" y="6" width="18" height="10" rx="1.5" fill="#facc15" opacity="0.25"/>
+              </svg>
+              <span class="badge-muted">Soon</span>
+            </div>
+            <div class="folder-title">Subject 2</div>
+            <p class="folder-desc">Upcoming course folder</p>
+          </button>
+
+          <button type="button" class="folder-card" data-subject-folder="sub3" role="tab" aria-selected="false">
+            <div class="folder-icon-row">
+              <svg width="34" height="28" viewBox="0 0 24 20" fill="none" aria-hidden="true">
+                <path d="M1 3C1 1.9 1.9 1 3 1H9L11 3.5H21C22.1 3.5 23 4.4 23 5.5V17C23 18.1 22.1 19 21 19H3C1.9 19 1 18.1 1 17V3Z" fill="#081529"/>
+                <rect x="3" y="6" width="18" height="10" rx="1.5" fill="#facc15" opacity="0.25"/>
+              </svg>
+              <span class="badge-muted">Soon</span>
+            </div>
+            <div class="folder-title">Subject 3</div>
+            <p class="folder-desc">Upcoming course folder</p>
+          </button>
         </div>
-        <div class="info-item">
-          <div class="info-label">Program &amp; Year Level</div>
-          <div class="info-value">BS Civil Engineering — 3rd Year</div>
+
+        <!-- Subject Folder Panel: Hydraulics (CE 410) -->
+        <div id="subject-panel-hydraulics" class="folder-panel" role="tabpanel">
+          <div class="folder-panel-head">
+            <h3>Hydraulics (CE 410) — Interactive Problems</h3>
+            <span class="badge-dark">3 Assigned Problems</span>
+          </div>
+          <p class="muted">
+            Interactive HTML calculators for CE 410 Hydraulics using SI units, live step-by-step
+            solutions, input validation, and SVG diagrams.
+          </p>
+
+          <div class="solver-grid">
+            <article class="solver-card">
+              <div>
+                <div class="solver-top">
+                  <span class="badge-dark">P1</span>
+                  <span class="badge-muted">Pending Upload</span>
+                </div>
+                <h3>Hydraulics Problem P1</h3>
+                <p class="muted">Target file: <span class="code-inline">3105-hydraulics-p1-macatangay.html</span></p>
+              </div>
+              <!-- Replace with: <a href="3105-hydraulics-p1-macatangay.html" class="btn btn-primary btn-small btn-full">Open P1 Solver</a> -->
+              <button type="button" class="btn btn-disabled btn-small btn-full" disabled>Coming Soon</button>
+            </article>
+
+            <article class="solver-card">
+              <div>
+                <div class="solver-top">
+                  <span class="badge-dark">P2</span>
+                  <span class="badge-muted">Pending Upload</span>
+                </div>
+                <h3>Hydraulics Problem P2</h3>
+                <p class="muted">Target file: <span class="code-inline">3105-hydraulics-p2-macatangay.html</span></p>
+              </div>
+              <!-- Replace with: <a href="3105-hydraulics-p2-macatangay.html" class="btn btn-primary btn-small btn-full">Open P2 Solver</a> -->
+              <button type="button" class="btn btn-disabled btn-small btn-full" disabled>Coming Soon</button>
+            </article>
+
+            <article class="solver-card">
+              <div>
+                <div class="solver-top">
+                  <span class="badge-dark">P3</span>
+                  <span class="badge-muted">Pending Upload</span>
+                </div>
+                <h3>Hydraulics Problem P3</h3>
+                <p class="muted">Target file: <span class="code-inline">3105-hydraulics-p3-macatangay.html</span></p>
+              </div>
+              <!-- Replace with: <a href="3105-hydraulics-p3-macatangay.html" class="btn btn-primary btn-small btn-full">Open P3 Solver</a> -->
+              <button type="button" class="btn btn-disabled btn-small btn-full" disabled>Coming Soon</button>
+            </article>
+          </div>
         </div>
-        <div class="info-item">
-          <div class="info-label">SR Code</div>
-          <div class="info-value">24-08199</div>
+
+        <div id="subject-panel-sub1" class="folder-panel" role="tabpanel" hidden>
+          <div class="folder-panel-head">
+            <h3>Subject 1</h3>
+            <span class="badge-muted">Upcoming</span>
+          </div>
+          <p class="empty-state">No interactive problems added to Subject 1 yet. This folder is ready for future coursework.</p>
         </div>
-        <div class="info-item">
-          <div class="info-label">Section</div>
-          <div class="info-value">BSCE-3105</div>
+
+        <div id="subject-panel-sub2" class="folder-panel" role="tabpanel" hidden>
+          <div class="folder-panel-head">
+            <h3>Subject 2</h3>
+            <span class="badge-muted">Upcoming</span>
+          </div>
+          <p class="empty-state">No interactive problems added to Subject 2 yet. This folder is ready for future coursework.</p>
         </div>
-        <div class="info-item">
-          <div class="info-label">Course</div>
-          <div class="info-value">CE 410 (Hydraulics)</div>
+
+        <div id="subject-panel-sub3" class="folder-panel" role="tabpanel" hidden>
+          <div class="folder-panel-head">
+            <h3>Subject 3</h3>
+            <span class="badge-muted">Upcoming</span>
+          </div>
+          <p class="empty-state">No interactive problems added to Subject 3 yet. This folder is ready for future coursework.</p>
         </div>
-        <div class="info-item">
-          <div class="info-label">University</div>
-          <div class="info-value">Batangas State University — The National Engineering University</div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: FORMULA SHEETS ==================== -->
+    <section id="tab-formulas" class="tab-panel" role="tabpanel" hidden>
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <span class="pill-tag">Printable Reference</span>
+            <h2>Hydraulics Formula Sheets</h2>
+          </div>
+          <button type="button" id="print-btn" class="btn btn-outline btn-small no-print">Print / Save PDF</button>
         </div>
-        <div class="info-item">
-          <div class="info-label">Location</div>
-          <div class="info-value">Batangas City, Philippines</div>
+        <p class="muted">Search by keyword or filter by topic. All quantities strictly follow SI units.</p>
+
+        <div class="filter-bar no-print">
+          <input
+            type="search"
+            id="formula-search"
+            class="search-input"
+            placeholder="Search formulas (e.g., pressure, Bernoulli, Manning, Darcy, SI)..."
+            aria-label="Search formulas"
+          />
+          <div class="filter-group" role="group" aria-label="Filter formulas by topic">
+            <button type="button" class="filter-btn active" data-formula-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-btn" data-formula-filter="hydrostatics" aria-pressed="false">Hydrostatics</button>
+            <button type="button" class="filter-btn" data-formula-filter="pipe" aria-pressed="false">Pipe &amp; Energy</button>
+            <button type="button" class="filter-btn" data-formula-filter="open" aria-pressed="false">Open Channel</button>
+            <button type="button" class="filter-btn" data-formula-filter="si" aria-pressed="false">SI Constants</button>
+          </div>
         </div>
-        <div class="info-item">
-          <div class="info-label">GitHub Profile</div>
-          <div class="info-value"><a href="https://github.com/xoxoniel" target="_blank" rel="noopener noreferrer">github.com/xoxoniel</a></div>
+
+        <div class="formula-grid">
+          <article class="formula-card" data-category="hydrostatics">
+            <span class="formula-cat">Hydrostatics</span>
+            <h3>Fluid Properties</h3>
+            <div class="formula-eq">ρ = m / V &nbsp;|&nbsp; γ = ρ · g = W / V &nbsp;|&nbsp; SG = ρ / ρ_water</div>
+            <p class="formula-note">Density ρ (kg/m³), specific weight γ (kN/m³), specific gravity SG (dimensionless).</p>
+          </article>
+
+          <article class="formula-card" data-category="hydrostatics">
+            <span class="formula-cat">Hydrostatics</span>
+            <h3>Hydrostatic Pressure</h3>
+            <div class="formula-eq">P = γ · h &nbsp;|&nbsp; P_abs = P_atm + P_gauge</div>
+            <p class="formula-note">Pressure P in kPa (kN/m²), vertical depth h in m, P_atm = 101.325 kPa.</p>
+          </article>
+
+          <article class="formula-card" data-category="hydrostatics">
+            <span class="formula-cat">Hydrostatics</span>
+            <h3>Hydrostatic Force on Plane Surface</h3>
+            <div class="formula-eq">F = γ · h̄ · A &nbsp;|&nbsp; yₚ = ȳ + Iᶜ / (ȳ · A)</div>
+            <p class="formula-note">Total force F in kN; centroidal depth h̄ and center of pressure yₚ in m.</p>
+          </article>
+
+          <article class="formula-card" data-category="hydrostatics">
+            <span class="formula-cat">Hydrostatics</span>
+            <h3>Buoyancy (Archimedes' Principle)</h3>
+            <div class="formula-eq">F_b = γ_fluid · V_submerged</div>
+            <p class="formula-note">Upward buoyant force F_b in kN equals weight of displaced fluid.</p>
+          </article>
+
+          <article class="formula-card" data-category="pipe">
+            <span class="formula-cat">Pipe &amp; Energy</span>
+            <h3>Continuity Equation</h3>
+            <div class="formula-eq">Q = A · v &nbsp;|&nbsp; A₁ · v₁ = A₂ · v₂</div>
+            <p class="formula-note">Discharge Q in m³/s, flow area A in m², mean velocity v in m/s.</p>
+          </article>
+
+          <article class="formula-card" data-category="pipe">
+            <span class="formula-cat">Pipe &amp; Energy</span>
+            <h3>Bernoulli &amp; General Energy Equation</h3>
+            <div class="formula-eq">P₁/γ + z₁ + v₁²/(2g) + hₚ = P₂/γ + z₂ + v₂²/(2g) + hₜ + hₗ</div>
+            <p class="formula-note">All head terms in m; pump head hₚ, turbine head hₜ, total head loss hₗ.</p>
+          </article>
+
+          <article class="formula-card" data-category="pipe">
+            <span class="formula-cat">Pipe &amp; Energy</span>
+            <h3>Darcy–Weisbach Head Loss</h3>
+            <div class="formula-eq">hᶠ = f · (L / D) · (v² / 2g)</div>
+            <p class="formula-note">Friction factor f (Moody chart), pipe length L (m), inside diameter D (m).</p>
+          </article>
+
+          <article class="formula-card" data-category="pipe">
+            <span class="formula-cat">Pipe &amp; Energy</span>
+            <h3>Orifice Flow &amp; Jet Velocity</h3>
+            <div class="formula-eq">v_a = Cᵥ · √(2gH) &nbsp;|&nbsp; Q = C_d · A · √(2gH)</div>
+            <p class="formula-note">Head above orifice center H in m; discharge coefficient C_d = C_c · Cᵥ.</p>
+          </article>
+
+          <article class="formula-card" data-category="open">
+            <span class="formula-cat">Open Channel</span>
+            <h3>Manning's Equation (SI)</h3>
+            <div class="formula-eq">v = (1 / n) · R^(2/3) · S^(1/2) &nbsp;|&nbsp; Q = A · v</div>
+            <p class="formula-note">Hydraulic radius R = A / P (m), channel slope S (m/m), roughness coefficient n.</p>
+          </article>
+
+          <article class="formula-card" data-category="open">
+            <span class="formula-cat">Open Channel</span>
+            <h3>Rectangular Weir Discharge (SI)</h3>
+            <div class="formula-eq">Q = C_w · L · H^(3/2) &nbsp;(suppressed weir)</div>
+            <p class="formula-note">Crest length L and head H in m; C_w typically ~1.84 in SI units.</p>
+          </article>
+
+          <article class="formula-card" data-category="si">
+            <span class="formula-cat">SI Constants</span>
+            <h3>Standard Water &amp; Gravity Constants</h3>
+            <div class="formula-eq">g = 9.81 m/s² • γ_water = 9.81 kN/m³ • ρ_water = 1,000 kg/m³</div>
+            <p class="formula-note">Standard conditions used in undergraduate civil engineering problems.</p>
+          </article>
+
+          <article class="formula-card" data-category="si">
+            <span class="formula-cat">SI Constants</span>
+            <h3>Quick Unit Conversions</h3>
+            <div class="formula-eq">1 kN = 1,000 N • 1 m³ = 1,000 L • 1 kPa = 1 kN/m² • 1 MPa = 1,000 kPa</div>
+            <p class="formula-note">Convert mm to m and L/s to m³/s before substituting into head equations.</p>
+          </article>
         </div>
-        <div class="info-item">
-          <div class="info-label">Live Project Website</div>
-          <div class="info-value"><a href="https://xoxoniel.github.io/CE-PROBLEM-SOLVER/" target="_blank" rel="noopener noreferrer">xoxoniel.github.io/CE-PROBLEM-SOLVER</a></div>
+
+        <p id="formula-empty" class="empty-state" hidden>
+          No matching formulas found. Clear the search bar or switch to "All".
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: MODULES ==================== -->
+    <section id="tab-modules" class="tab-panel" role="tabpanel" hidden>
+      <div class="card">
+        <span class="pill-tag">Study Resources</span>
+        <h2>Modules</h2>
+        <p class="muted">Select a folder below to browse Hydraulics lessons or curated YouTube tutorial links.</p>
+
+        <div class="folder-grid folder-grid-2" role="tablist" aria-label="Module folders">
+          <button type="button" class="folder-card active" data-module-folder="lessons" role="tab" aria-selected="true">
+            <div class="folder-icon-row">
+              <svg width="34" height="28" viewBox="0 0 24 20" fill="none" aria-hidden="true">
+                <path d="M1 3C1 1.9 1.9 1 3 1H9L11 3.5H21C22.1 3.5 23 4.4 23 5.5V17C23 18.1 22.1 19 21 19H3C1.9 19 1 18.1 1 17V3Z" fill="#081529"/>
+                <rect x="3" y="6" width="18" height="10" rx="1.5" fill="#facc15" opacity="0.25"/>
+              </svg>
+              <span class="badge-dark">6 Lessons</span>
+            </div>
+            <div class="folder-title">Lessons</div>
+            <p class="folder-desc">Hydraulics (CE 410) lecture outline and problem-solving guides</p>
+          </button>
+
+          <button type="button" class="folder-card" data-module-folder="youtube" role="tab" aria-selected="false">
+            <div class="folder-icon-row">
+              <svg width="34" height="28" viewBox="0 0 24 20" fill="none" aria-hidden="true">
+                <path d="M1 3C1 1.9 1.9 1 3 1H9L11 3.5H21C22.1 3.5 23 4.4 23 5.5V17C23 18.1 22.1 19 21 19H3C1.9 19 1 18.1 1 17V3Z" fill="#081529"/>
+                <rect x="3" y="6" width="18" height="10" rx="1.5" fill="#facc15" opacity="0.25"/>
+              </svg>
+              <span class="badge-dark">11 Videos</span>
+            </div>
+            <div class="folder-title">YouTube Links</div>
+            <p class="folder-desc">Worked example tutorials for solving Hydraulics problems</p>
+          </button>
         </div>
+
+        <!-- Module Folder Panel: Lessons -->
+        <div id="module-panel-lessons" class="folder-panel" role="tabpanel">
+          <div class="folder-panel-head">
+            <h3>Lessons Folder — Hydraulics (CE 410)</h3>
+            <span class="badge-dark">Study Modules</span>
+          </div>
+          <div class="lesson-grid">
+            <article class="lesson-card">
+              <h3>Lesson 1: Fluid Properties</h3>
+              <p>Density, specific weight, specific gravity, viscosity, and shear stress fundamentals in SI units.</p>
+            </article>
+            <article class="lesson-card">
+              <h3>Lesson 2: Hydrostatic Pressure</h3>
+              <p>Pressure variation with depth, gauge vs. absolute pressure, manometry, and pressure head.</p>
+            </article>
+            <article class="lesson-card">
+              <h3>Lesson 3: Plane Surfaces &amp; Buoyancy</h3>
+              <p>Total hydrostatic force, centroidal depth, center of pressure, and Archimedes' principle.</p>
+            </article>
+            <article class="lesson-card">
+              <h3>Lesson 4: Continuity &amp; Energy</h3>
+              <p>Flow discharge, Bernoulli's equation, datum selection, pump/turbine heads, and EGL/HGL lines.</p>
+            </article>
+            <article class="lesson-card">
+              <h3>Lesson 5: Pipe Friction Losses</h3>
+              <p>Reynolds number, laminar vs. turbulent flow, Moody diagram, and Darcy–Weisbach major head loss.</p>
+            </article>
+            <article class="lesson-card">
+              <h3>Lesson 6: Orifices, Weirs &amp; Channels</h3>
+              <p>Discharge coefficients, jet velocity, rectangular weirs, and Manning's uniform open-channel flow.</p>
+            </article>
+          </div>
+        </div>
+
+        <!-- Module Folder Panel: YouTube Links -->
+        <div id="module-panel-youtube" class="folder-panel" role="tabpanel" hidden>
+          <div class="folder-panel-head">
+            <h3>YouTube Links Folder — Video Walkthroughs</h3>
+            <span class="badge-dark">Tutorials</span>
+          </div>
+
+          <div class="filter-bar no-print" style="margin-top: 6px;">
+            <div class="filter-group" role="group" aria-label="Filter videos by topic">
+              <button type="button" class="filter-btn active" data-video-filter="all" aria-pressed="true">All Videos</button>
+              <button type="button" class="filter-btn" data-video-filter="hydrostatics" aria-pressed="false">Hydrostatics</button>
+              <button type="button" class="filter-btn" data-video-filter="pipe" aria-pressed="false">Bernoulli &amp; Pipe Flow</button>
+              <button type="button" class="filter-btn" data-video-filter="open" aria-pressed="false">Open Channel &amp; Weirs</button>
+            </div>
+          </div>
+
+          <div class="video-grid">
+            <article class="video-card" data-topic="hydrostatics">
+              <div>
+                <span class="video-tag">YouTube • Hydrostatics</span>
+                <h3>Hydrostatic Pressure Sample Problem</h3>
+                <p>Tutor Jack Ph — Step-by-step calculations finding fluid pressures at multiple depths (Fluid Mechanics Lesson 6).</p>
+              </div>
+              <a href="https://www.youtube.com/watch?v=6Cv9ptGckGY" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-small">Watch on YouTube</a>
+            </article>
+
+            <article class="video-card" data-topic="hydrostatics">
+              <div>
+                <span class="video-tag">YouTube • Hydrostatics</span>
+                <h3>Hydrostatic Force on Plane Surfaces</h3>
+                <p>The Organic Chemistry Tutor — Worked practice problems computing resultant fluid force on submerged vertical plates.</p>
+              </div>
+              <a href="https://www.youtube.com/watch?v=3jG-hWgUJko" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-small">Watch on YouTube</a>
+            </article>
+
+            <article class="video-card" data-topic="hydrostatics">
+              <div>
+                <span class="video-tag">YouTube • Hydrostatics</span>
+                <h3>Fluid Pressure on Plane Surfaces (Ex. 43)</h3>
+                <p>StilHOT's CORNER — Civil engineering example solving submerged plane surface forces and center of pressure.</p>
+              </div>
+              <a href="https://www.youtube.com/watch?v=2FqPBiRFqzs" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-small">Watch on YouTube</a>
+            </article>
+
+            <article class="video-card" data-topic="hydrostatics">
+              <div>
+                <span class="video-tag">YouTube • Fluid Properties</span>
+                <h3>Viscosity Sample Problem &amp; Lecture</h3>
+                <p>Tutor Jack Ph — Walkthrough of viscosity, shear stress, and velocity gradient calculations (Lesson 3).</p>
+              </div>
+              <a href="https://www.youtube.com/watch?v=QR-z6z8bkbg" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-small">Watch on YouTube</a>
+            </article>
+
+            <article class="video-card" data-topic="pipe">
+              <div>
+                <span class="video-tag">YouTube • Energy &amp; Flow</span>
+                <h3>Energy Equation, Pressure &amp; Flow Rate</h3>
+                <p>Tutor Jack Ph — Hydraulics sample problem combining hydrostatic pressure with continuity and energy head.</p>
+              </div>
+              <a href="https://www.youtube.com/watch?v=A9pCuydJapE" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-small">Watch on YouTube</a>
+            </article>
+
+            <article class="video-card" data-topic="pipe">
+              <div>
+                <span class="video-tag">YouTube • Bernoulli</span>
+                <h3>Bernoulli's Equation Example Problems</h3>
+                <p>The Organic Chemistry Tutor — Guided fluid dynamics examples linking pressure, velocity, and elevation heads.</p>
+              </div>
+              <a href="https://www.youtube.com/watch?v=xTAfyc06ZxQ" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-small">Watch on YouTube</a>
+            </article>
+
+            <article class="video-card" data-topic="pipe">
+              <div>
+                <span class="video-tag">YouTube • Pipe Friction</span>
+                <h3>Head Loss via Darcy–Weisbach &amp; Moody Diagram</h3>
+                <p>Fluids Explained — Worked pipe-flow example determining friction factor f and major friction head loss.</p>
+              </div>
+              <a href="https://www.youtube.com/watch?v=FkjAIhZ5Wbc" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-small">Watch on YouTube</a>
+            </article>
+
+            <article class="video-card" data-topic="pipe">
+              <div>
+                <span class="video-tag">YouTube • Pipe Friction</span>
+                <h3>Major Head Loss Calculation Procedure</h3>
+                <p>Dr. Simeng Li — Step-by-step workflow for solving pressurized pipe friction loss with Darcy–Weisbach.</p>
+              </div>
+              <a href="https://www.youtube.com/watch?v=j7jGMQ8UEtk" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-small">Watch on YouTube</a>
+            </article>
+
+            <article class="video-card" data-topic="open">
+              <div>
+                <span class="video-tag">YouTube • Open Channel</span>
+                <h3>Manning's Equation for Steady Uniform Flow</h3>
+                <p>HydroMohsen — Concept breakdown connecting channel velocity, area, hydraulic radius, and slope.</p>
+              </div>
+              <a href="https://www.youtube.com/watch?v=Rkbj15Iy1v4" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-small">Watch on YouTube</a>
+            </article>
+
+            <article class="video-card" data-topic="open">
+              <div>
+                <span class="video-tag">YouTube • Orifice &amp; Weir</span>
+                <h3>Orifice Discharge &amp; Jet Velocity</h3>
+                <p>Tutor Jack Ph — Calculating actual discharge, contracted jet diameter, and velocity using C_c and Cᵥ.</p>
+              </div>
+              <a href="https://www.youtube.com/watch?v=ozGQ7j_iyE4" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-small">Watch on YouTube</a>
+            </article>
+
+            <article class="video-card" data-topic="open">
+              <div>
+                <span class="video-tag">YouTube • Flow Measurement</span>
+                <h3>Rectangular Weir Flow Measurement</h3>
+                <p>Tutor Jack Ph — Step-by-step example solving for the weir constant and discharge on a suppressed rectangular weir.</p>
+              </div>
+              <a href="https://www.youtube.com/watch?v=Bbm3BTUfYKI" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-small">Watch on YouTube</a>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: ALL INTERACTIVE PROBLEM SOLVERS ==================== -->
+    <section id="tab-solvers" class="tab-panel" role="tabpanel" hidden>
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <span class="pill-tag">All Created Solvers</span>
+            <h2>Interactive Problem Solvers</h2>
+          </div>
+          <span class="badge-dark">3 Assigned • 0 Published</span>
+        </div>
+        <p class="muted">
+          Overall directory of every interactive problem solver created across all subjects.
+        </p>
+
+        <div class="filter-bar no-print">
+          <div class="filter-group" role="group" aria-label="Filter solvers by subject">
+            <button type="button" class="filter-btn active" data-solver-filter="all" aria-pressed="true">All Subjects</button>
+            <button type="button" class="filter-btn" data-solver-filter="hydraulics" aria-pressed="false">Hydraulics (CE 410)</button>
+            <button type="button" class="filter-btn" data-solver-filter="sub1" aria-pressed="false">Subject 1</button>
+            <button type="button" class="filter-btn" data-solver-filter="sub2" aria-pressed="false">Subject 2</button>
+            <button type="button" class="filter-btn" data-solver-filter="sub3" aria-pressed="false">Subject 3</button>
+          </div>
+        </div>
+
+        <div class="solver-grid">
+          <article class="solver-card alt" data-subject="hydraulics">
+            <div>
+              <div class="solver-top">
+                <span class="badge-dark">P1</span>
+                <span class="badge-muted">Hydraulics • CE 410</span>
+              </div>
+              <h3>Problem P1 Solver</h3>
+              <p class="muted">Standalone HTML/JS calculator with SI units, live steps, and SVG diagram.</p>
+              <ul class="solver-specs">
+                <li>File: <span class="code-inline">3105-hydraulics-p1-macatangay.html</span></li>
+                <li>DOM ID: <span class="code-inline">solver-p1</span></li>
+                <li>Function: <span class="code-inline">solveP1()</span></li>
+              </ul>
+            </div>
+            <!-- Replace with: <a href="3105-hydraulics-p1-macatangay.html" class="btn btn-primary btn-small btn-full">Launch P1 Solver</a> -->
+            <button type="button" class="btn btn-disabled btn-small btn-full" disabled>Coming Soon</button>
+          </article>
+
+          <article class="solver-card alt" data-subject="hydraulics">
+            <div>
+              <div class="solver-top">
+                <span class="badge-dark">P2</span>
+                <span class="badge-muted">Hydraulics • CE 410</span>
+              </div>
+              <h3>Problem P2 Solver</h3>
+              <p class="muted">Standalone HTML/JS calculator with SI units, live steps, and SVG diagram.</p>
+              <ul class="solver-specs">
+                <li>File: <span class="code-inline">3105-hydraulics-p2-macatangay.html</span></li>
+                <li>DOM ID: <span class="code-inline">solver-p2</span></li>
+                <li>Function: <span class="code-inline">solveP2()</span></li>
+              </ul>
+            </div>
+            <!-- Replace with: <a href="3105-hydraulics-p2-macatangay.html" class="btn btn-primary btn-small btn-full">Launch P2 Solver</a> -->
+            <button type="button" class="btn btn-disabled btn-small btn-full" disabled>Coming Soon</button>
+          </article>
+
+          <article class="solver-card alt" data-subject="hydraulics">
+            <div>
+              <div class="solver-top">
+                <span class="badge-dark">P3</span>
+                <span class="badge-muted">Hydraulics • CE 410</span>
+              </div>
+              <h3>Problem P3 Solver</h3>
+              <p class="muted">Standalone HTML/JS calculator with SI units, live steps, and SVG diagram.</p>
+              <ul class="solver-specs">
+                <li>File: <span class="code-inline">3105-hydraulics-p3-macatangay.html</span></li>
+                <li>DOM ID: <span class="code-inline">solver-p3</span></li>
+                <li>Function: <span class="code-inline">solveP3()</span></li>
+              </ul>
+            </div>
+            <!-- Replace with: <a href="3105-hydraulics-p3-macatangay.html" class="btn btn-primary btn-small btn-full">Launch P3 Solver</a> -->
+            <button type="button" class="btn btn-disabled btn-small btn-full" disabled>Coming Soon</button>
+          </article>
+        </div>
+
+        <p id="solver-empty" class="empty-state" hidden>
+          No interactive problem solvers have been added for this subject yet.
+        </p>
       </div>
     </section>
 
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 Rayniel B. Macatangay &bull; CE 410 Hydraulics Problem Solver Hub</p>
-    <p>Batangas State University — The National Engineering University &bull; For educational use.</p>
-    <a href="#top" class="back-top">Back to top &uarr;</a>
+    &copy; 2026 Rayniel B. Macatangay (BSCE-3105) &bull; Batangas State University — The National Engineering University. For educational use.
   </footer>
 
   <script>
     (() => {
+      // Portrait fallback if profile.jpg is missing
       const profileImg = document.getElementById('profile-img');
       const profileFallback = document.getElementById('profile-fallback');
       if (profileImg && profileFallback) {
@@ -1123,60 +1264,77 @@
           profileFallback.hidden = false;
         };
         profileImg.addEventListener('error', showFallback);
-        if (profileImg.complete && profileImg.naturalWidth === 0) {
-          showFallback();
-        }
+        if (profileImg.complete && profileImg.naturalWidth === 0) showFallback();
       }
 
-      const navButtons = document.querySelectorAll('.nav-btn');
-      navButtons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          navButtons.forEach((b) => b.classList.remove('active'));
-          btn.classList.add('active');
-        });
-      });
-
-      const sections = document.querySelectorAll('main section[id]');
-      if ('IntersectionObserver' in window && sections.length > 0) {
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (!entry.isIntersecting) return;
-              const link = document.querySelector('.nav-btn[href="#' + entry.target.id + '"]');
-              if (!link) return;
-              navButtons.forEach((b) => b.classList.remove('active'));
-              link.classList.add('active');
-            });
-          },
-          { rootMargin: '-25% 0px -60% 0px' }
-        );
-        sections.forEach((sec) => observer.observe(sec));
-      }
-
-      const folderButtons = document.querySelectorAll('.folder-card');
-      const folderPanels = {
-        p1: document.getElementById('folder-panel-p1'),
-        p2: document.getElementById('folder-panel-p2'),
-        p3: document.getElementById('folder-panel-p3'),
-        refs: document.getElementById('folder-panel-refs')
+      // Main Tab Switcher (only shows selected tab)
+      const navTabs = document.querySelectorAll('.nav-tab');
+      const tabPanels = {
+        home: document.getElementById('tab-home'),
+        subjects: document.getElementById('tab-subjects'),
+        formulas: document.getElementById('tab-formulas'),
+        modules: document.getElementById('tab-modules'),
+        solvers: document.getElementById('tab-solvers')
       };
 
-      folderButtons.forEach((card) => {
-        card.addEventListener('click', () => {
-          const targetKey = card.getAttribute('data-folder');
-          folderButtons.forEach((btn) => {
-            const isActive = btn === card;
-            btn.classList.toggle('active', isActive);
-            btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
-          });
-          Object.keys(folderPanels).forEach((key) => {
-            if (folderPanels[key]) {
-              folderPanels[key].hidden = key !== targetKey;
-            }
-          });
+      function switchTab(tabKey, updateHash = true) {
+        if (!tabPanels[tabKey]) tabKey = 'home';
+        navTabs.forEach((btn) => {
+          const active = btn.getAttribute('data-tab') === tabKey;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        Object.keys(tabPanels).forEach((key) => {
+          if (tabPanels[key]) tabPanels[key].hidden = key !== tabKey;
+        });
+        if (updateHash && history.replaceState) {
+          history.replaceState(null, '', '#' + tabKey);
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      navTabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          switchTab(btn.getAttribute('data-tab'));
         });
       });
 
+      const initialHash = window.location.hash.replace('#', '');
+      if (initialHash && tabPanels[initialHash]) {
+        switchTab(initialHash, false);
+      }
+
+      // Folder helper (used for Subjects & Modules)
+      function wireFolders(buttonAttr, panelMap) {
+        const buttons = document.querySelectorAll('[' + buttonAttr + ']');
+        buttons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const target = btn.getAttribute(buttonAttr);
+            buttons.forEach((b) => {
+              const active = b === btn;
+              b.classList.toggle('active', active);
+              b.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+            Object.keys(panelMap).forEach((key) => {
+              if (panelMap[key]) panelMap[key].hidden = key !== target;
+            });
+          });
+        });
+      }
+
+      wireFolders('data-subject-folder', {
+        hydraulics: document.getElementById('subject-panel-hydraulics'),
+        sub1: document.getElementById('subject-panel-sub1'),
+        sub2: document.getElementById('subject-panel-sub2'),
+        sub3: document.getElementById('subject-panel-sub3')
+      });
+
+      wireFolders('data-module-folder', {
+        lessons: document.getElementById('module-panel-lessons'),
+        youtube: document.getElementById('module-panel-youtube')
+      });
+
+      // Formula Sheets search & filter
       const searchInput = document.getElementById('formula-search');
       const formulaFilterBtns = document.querySelectorAll('[data-formula-filter]');
       const formulaCards = document.querySelectorAll('.formula-card');
@@ -1186,18 +1344,16 @@
       function updateFormulas() {
         if (!searchInput || !formulaEmpty) return;
         const query = searchInput.value.trim().toLowerCase();
-        let shown = 0;
-
+        let visible = 0;
         formulaCards.forEach((card) => {
           const cat = card.getAttribute('data-category') || '';
           const text = (card.textContent || '').toLowerCase();
           const show = (activeFormulaFilter === 'all' || cat === activeFormulaFilter) &&
                        (query === '' || text.includes(query));
           card.hidden = !show;
-          if (show) shown += 1;
+          if (show) visible += 1;
         });
-
-        formulaEmpty.hidden = shown > 0;
+        formulaEmpty.hidden = visible > 0;
       }
 
       if (searchInput) searchInput.addEventListener('input', updateFormulas);
@@ -1213,6 +1369,7 @@
         });
       });
 
+      // YouTube Videos topic filter
       const videoFilterBtns = document.querySelectorAll('[data-video-filter]');
       const videoCards = document.querySelectorAll('.video-card');
       videoFilterBtns.forEach((btn) => {
@@ -1230,6 +1387,30 @@
         });
       });
 
+      // All Interactive Problem Solvers subject filter
+      const solverFilterBtns = document.querySelectorAll('[data-solver-filter]');
+      const solverCards = document.querySelectorAll('#tab-solvers [data-subject]');
+      const solverEmpty = document.getElementById('solver-empty');
+      solverFilterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-solver-filter') || 'all';
+          let visible = 0;
+          solverFilterBtns.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+          solverCards.forEach((card) => {
+            const subj = card.getAttribute('data-subject') || '';
+            const show = filter === 'all' || subj === filter;
+            card.hidden = !show;
+            if (show) visible += 1;
+          });
+          if (solverEmpty) solverEmpty.hidden = visible > 0;
+        });
+      });
+
+      // Print / Save PDF
       const printBtn = document.getElementById('print-btn');
       if (printBtn) {
         printBtn.addEventListener('click', () => window.print());
