@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CE 410 Interactive Problem Solver Hub — Rayniel B. Macatangay</title>
+  <style>
+    :root {
+      --navy: #0b192c;
+      --navy-soft: #15263f;
+      --navy-border: #2c4366;
+      --yellow: #facc15;
+      --yellow-hover: #eab308;
+      --yellow-soft: #fef3c7;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+      --success-bg: #dcfce7;
+      --success-text: #166534;
+      --progress-bg: #dbeafe;
+      --progress-text: #1e40af;
+      --pending-bg: #e2e8f0;
+      --pending-text: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== HEADER & NAVIGATION ===== */
+    .site-header {
+      background-color: var(--navy);
+      color: #ffffff;
+      border-bottom: 4px solid var(--yellow);
+      padding: 20px 24px 24px;
+    }
+
+    .header-inner,
+    .container,
+    .site-footer {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .brand-badge {
+      background-color: var(--yellow);
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      padding: 12px 18px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+
+    .brand-text h1 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      line-height: 1.25;
+      color: #ffffff;
+    }
+
+    .brand-text p {
+      font-size: 0.94rem;
+      color: #cbd5e1;
+      margin-top: 3px;
+    }
+
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .nav-btn {
+      display: inline-block;
+      text-decoration: none;
+      background-color: var(--navy-soft);
+      color: #ffffff;
+      border: 1px solid var(--navy-border);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--yellow);
+    }
+
+    .nav-btn.active {
+      background-color: var(--yellow);
+      color: var(--navy);
+      border-color: var(--yellow);
+    }
+
+    /* ===== MAIN LAYOUT ===== */
+    .container {
+      margin: 28px auto 48px;
+      padding: 0 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    section[id] {
+      scroll-margin-top: 24px;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 2px 10px rgba(11, 25, 44, 0.05);
+    }
+
+    .hero-card {
+      border-left: 6px solid var(--navy);
+    }
+
+    .pill-tag {
+      display: inline-block;
+      background-color: var(--yellow-soft);
+      color: var(--navy);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .card h2 {
+      font-size: 1.42rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* ===== STATS ROW ===== */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .stat-box {
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .stat-value {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: 1.5px solid var(--navy);
+      cursor: pointer;
+      transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+    }
+
+    .btn-primary {
+      background-color: var(--navy);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--yellow);
+      color: var(--navy);
+      border-color: var(--yellow);
+    }
+
+    .btn-outline {
+      background-color: #ffffff;
+      color: var(--navy);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--navy);
+      color: #ffffff;
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    .btn-disabled,
+    .btn:disabled {
+      background-color: var(--pending-bg);
+      color: var(--muted);
+      border-color: var(--border);
+      cursor: not-allowed;
+    }
+
+    /* ===== TWO-COLUMN PROFILE & GUIDE ===== */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .avatar-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 16px 0 14px;
+    }
+
+    .avatar-ring {
+      width: 144px;
+      height: 144px;
+      border-radius: 50%;
+      border: 4px solid var(--yellow);
+      background-color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .avatar-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .student-meta {
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+
+    .guide-list {
+      margin-top: 12px;
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .guide-list li {
+      margin-bottom: 8px;
+    }
+
+    .guide-list strong {
+      color: var(--navy);
+    }
+
+    .code-inline {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84rem;
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border-light);
+      color: var(--navy);
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    /* ===== STATUS BADGES ===== */
+    .status-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .status-complete {
+      background-color: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .status-progress {
+      background-color: var(--progress-bg);
+      color: var(--progress-text);
+    }
+
+    .status-pending {
+      background-color: var(--pending-bg);
+      color: var(--pending-text);
+    }
+
+    /* ===== SOLVER CARDS ===== */
+    .solver-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .solver-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      background-color: var(--surface-alt);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .solver-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .solver-id {
+      display: inline-block;
+      background-color: var(--navy);
+      color: var(--yellow);
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+
+    .solver-specs {
+      margin-top: 10px;
+      padding-left: 18px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .solver-specs li {
+      margin-bottom: 4px;
+    }
+
+    /* ===== FORMULA SHEETS ===== */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin: 16px 0 18px;
+    }
+
+    .search-input {
+      flex: 1 1 240px;
+      min-width: 200px;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text);
+      background-color: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .search-input:focus {
+      outline: 2px solid var(--yellow);
+      border-color: var(--navy);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: var(--surface-alt);
+      color: var(--navy);
+      cursor: pointer;
+      transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--navy);
+    }
+
+    .filter-btn.active {
+      background-color: var(--navy);
+      color: var(--yellow);
+      border-color: var(--navy);
+    }
+
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .formula-card {
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--navy);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      break-inside: avoid;
+    }
+
+    .formula-cat {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .formula-eq {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--navy);
+      background-color: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 10px 12px;
+      overflow-x: auto;
+    }
+
+    .formula-note {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 24px;
+      color: var(--muted);
+      background-color: var(--surface-alt);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+    }
+
+    /* ===== CHECKLIST TABLE ===== */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 14px;
+    }
+
+    .checklist-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      text-align: left;
+    }
+
+    .checklist-table th,
+    .checklist-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-light);
+      vertical-align: top;
+    }
+
+    .checklist-table th {
+      background-color: var(--navy);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .checklist-table th:first-child {
+      border-top-left-radius: 8px;
+    }
+
+    .checklist-table th:last-child {
+      border-top-right-radius: 8px;
+    }
+
+    .checklist-table tbody tr:hover {
+      background-color: var(--surface-alt);
+    }
+
+    /* ===== FOOTER ===== */
+    .site-footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      padding: 20px 24px 36px;
+      border-top: 1px solid var(--border);
+    }
+
+    .site-footer p + p {
+      margin-top: 4px;
+    }
+
+    .back-top {
+      display: inline-block;
+      margin-top: 10px;
+      color: var(--navy);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .back-top:hover {
+      text-decoration: underline;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .stats-grid,
+      .formula-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .solver-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .two-col,
+      .stats-grid,
+      .formula-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        padding: 20px;
+      }
+
+      .brand-text h1 {
+        font-size: 1.35rem;
+      }
+    }
+
+    /* ===== PRINT STYLES ===== */
+    @media print {
+      body {
+        background-color: #ffffff;
+      }
+
+      .site-header {
+        background-color: #ffffff;
+        color: #000000;
+        border-bottom: 2px solid #000000;
+        padding: 0 0 12px;
+      }
+
+      .brand-badge {
+        border: 1px solid #000000;
+      }
+
+      .brand-text h1,
+      .brand-text p {
+        color: #000000;
+      }
+
+      .nav-pills,
+      .filter-bar,
+      .no-print,
+      .back-top {
+        display: none !important;
+      }
+
+      .container {
+        margin: 16px auto;
+        padding: 0;
+        gap: 16px;
+      }
+
+      .card {
+        box-shadow: none;
+        border: 1px solid #94a3b8;
+        padding: 16px;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <!-- ===== HEADER & NAVIGATION ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-row">
+        <div class="brand-badge">RBM</div>
+        <div class="brand-text">
+          <h1>Civil Engineering Interactive Problem Solver Hub</h1>
+          <p>Batangas State University — The National Engineering University • BSCE-3105 • CE 410</p>
+        </div>
+      </div>
+
+      <nav class="nav-pills" aria-label="Main navigation">
+        <a href="#home" class="nav-btn active">Home</a>
+        <a href="#solvers" class="nav-btn">Interactive Problem Solvers</a>
+        <a href="#formulas" class="nav-btn">Formula Sheets</a>
+        <a href="#checklist" class="nav-btn">Project Checklist</a>
+        <a href="#profile" class="nav-btn">Student Profile</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ===== HERO / WELCOME ===== -->
+    <section id="home" class="card hero-card">
+      <span class="pill-tag">About the Hub</span>
+      <h2>Welcome to CE 410 — Interactive Problem Solver Hub</h2>
+      <p class="muted">
+        Browser-based civil engineering calculators built with live SI-unit computations,
+        step-by-step intermediate solutions, dynamic SVG diagrams, and strict input
+        validation — prepared as a Special Project deliverable for CE 410.
+      </p>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-value">3</div>
+          <div class="stat-label">Coded Problem Solvers</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value">SI</div>
+          <div class="stat-label">kN, N, m, mm, deg, kN·m</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value">SVG</div>
+          <div class="stat-label">Live Technical Diagrams</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value">P1–P3</div>
+          <div class="stat-label">PDF-Matched Identifiers</div>
+        </div>
+      </div>
+
+      <div class="btn-row no-print">
+        <a href="#solvers" class="btn btn-primary">Explore Problem Solvers</a>
+        <a href="#formulas" class="btn btn-outline">Open Formula Sheets</a>
+      </div>
+    </section>
+
+    <!-- ===== STUDENT PROFILE & RESOURCES ===== -->
+    <section id="profile" class="two-col">
+      <article class="card">
+        <span class="pill-tag">Student Profile</span>
+        <h2>Rayniel B. Macatangay</h2>
+
+        <div class="avatar-wrap">
+          <div class="avatar-ring">
+            <!-- After uploading photo.jpg to this repository, replace the SVG below with:
+                 <img src="photo.jpg" alt="Rayniel B. Macatangay" /> -->
+            <svg width="74" height="74" viewBox="0 0 24 24" fill="none" role="img" aria-label="Student profile icon">
+              <circle cx="12" cy="8" r="4" fill="#facc15" />
+              <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" fill="#facc15" />
+            </svg>
+          </div>
+        </div>
+
+        <p class="student-meta">3rd Year BS Civil Engineering • SR Code: 24-08199</p>
+        <p class="muted">
+          Undergraduate student at Batangas State University — The National Engineering
+          University, Section BSCE-3105. Every interactive solver published on this hub
+          presents governing equations, intermediate steps, and dynamic diagrams so
+          manual engineering solutions can be verified accurately.
+        </p>
+      </article>
+
+      <article class="card">
+        <span class="pill-tag">Connect &amp; Resources</span>
+        <h2>GitHub Repository &amp; Hub Guide</h2>
+        <p class="muted">
+          Inspect the published source code, verify problem identifiers, or review the
+          key equations used across the assigned problem set:
+        </p>
+
+        <div class="btn-row no-print">
+          <a href="https://github.com/xoxoniel" target="_blank" rel="noopener noreferrer" class="btn btn-primary">GitHub Profile</a>
+          <a href="https://github.com/xoxoniel/CE-PROBLEM-SOLVER" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Source Repository</a>
+        </div>
+
+        <h3 style="margin-top: 20px;">Quick Hub Guide</h3>
+        <ul class="guide-list">
+          <li><strong>Interactive Problem Solvers:</strong> Launch P1, P2, or P3 to test input values live with automatic SI-unit checks.</li>
+          <li><strong>Formula Sheets:</strong> Search or filter governing equations by topic, then print or save as a clean PDF.</li>
+          <li><strong>Matching Problem IDs:</strong> Solver containers and functions use exact IDs (<span class="code-inline">P1</span>, <span class="code-inline">P2</span>, <span class="code-inline">P3</span>) matching the submitted PDF.</li>
+          <li><strong>File Naming Standard:</strong> Each standalone calculator follows <span class="code-inline">3105-[topic]-[problem]-macatangay.html</span>.</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- ===== INTERACTIVE PROBLEM SOLVERS ===== -->
+    <section id="solvers" class="card">
+      <div class="section-head">
+        <div>
+          <span class="pill-tag">Special Project Deliverables</span>
+          <h2>Interactive Problem Solvers</h2>
+        </div>
+        <span class="status-badge status-progress">0 / 3 Solvers Published</span>
+      </div>
+      <p class="muted">
+        Standalone HTML/JS calculators designed with live intermediate steps, input
+        validation (no NaN or division-by-zero errors), and embedded SVG sketches.
+      </p>
+
+      <div class="solver-grid">
+        <article class="solver-item">
+          <div>
+            <div class="solver-top">
+              <span class="solver-id">P1</span>
+              <span class="status-badge status-pending">Pending Upload</span>
+            </div>
+            <h3>Problem P1 Solver</h3>
+            <p class="muted">Standalone calculator assigned to Identifier P1 (handwritten solution waived once verified live).</p>
+            <ul class="solver-specs">
+              <li>DOM ID prefix: <span class="code-inline">solver-p1</span></li>
+              <li>Solver function: <span class="code-inline">solveP1()</span></li>
+              <li>SI units + dynamic SVG diagram</li>
+            </ul>
+          </div>
+          <!-- Replace button below when ready:
+               <a href="3105-topic-p1-macatangay.html" class="btn btn-primary btn-full">Open P1 Solver</a> -->
+          <button type="button" class="btn btn-disabled btn-full" disabled>Coming Soon</button>
+        </article>
+
+        <article class="solver-item">
+          <div>
+            <div class="solver-top">
+              <span class="solver-id">P2</span>
+              <span class="status-badge status-pending">Pending Upload</span>
+            </div>
+            <h3>Problem P2 Solver</h3>
+            <p class="muted">Standalone calculator assigned to Identifier P2 (handwritten solution waived once verified live).</p>
+            <ul class="solver-specs">
+              <li>DOM ID prefix: <span class="code-inline">solver-p2</span></li>
+              <li>Solver function: <span class="code-inline">solveP2()</span></li>
+              <li>SI units + dynamic SVG diagram</li>
+            </ul>
+          </div>
+          <!-- Replace button below when ready:
+               <a href="3105-topic-p2-macatangay.html" class="btn btn-primary btn-full">Open P2 Solver</a> -->
+          <button type="button" class="btn btn-disabled btn-full" disabled>Coming Soon</button>
+        </article>
+
+        <article class="solver-item">
+          <div>
+            <div class="solver-top">
+              <span class="solver-id">P3</span>
+              <span class="status-badge status-pending">Pending Upload</span>
+            </div>
+            <h3>Problem P3 Solver</h3>
+            <p class="muted">Standalone calculator assigned to Identifier P3 (handwritten solution waived once verified live).</p>
+            <ul class="solver-specs">
+              <li>DOM ID prefix: <span class="code-inline">solver-p3</span></li>
+              <li>Solver function: <span class="code-inline">solveP3()</span></li>
+              <li>SI units + dynamic SVG diagram</li>
+            </ul>
+          </div>
+          <!-- Replace button below when ready:
+               <a href="3105-topic-p3-macatangay.html" class="btn btn-primary btn-full">Open P3 Solver</a> -->
+          <button type="button" class="btn btn-disabled btn-full" disabled>Coming Soon</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== FORMULA SHEETS ===== -->
+    <section id="formulas" class="card">
+      <div class="section-head">
+        <div>
+          <span class="pill-tag">Quick Reference</span>
+          <h2>Formula Sheets &amp; SI Standards</h2>
+        </div>
+        <button type="button" id="print-btn" class="btn btn-outline no-print">Print / Save PDF</button>
+      </div>
+      <p class="muted">
+        Core governing equations and standard SI constants for quick verification alongside
+        the interactive solvers. Filter by keyword or topic below.
+      </p>
+
+      <div class="filter-bar no-print">
+        <input
+          type="search"
+          id="formula-search"
+          class="search-input"
+          placeholder="Search formulas (e.g., Manning, Bernoulli, stress, SI)..."
+          aria-label="Search formulas"
+        />
+        <div class="filter-group" role="group" aria-label="Filter formulas by topic">
+          <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-btn" data-filter="hydraulics" aria-pressed="false">Hydraulics</button>
+          <button type="button" class="filter-btn" data-filter="mechanics" aria-pressed="false">Mechanics</button>
+          <button type="button" class="filter-btn" data-filter="si" aria-pressed="false">SI Units</button>
+        </div>
+      </div>
+
+      <div class="formula-grid" id="formula-grid">
+        <article class="formula-card" data-category="hydraulics">
+          <span class="formula-cat">Hydraulics</span>
+          <h3>Continuity Equation</h3>
+          <div class="formula-eq">Q = A · v &nbsp;&nbsp;|&nbsp;&nbsp; A₁ · v₁ = A₂ · v₂</div>
+          <p class="formula-note">Discharge Q in m³/s, cross-sectional area A in m², mean velocity v in m/s.</p>
+        </article>
+
+        <article class="formula-card" data-category="hydraulics">
+          <span class="formula-cat">Hydraulics</span>
+          <h3>Bernoulli's Energy Equation</h3>
+          <div class="formula-eq">P₁/γ + z₁ + v₁²/(2g) = P₂/γ + z₂ + v₂²/(2g) + hₗ</div>
+          <p class="formula-note">All head terms in m; γ = 9.81 kN/m³ for water and g = 9.81 m/s².</p>
+        </article>
+
+        <article class="formula-card" data-category="hydraulics">
+          <span class="formula-cat">Hydraulics</span>
+          <h3>Manning's Open-Channel Flow (SI)</h3>
+          <div class="formula-eq">Q = (1 / n) · A · R^(2/3) · S^(1/2)</div>
+          <p class="formula-note">Hydraulic radius R = A / P (m), bed slope S (m/m), Manning's roughness n.</p>
+        </article>
+
+        <article class="formula-card" data-category="hydraulics">
+          <span class="formula-cat">Hydraulics</span>
+          <h3>Hydrostatic Force on Plane Surface</h3>
+          <div class="formula-eq">F = γ · h̄ · A &nbsp;&nbsp;|&nbsp;&nbsp; yₚ = ȳ + Iᶜ / (ȳ · A)</div>
+          <p class="formula-note">Resultant force F in kN; centroidal depth h̄ and center of pressure yₚ in m.</p>
+        </article>
+
+        <article class="formula-card" data-category="hydraulics">
+          <span class="formula-cat">Hydraulics</span>
+          <h3>Darcy–Weisbach Head Loss</h3>
+          <div class="formula-eq">hᶠ = f · (L / D) · (v² / 2g)</div>
+          <p class="formula-note">Friction factor f (dimensionless), pipe length L (m), inside diameter D (m).</p>
+        </article>
+
+        <article class="formula-card" data-category="mechanics">
+          <span class="formula-cat">Mechanics</span>
+          <h3>Equations of Static Equilibrium</h3>
+          <div class="formula-eq">∑Fₓ = 0 &nbsp;&nbsp;|&nbsp;&nbsp; ∑Fᵧ = 0 &nbsp;&nbsp;|&nbsp;&nbsp; ∑M = 0</div>
+          <p class="formula-note">Forces in N or kN; moments in N·m or kN·m about any chosen reference point.</p>
+        </article>
+
+        <article class="formula-card" data-category="mechanics">
+          <span class="formula-cat">Mechanics</span>
+          <h3>Flexural &amp; Shear Stress</h3>
+          <div class="formula-eq">σ = M · c / I &nbsp;&nbsp;|&nbsp;&nbsp; τ = V · Q / (I · b)</div>
+          <p class="formula-note">With M in N·mm, V in N, and section properties in mm, stress is in MPa (N/mm²).</p>
+        </article>
+
+        <article class="formula-card" data-category="si">
+          <span class="formula-cat">SI Units</span>
+          <h3>Standard Constants &amp; Conversions</h3>
+          <div class="formula-eq">1 kN = 1,000 N • 1 m = 1,000 mm • 1 MPa = 1 N/mm²</div>
+          <p class="formula-note">1 kPa = 1 kN/m² • g = 9.81 m/s² • γ (water) = 9.81 kN/m³ • ρ (water) = 1,000 kg/m³.</p>
+        </article>
+      </div>
+
+      <p id="formula-empty" class="empty-state" hidden>
+        No matching formulas found. Try clearing the search box or switching to "All".
+      </p>
+    </section>
+
+    <!-- ===== PROJECT CHECKLIST ===== -->
+    <section id="checklist" class="card">
+      <span class="pill-tag">Compliance Tracker</span>
+      <h2>Special Project Deliverable Checklist</h2>
+      <p class="muted">
+        Summary of submission requirements and current completion status for Section BSCE-3105.
+      </p>
+
+      <div class="table-wrap">
+        <table class="checklist-table">
+          <thead>
+            <tr>
+              <th scope="col">Deliverable</th>
+              <th scope="col">Requirement</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Hub Homepage (<span class="code-inline">index.html</span>)</strong></td>
+              <td>Main GitHub Pages entry file with navy/gold color scheme and project links.</td>
+              <td><span class="status-badge status-complete">Ready</span></td>
+            </tr>
+            <tr>
+              <td><strong>GitHub Pages Live URL</strong></td>
+              <td>Enable Pages under Settings &ndash; Pages (Branch: <span class="code-inline">main</span>, <span class="code-inline">/ (root)</span>).</td>
+              <td><span class="status-badge status-progress">Activate Next</span></td>
+            </tr>
+            <tr>
+              <td><strong>3 Standalone HTML Solvers</strong></td>
+              <td>Named <span class="code-inline">3105-[topic]-[problem]-macatangay.html</span> with SVG, SI units, live steps, and validation.</td>
+              <td><span class="status-badge status-pending">Pending</span></td>
+            </tr>
+            <tr>
+              <td><strong>Single Compiled PDF</strong></td>
+              <td>All problems listed with IDs (<span class="code-inline">P1, P2, P3...</span>); handwritten work attached for uncoded problems.</td>
+              <td><span class="status-badge status-pending">Pending</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <p>&copy; 2026 Rayniel B. Macatangay &bull; CE 410 Interactive Problem Solver Hub</p>
+    <p>Batangas State University — The National Engineering University &bull; For educational use.</p>
+    <a href="#top" class="back-top">Back to top &uarr;</a>
+  </footer>
+
+  <!-- ===== INTERACTIVE SCRIPTS ===== -->
+  <script>
+    (() => {
+      // Navigation active-state click handler
+      const navButtons = document.querySelectorAll('.nav-btn');
+      navButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          navButtons.forEach((item) => item.classList.remove('active'));
+          btn.classList.add('active');
+        });
+      });
+
+      // Automatically highlight active nav link while scrolling
+      const sections = document.querySelectorAll('main section[id]');
+      if ('IntersectionObserver' in window && sections.length > 0) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              const target = document.querySelector('.nav-btn[href="#' + entry.target.id + '"]');
+              if (!target) return;
+              navButtons.forEach((item) => item.classList.remove('active'));
+              target.classList.add('active');
+            });
+          },
+          { rootMargin: '-25% 0px -60% 0px' }
+        );
+        sections.forEach((section) => observer.observe(section));
+      }
+
+      // Formula Sheets live search & category filter
+      const searchInput = document.getElementById('formula-search');
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const formulaCards = document.querySelectorAll('.formula-card');
+      const emptyState = document.getElementById('formula-empty');
+      let activeCategory = 'all';
+
+      function applyFormulaFilter() {
+        if (!searchInput || !emptyState) return;
+        const query = searchInput.value.trim().toLowerCase();
+        let visibleCount = 0;
+
+        formulaCards.forEach((card) => {
+          const category = card.getAttribute('data-category') || '';
+          const text = (card.textContent || '').toLowerCase();
+          const matchesCategory = activeCategory === 'all' || category === activeCategory;
+          const matchesQuery = query === '' || text.includes(query);
+          const show = matchesCategory && matchesQuery;
+
+          card.hidden = !show;
+          if (show) visibleCount += 1;
+        });
+
+        emptyState.hidden = visibleCount > 0;
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyFormulaFilter);
+      }
+
+      filterButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+          activeCategory = button.getAttribute('data-filter') || 'all';
+          filterButtons.forEach((btn) => {
+            const isActive = btn === button;
+            btn.classList.toggle('active', isActive);
+            btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+          });
+          applyFormulaFilter();
+        });
+      });
+
+      // Print / Save PDF button
+      const printBtn = document.getElementById('print-btn');
+      if (printBtn) {
+        printBtn.addEventListener('click', () => {
+          window.print();
+        });
+      }
+    })();
+  </script>
+
+</body>
+</html>
