@@ -3,16 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rayniel B. Macatangay — Civil Engineering Problem Solver Hub</title>
+  <title>Problem P1: Concrete Gravity Dam Stability — RBM CE 410</title>
   <style>
     :root {
       --navy: #081529;
-      --navy-bar: #0b192c;
       --navy-pill: #13233b;
       --navy-border: #2a3f5f;
       --yellow: #facc15;
-      --yellow-soft: #fef3c7;
-      --bg: #f1f5f9;
+      --yellow-soft: #fef9c3;
+      --yellow-border: #eab308;
+      --blue: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --cyan: #0284c7;
+      --red: #dc2626;
+      --green-bg: #dcfce7;
+      --green-text: #166534;
+      --warn-bg: #fee2e2;
+      --warn-text: #991b1b;
+      --bg: #eef2f6;
       --card: #ffffff;
       --card-alt: #f8fafc;
       --text: #0f172a;
@@ -23,1399 +31,1317 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     [hidden] { display: none !important; }
-    html { scroll-behavior: smooth; }
 
     body {
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
     }
 
-    /* ===== HEADER & TAB PILLS ===== */
-    .site-header {
+    /* ===== TOP NAVY BAR ===== */
+    .topbar {
       background-color: var(--navy);
       color: #ffffff;
       border-bottom: 4px solid var(--yellow);
-      padding: 20px 24px 22px;
+      padding: 16px 24px;
     }
 
-    .header-inner, .container, .site-footer {
-      max-width: 1120px;
+    .topbar-inner {
+      max-width: 1180px;
       margin: 0 auto;
-      width: 100%;
-    }
-
-    .brand-row {
       display: flex;
       align-items: center;
-      gap: 18px;
+      justify-content: space-between;
+      gap: 16px;
       flex-wrap: wrap;
-      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
     }
 
     .brand-badge {
       background-color: var(--yellow);
       color: var(--navy);
       font-weight: 800;
-      font-size: 1.15rem;
+      font-size: 1rem;
       letter-spacing: 0.04em;
-      padding: 12px 20px;
-      border-radius: 10px;
+      padding: 10px 16px;
+      border-radius: 8px;
       white-space: nowrap;
     }
 
-    .brand-text h1 {
-      font-size: 1.6rem;
+    .brand h1 {
+      font-size: 1.3rem;
       font-weight: 800;
-      line-height: 1.25;
+      line-height: 1.2;
       color: #ffffff;
     }
 
-    .brand-text p {
-      font-size: 0.94rem;
+    .brand p {
+      font-size: 0.85rem;
       color: #cbd5e1;
-      margin-top: 3px;
+      margin-top: 2px;
     }
 
-    .nav-pills {
+    .topbar-actions {
       display: flex;
-      flex-wrap: wrap;
+      align-items: center;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
-    .nav-tab {
+    .back-btn, .print-btn {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
       font-family: inherit;
-      background-color: var(--navy-pill);
-      color: #ffffff;
-      border: 1px solid var(--navy-border);
-      padding: 10px 20px;
-      border-radius: 10px;
-      font-size: 0.93rem;
-      font-weight: 600;
+      color: var(--yellow);
+      background: transparent;
+      border: 1.5px solid var(--yellow);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
       cursor: pointer;
-      transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+      transition: background-color 0.2s, color 0.2s;
     }
 
-    .nav-tab:hover { border-color: var(--yellow); }
-
-    .nav-tab.active {
+    .back-btn:hover, .print-btn:hover {
       background-color: var(--yellow);
       color: var(--navy);
-      border-color: var(--yellow);
     }
 
-    /* ===== MAIN & CARDS ===== */
+    .topic-pill {
+      background-color: var(--navy-pill);
+      border: 1px solid var(--navy-border);
+      color: #f1f5f9;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    /* ===== MAIN CONTAINER ===== */
     .container {
-      flex: 1;
-      margin: 28px auto 48px;
-      padding: 0 24px;
-    }
-
-    .tab-panel {
+      max-width: 1180px;
+      margin: 24px auto 44px;
+      padding: 0 20px;
       display: flex;
       flex-direction: column;
-      gap: 24px;
+      gap: 22px;
     }
 
     .card {
       background-color: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 28px;
-      box-shadow: 0 2px 12px rgba(8, 21, 41, 0.05);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 2px 10px rgba(8, 21, 41, 0.05);
     }
 
-    .hero-card {
-      border-left: 6px solid var(--navy-bar);
-    }
-
-    .pill-tag {
+    .section-tag {
       display: inline-block;
       background-color: var(--yellow-soft);
       color: var(--navy);
+      border: 1px solid var(--yellow-border);
       font-size: 0.72rem;
       font-weight: 800;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      padding: 5px 12px;
+      padding: 4px 11px;
       border-radius: 999px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
-    .card h2 {
-      font-size: 1.45rem;
-      font-weight: 800;
+    /* ===== TITLE & PROBLEM STATEMENT ===== */
+    .title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 16px;
+    }
+
+    .title-block h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.46rem;
+      font-weight: 700;
       color: var(--navy);
       margin-bottom: 8px;
     }
 
-    .card h3 {
-      font-size: 1.06rem;
+    .source-pill {
+      display: inline-block;
+      background-color: #f1f5f9;
+      border: 1px solid var(--border-light);
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .convention-pill {
+      background-color: var(--yellow-soft);
+      border: 1px solid var(--yellow-border);
+      color: #422006;
+      font-size: 0.82rem;
       font-weight: 700;
-      color: var(--navy);
-      margin-bottom: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
     }
 
-    .muted { color: var(--muted); font-size: 0.95rem; }
-    .prose p + p { margin-top: 12px; }
-
-    .section-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-bottom: 6px;
+    .problem-statement {
+      background-color: var(--card-alt);
+      border-left: 4px solid var(--navy);
+      border-radius: 0 10px 10px 0;
+      padding: 14px 18px;
+      font-size: 0.94rem;
+      color: #1e293b;
+      margin-bottom: 22px;
     }
 
-    /* ===== HOME TWO-COLUMN LAYOUT ===== */
-    .two-col {
+    /* ===== WORKSPACE GRID (SVG + INPUTS) ===== */
+    .solver-layout {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1.18fr 0.82fr;
       gap: 24px;
-      align-items: stretch;
+      align-items: start;
     }
 
-    .avatar-wrap {
-      display: flex;
-      justify-content: center;
-      margin: 14px 0 18px;
+    .svg-panel {
+      background-color: var(--card-alt);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 14px;
     }
 
-    .avatar-ring {
-      width: 175px;
-      height: 175px;
-      border-radius: 50%;
-      border: 5px solid var(--yellow);
-      background-color: #ffffff;
-      box-shadow: 0 6px 18px rgba(8, 21, 41, 0.14);
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .avatar-ring img {
+    .svg-wrap {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center top;
+      background-color: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .svg-wrap svg {
+      width: 100%;
+      height: auto;
       display: block;
     }
 
-    .avatar-fallback {
-      width: 100%;
-      height: 100%;
-      background-color: var(--navy);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+    .interactive-el { cursor: pointer; outline: none; }
+    .interactive-el:hover, .interactive-el:focus { filter: brightness(0.92); }
 
-    .profile-meta {
-      text-align: center;
-      font-weight: 700;
-      font-size: 0.9rem;
-      color: var(--navy);
-      margin-bottom: 14px;
-    }
-
-    .guide-list {
-      margin-top: 10px;
-      padding-left: 20px;
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
-
-    .guide-list li { margin-bottom: 8px; }
-    .guide-list strong { color: var(--navy); }
-
-    /* ===== BUTTONS ===== */
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin: 16px 0 22px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      text-decoration: none;
-      font-family: inherit;
-      font-weight: 600;
-      font-size: 0.9rem;
-      padding: 10px 16px;
-      border-radius: 8px;
-      border: 1.5px solid var(--navy);
-      cursor: pointer;
-      transition: background-color 0.2s, color 0.2s, border-color 0.2s;
-    }
-
-    .btn-primary { background-color: var(--navy); color: #ffffff; }
-    .btn-primary:hover { background-color: var(--yellow); color: var(--navy); border-color: var(--yellow); }
-
-    .btn-outline { background-color: #ffffff; color: var(--navy); }
-    .btn-outline:hover { background-color: var(--navy); color: #ffffff; }
-
-    .btn-fb { background-color: #1877f2; border-color: #1877f2; color: #ffffff; }
-    .btn-fb:hover { background-color: #145dbf; border-color: #145dbf; }
-
-    .btn-ig { background-color: #c13584; border-color: #c13584; color: #ffffff; }
-    .btn-ig:hover { background-color: #9e266b; border-color: #9e266b; }
-
-    .btn-small { padding: 7px 14px; font-size: 0.85rem; }
-    .btn-full { width: 100%; }
-
-    .btn-disabled, .btn:disabled {
-      background-color: var(--border-light);
-      color: var(--muted);
-      border-color: var(--border);
-      cursor: not-allowed;
-    }
-
-    /* ===== FOLDERS (SUBJECTS & MODULES) ===== */
-    .folder-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
-      margin-top: 22px;
-    }
-
-    .folder-grid-2 {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    .folder-card {
-      position: relative;
-      text-align: left;
-      width: 100%;
-      font-family: inherit;
-      background-color: var(--card-alt);
-      border: 1.5px solid var(--border);
-      border-radius: 0 12px 12px 12px;
-      padding: 20px 18px 18px;
-      cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
-    }
-
-    .folder-card::before {
-      content: "";
-      position: absolute;
-      top: -11px;
-      left: -1.5px;
-      width: 78px;
-      height: 11px;
-      background-color: var(--yellow);
-      border: 1.5px solid var(--border);
-      border-bottom: none;
-      border-radius: 7px 7px 0 0;
-    }
-
-    .folder-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--navy);
-      box-shadow: 0 6px 14px rgba(8, 21, 41, 0.1);
-    }
-
-    .folder-card.active {
-      background-color: #fffbeb;
-      border-color: var(--navy);
-      box-shadow: 0 6px 16px rgba(8, 21, 41, 0.12);
-    }
-
-    .folder-card.active::before {
-      background-color: var(--navy);
-      border-color: var(--navy);
-    }
-
-    .folder-icon-row {
+    .svg-controls {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    .inspector-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background-color: #f1f5f9;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-top: 10px;
+      font-size: 0.84rem;
+    }
+
+    .inspector-bar strong { color: var(--navy); }
+    .svg-tag { color: var(--muted); font-size: 0.78rem; font-weight: 700; white-space: nowrap; }
+
+    /* ===== INPUTS PANEL ===== */
+    .inputs-panel h3 {
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
       margin-bottom: 10px;
     }
 
-    .badge-dark {
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      background-color: var(--navy);
-      color: var(--yellow);
-      padding: 3px 9px;
-      border-radius: 6px;
-      white-space: nowrap;
+    .inputs-panel h3.sub-head {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-light);
     }
 
-    .badge-muted {
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      background-color: var(--border-light);
-      color: var(--muted);
-      padding: 3px 9px;
-      border-radius: 6px;
-      white-space: nowrap;
-    }
-
-    .folder-title { font-size: 1.08rem; font-weight: 800; color: var(--navy); }
-    .folder-desc { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
-
-    .folder-panel {
-      margin-top: 20px;
-      padding: 22px;
-      border-radius: 12px;
-      background-color: var(--card-alt);
-      border: 1px solid var(--border);
-      border-left: 5px solid var(--yellow);
-    }
-
-    .folder-panel-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .code-inline {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.82rem;
-      background-color: #ffffff;
-      border: 1px solid var(--border-light);
-      color: var(--navy);
-      padding: 2px 6px;
-      border-radius: 5px;
-    }
-
-    /* ===== SOLVER CARDS ===== */
-    .solver-grid {
+    .input-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      margin-top: 14px;
-    }
-
-    .solver-card {
-      background-color: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .solver-card.alt { background-color: var(--card-alt); }
-
-    .solver-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .solver-specs {
-      margin-top: 8px;
-      padding-left: 18px;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    .solver-specs li { margin-bottom: 4px; }
-
-    /* ===== FILTERS & SEARCH ===== */
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      margin: 14px 0 18px;
-    }
-
-    .search-input {
-      flex: 1 1 240px;
-      min-width: 200px;
-      padding: 10px 14px;
-      font-family: inherit;
-      font-size: 0.92rem;
-      color: var(--text);
-      background-color: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-    }
-
-    .search-input:focus { outline: 2px solid var(--yellow); border-color: var(--navy); }
-    .filter-group { display: flex; flex-wrap: wrap; gap: 8px; }
-
-    .filter-btn {
-      font-family: inherit;
-      font-size: 0.85rem;
-      font-weight: 600;
-      padding: 8px 14px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background-color: var(--card-alt);
-      color: var(--navy);
-      cursor: pointer;
-      transition: background-color 0.2s, color 0.2s, border-color 0.2s;
-    }
-
-    .filter-btn:hover { border-color: var(--navy); }
-    .filter-btn.active {
-      background-color: var(--navy);
-      color: var(--yellow);
-      border-color: var(--navy);
-    }
-
-    /* ===== FORMULA SHEETS ===== */
-    .formula-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-    }
-
-    .formula-card {
-      background-color: var(--card-alt);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--navy);
-      border-radius: 12px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      break-inside: avoid;
-    }
-
-    .formula-cat {
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .formula-eq {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.94rem;
-      font-weight: 700;
-      color: var(--navy);
-      background-color: #ffffff;
-      border: 1px solid var(--border-light);
-      border-radius: 8px;
-      padding: 10px 12px;
-      overflow-x: auto;
-    }
-
-    .formula-note { font-size: 0.87rem; color: var(--muted); }
-
-    /* ===== LESSONS & YOUTUBE VIDEOS ===== */
-    .lesson-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      margin-top: 12px;
-    }
-
-    .lesson-card {
-      background-color: #ffffff;
-      border: 1px solid var(--border);
-      border-top: 4px solid var(--navy);
-      border-radius: 12px;
-      padding: 18px;
-    }
-
-    .lesson-card p { font-size: 0.89rem; color: var(--muted); margin-top: 4px; }
-
-    .video-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-      margin-top: 10px;
-    }
-
-    .video-card {
-      background-color: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      grid-template-columns: 1fr 1fr;
       gap: 12px;
     }
 
-    .video-tag {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: #b91c1c;
-      background-color: #fee2e2;
-      padding: 3px 9px;
-      border-radius: 6px;
+    .field label {
+      display: block;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 5px;
+    }
+
+    .input-box {
+      display: flex;
+      align-items: center;
+      background-color: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 0 11px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .input-box:focus-within {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+    }
+
+    .input-box input {
+      width: 100%;
+      border: none;
+      outline: none;
+      padding: 9px 4px 9px 0;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--navy);
+      background: transparent;
+    }
+
+    .unit {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      padding-left: 6px;
+      white-space: nowrap;
+    }
+
+    .action-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .reset-btn {
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 7px;
+      border: 1.5px solid var(--navy);
+      background-color: #ffffff;
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    .reset-btn:hover {
+      background-color: var(--navy);
+      color: #ffffff;
+    }
+
+    .strip-note {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .error-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background-color: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      font-size: 0.87rem;
+      font-weight: 600;
+    }
+
+    /* ===== SEPARATED FORMULAS CARD ===== */
+    .formulas-card { border-left: 5px solid var(--yellow-border); }
+
+    .formulas-card h2, .steps-card h2, .final-card h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.28rem;
+      font-weight: 700;
+      color: var(--navy);
       margin-bottom: 6px;
     }
 
-    .video-card p { font-size: 0.88rem; color: var(--muted); }
-
-    .empty-state {
-      text-align: center;
-      padding: 24px;
+    .card-lead {
+      font-size: 0.9rem;
       color: var(--muted);
-      background-color: #ffffff;
-      border: 1px dashed var(--border);
-      border-radius: 12px;
-      margin-top: 12px;
+      margin-bottom: 16px;
     }
 
-    /* ===== FOOTER ===== */
-    .site-footer {
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .formula-group {
+      background-color: var(--card-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 15px 16px;
+      break-inside: avoid;
+    }
+
+    .formula-group h3 {
+      font-size: 0.86rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .eq-line {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--navy);
+      background-color: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      padding: 6px 10px;
+      margin-bottom: 6px;
+      overflow-x: auto;
+    }
+
+    .eq-note { font-size: 0.8rem; color: var(--muted); }
+
+    /* ===== STEP-BY-STEP SOLUTION CARD ===== */
+    .steps-card { border-left: 5px solid var(--blue); }
+
+    .step-blocks {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .step-block {
+      background-color: var(--card-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      break-inside: avoid;
+    }
+
+    .step-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .step-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .step-num {
+      display: inline-block;
+      background-color: var(--navy);
+      color: var(--yellow);
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 5px;
+      margin-right: 8px;
+    }
+
+    .calc-line {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9rem;
+      color: #1e293b;
+      background-color: #ffffff;
+      border: 1px solid var(--border-light);
+      border-left: 3px solid var(--blue);
+      border-radius: 6px;
+      padding: 8px 12px;
+      margin-top: 7px;
+      overflow-x: auto;
+    }
+
+    .calc-line strong { color: var(--navy); }
+
+    .step-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .status-pill {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .status-safe { background-color: var(--green-bg); color: var(--green-text); }
+    .status-unsafe { background-color: var(--warn-bg); color: var(--warn-text); }
+
+    /* ===== BOXED FINAL ANSWERS CARD ===== */
+    .final-card {
+      border: 2.5px solid var(--navy);
+      background-color: #ffffff;
+    }
+
+    .boxed-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 14px 0 22px;
+    }
+
+    .answer-box {
+      border: 3px solid var(--navy);
+      outline: 2px solid var(--yellow);
+      outline-offset: -7px;
+      border-radius: 12px;
+      padding: 20px 18px;
+      background-color: var(--blue-soft);
+      text-align: center;
+      break-inside: avoid;
+    }
+
+    .answer-box-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .answer-box-value {
+      font-size: 1.72rem;
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+
+    .answer-box-sub {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--blue);
+      margin-top: 6px;
+    }
+
+    .summary-table-wrap { overflow-x: auto; }
+
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    .summary-table th, .summary-table td {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .summary-table th {
+      background-color: var(--navy);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .summary-table td.num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .summary-table tbody tr:nth-child(even) { background-color: var(--card-alt); }
+
+    .footer {
       text-align: center;
       color: var(--muted);
-      font-size: 0.88rem;
-      padding: 20px 24px 32px;
-      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+      padding: 0 20px 32px;
     }
 
     /* ===== RESPONSIVE ===== */
     @media (max-width: 920px) {
-      .two-col, .formula-grid, .lesson-grid { grid-template-columns: 1fr; }
-      .folder-grid { grid-template-columns: repeat(2, 1fr); }
-      .solver-grid { grid-template-columns: 1fr; }
+      .solver-layout { grid-template-columns: 1fr; }
+      .formula-grid { grid-template-columns: 1fr; }
+      .boxed-grid { grid-template-columns: 1fr; }
     }
 
-    @media (max-width: 640px) {
-      .folder-grid, .folder-grid-2, .video-grid { grid-template-columns: 1fr; }
-      .card { padding: 20px; }
-      .brand-text h1 { font-size: 1.32rem; }
-      .nav-tab { padding: 9px 14px; font-size: 0.86rem; }
+    @media (max-width: 560px) {
+      .input-grid { grid-template-columns: 1fr; }
+      .card { padding: 18px; }
+      .brand h1 { font-size: 1.12rem; }
     }
 
-    /* ===== PRINT ===== */
+    /* ===== PRINT / PDF ===== */
     @media print {
       body { background-color: #ffffff; }
-      .site-header { background: #ffffff; color: #000000; border-bottom: 2px solid #000000; padding: 0 0 12px; }
+      .topbar { background: #ffffff; color: #000000; border-bottom: 2px solid #000000; padding: 0 0 12px; }
       .brand-badge { border: 1px solid #000000; }
-      .brand-text h1, .brand-text p { color: #000000; }
-      .nav-pills, .filter-bar, .no-print { display: none !important; }
-      .container { margin: 16px auto; padding: 0; }
-      .card { box-shadow: none; border: 1px solid #94a3b8; padding: 16px; break-inside: avoid; }
+      .brand h1, .brand p { color: #000000; }
+      .topbar-actions, .no-print { display: none !important; }
+      .container { margin: 14px auto; padding: 0; gap: 14px; }
+      .card { box-shadow: none; padding: 16px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- ===== HEADER & TAB NAVIGATION ===== -->
-  <header class="site-header">
-    <div class="header-inner">
-      <div class="brand-row">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
         <div class="brand-badge">RBM</div>
-        <div class="brand-text">
-          <h1>Civil Engineering Problem Solver Hub</h1>
-          <p>Structured Subject Folders, Formula Sheets, Modules &amp; Interactive Problem Solvers</p>
+        <div>
+          <h1>Problem P1: Concrete Gravity Dam Stability</h1>
+          <p>CE 410 Hydraulics Hub &bull; Situation 5 &bull; SI (kN/m, kN&middot;m/m, kN/m&sup3;, m)</p>
         </div>
       </div>
 
-      <nav class="nav-pills" role="tablist" aria-label="Main navigation tabs">
-        <button type="button" class="nav-tab active" data-tab="home" role="tab" aria-selected="true">Home</button>
-        <button type="button" class="nav-tab" data-tab="subjects" role="tab" aria-selected="false">Subjects</button>
-        <button type="button" class="nav-tab" data-tab="formulas" role="tab" aria-selected="false">Formula Sheets</button>
-        <button type="button" class="nav-tab" data-tab="modules" role="tab" aria-selected="false">Modules</button>
-        <button type="button" class="nav-tab" data-tab="solvers" role="tab" aria-selected="false">Interactive Problem Solvers</button>
-      </nav>
+      <div class="topbar-actions">
+        <a href="index.html#subjects" class="back-btn">&larr; Back</a>
+        <button type="button" id="p1-print-btn" class="print-btn">Print / Save PDF</button>
+        <span class="topic-pill">Hydraulics</span>
+      </div>
     </div>
   </header>
 
-  <main class="container">
+  <main class="container" id="solver-p1">
 
-    <!-- ==================== TAB 1: HOME ==================== -->
-    <section id="tab-home" class="tab-panel" role="tabpanel">
-      <article class="card hero-card">
-        <span class="pill-tag">About the Student</span>
-        <h2>Welcome to Rayniel B. Macatangay — Civil Engineering Problem Solver Hub</h2>
-        <p class="muted">
-          BSCE-3105 • Hydraulics (CE 410) interactive problem solvers, printable SI-unit
-          formula sheets, and organized study modules for Batangas State University — The
-          National Engineering University.
-        </p>
-      </article>
-
-      <div class="two-col">
-        <article class="card prose">
-          <span class="pill-tag">Student Profile</span>
-          <h2>Rayniel B. Macatangay</h2>
-
-          <div class="avatar-wrap">
-            <div class="avatar-ring">
-              <img id="profile-img" src="profile.jpg" alt="Portrait of Rayniel B. Macatangay" />
-              <div id="profile-fallback" class="avatar-fallback" hidden>
-                <svg width="80" height="80" viewBox="0 0 24 24" fill="none" role="img" aria-label="Profile icon">
-                  <circle cx="12" cy="8" r="4" fill="#facc15" />
-                  <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" fill="#facc15" />
-                </svg>
-              </div>
-            </div>
-          </div>
-
-          <p class="profile-meta">3rd Year BS Civil Engineering • BSCE-3105 • SR Code: 24-08199</p>
-
-          <p class="muted">
-            I am <strong>Rayniel B. Macatangay</strong>, a third-year Bachelor of Science in Civil
-            Engineering student in section <strong>BSCE-3105</strong> at Batangas State University —
-            The National Engineering University.
-          </p>
-          <p class="muted">
-            This hub centers on <strong>Hydraulics (CE 410)</strong>, covering fluid properties,
-            hydrostatic pressure and forces on submerged surfaces, buoyancy, continuity,
-            Bernoulli's and the general energy equation, Darcy–Weisbach pipe friction losses,
-            orifices, weirs, and Manning's open-channel flow.
-          </p>
-          <p class="muted">
-            Every interactive solver pairs SI-unit inputs with live step-by-step intermediate
-            solutions and SVG diagrams so manual calculations can be verified clearly. This hub is
-            an ongoing project, with additional subjects and problem solvers being added over time.
-          </p>
-        </article>
-
-        <article class="card">
-          <span class="pill-tag">Connect &amp; Socials</span>
-          <h2>Social Media &amp; Project Links</h2>
-          <p class="muted">
-            Connect with me on social media or view the source repository for this project:
-          </p>
-
-          <div class="btn-row">
-            <a href="https://www.facebook.com/renren.macatangay.13" target="_blank" rel="noopener noreferrer" class="btn btn-fb">Facebook</a>
-            <a href="https://www.instagram.com/xoxonieel/" target="_blank" rel="noopener noreferrer" class="btn btn-ig">Instagram</a>
-            <a href="https://github.com/xoxoniel" target="_blank" rel="noopener noreferrer" class="btn btn-primary">GitHub Profile</a>
-            <a href="https://github.com/xoxoniel/CE-PROBLEM-SOLVER" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Source Repository</a>
-          </div>
-
-          <h3>Quick Hub Guide</h3>
-          <ul class="guide-list">
-            <li><strong>Subjects:</strong> Open folders for Hydraulics (CE 410) and upcoming subjects to access each subject's interactive problems.</li>
-            <li><strong>Formula Sheets:</strong> Search or filter Hydraulics equations by topic, then print or save as a clean PDF.</li>
-            <li><strong>Modules:</strong> Browse the Lessons folder and YouTube Links folder for guided study references.</li>
-            <li><strong>Interactive Problem Solvers:</strong> View every created interactive calculator together in one place.</li>
-          </ul>
-        </article>
+    <!-- ==================== PROBLEM & INTERACTIVE WORKSPACE ==================== -->
+    <section class="card">
+      <div class="title-row">
+        <div class="title-block">
+          <h2>Problem P1: Trapezoidal Concrete Gravity Dam (Situation 5)</h2>
+          <span class="source-pill">Source: CE 410 Hydraulics — Quiz 1 Reference Problem</span>
+        </div>
+        <span class="convention-pill">1 m strip length &bull; Uplift neglected &bull; Moments about TOE</span>
       </div>
-    </section>
 
-    <!-- ==================== TAB 2: SUBJECTS ==================== -->
-    <section id="tab-subjects" class="tab-panel" role="tabpanel" hidden>
-      <div class="card">
-        <span class="pill-tag">Course Folders</span>
-        <h2>Subjects</h2>
-        <p class="muted">
-          Select a subject folder below to open its respective interactive problems.
-        </p>
+      <p class="problem-statement">
+        <strong>Situation 5:</strong> A concrete gravity dam has a trapezoidal cross-section as shown in the figure, with a top crest width of <strong>d</strong>, a bottom base width of <strong>b</strong>, and a total height of <strong>c</strong>. On the upstream side, the water reaches a depth of <strong>a</strong>. Neglecting hydrostatic uplift, assume the unit weight of concrete is <strong>23.5 kN/m&sup3;</strong> and the coefficient of friction between the dam's base and the foundation is <strong>0.55</strong>. Determine the factor of safety against sliding, the factor of safety against overturning, and the overturning moment acting on the dam (in kN&middot;m/m).
+      </p>
 
-        <div class="folder-grid" role="tablist" aria-label="Subject folders">
-          <button type="button" class="folder-card active" data-subject-folder="hydraulics" role="tab" aria-selected="true">
-            <div class="folder-icon-row">
-              <svg width="34" height="28" viewBox="0 0 24 20" fill="none" aria-hidden="true">
-                <path d="M1 3C1 1.9 1.9 1 3 1H9L11 3.5H21C22.1 3.5 23 4.4 23 5.5V17C23 18.1 22.1 19 21 19H3C1.9 19 1 18.1 1 17V3Z" fill="#081529"/>
-                <rect x="3" y="6" width="18" height="10" rx="1.5" fill="#facc15" opacity="0.25"/>
-              </svg>
-              <span class="badge-dark">CE 410</span>
-            </div>
-            <div class="folder-title">Hydraulics</div>
-            <p class="folder-desc">CE 410 • Problems P1–P3</p>
-          </button>
+      <div class="solver-layout">
+        <!-- LEFT: DYNAMIC SVG DIAGRAM -->
+        <div class="svg-panel">
+          <div class="svg-wrap">
+            <svg viewBox="0 0 600 345" role="img" aria-label="Interactive cross-section diagram of concrete gravity dam with water depth a, base b, height c, crest d, weight components W1 and W2, and hydrostatic force Fh">
+              <defs>
+                <linearGradient id="p1WaterGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#e0f2fe" />
+                  <stop offset="100%" stop-color="#bae6fd" />
+                </linearGradient>
+                <linearGradient id="p1PrismGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#0284c7" stop-opacity="0.16" />
+                  <stop offset="100%" stop-color="#0284c7" stop-opacity="0.34" />
+                </linearGradient>
+                <pattern id="p1SoilHatch" width="12" height="12" patternUnits="userSpaceOnUse">
+                  <rect width="12" height="12" fill="#f8fafc" />
+                  <path d="M0 12 L12 0 M-3 3 L3 -3 M9 15 L15 9" stroke="#94a3b8" stroke-width="1.3" />
+                </pattern>
+                <pattern id="p1ConcreteTex" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <rect width="24" height="24" fill="#e5e7eb" />
+                  <polygon points="4,7 9,4 7,10" fill="none" stroke="#9ca3af" stroke-width="0.9" />
+                  <circle cx="17" cy="9" r="1" fill="#9ca3af" />
+                  <polygon points="15,18 20,16 18,21" fill="none" stroke="#9ca3af" stroke-width="0.9" />
+                  <circle cx="6" cy="19" r="0.9" fill="#9ca3af" />
+                </pattern>
+                <marker id="p1ArrowDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a" />
+                </marker>
+                <marker id="p1ArrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
+                </marker>
+                <marker id="p1ArrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#0369a1" />
+                </marker>
+              </defs>
 
-          <button type="button" class="folder-card" data-subject-folder="sub1" role="tab" aria-selected="false">
-            <div class="folder-icon-row">
-              <svg width="34" height="28" viewBox="0 0 24 20" fill="none" aria-hidden="true">
-                <path d="M1 3C1 1.9 1.9 1 3 1H9L11 3.5H21C22.1 3.5 23 4.4 23 5.5V17C23 18.1 22.1 19 21 19H3C1.9 19 1 18.1 1 17V3Z" fill="#081529"/>
-                <rect x="3" y="6" width="18" height="10" rx="1.5" fill="#facc15" opacity="0.25"/>
-              </svg>
-              <span class="badge-muted">Soon</span>
-            </div>
-            <div class="folder-title">Subject 1</div>
-            <p class="folder-desc">Upcoming course folder</p>
-          </button>
+              <!-- Water region -->
+              <rect id="p1-svg-water" x="34" y="130" width="206" height="144" fill="url(#p1WaterGrad)" />
+              <line id="p1-svg-wsurf" x1="34" y1="130" x2="240" y2="130" stroke="#0284c7" stroke-width="2.4" />
+              <polygon id="p1-svg-wtri" points="118,130 111,119 125,119" fill="none" stroke="#0284c7" stroke-width="1.8" />
+              <line id="p1-svg-wrip1" x1="108" y1="136" x2="128" y2="136" stroke="#0284c7" stroke-width="1.2" />
+              <line id="p1-svg-wrip2" x1="112" y1="141" x2="124" y2="141" stroke="#0284c7" stroke-width="1.1" />
+              <text id="p1-svg-upstream-lbl" x="108" y="170" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">Upstream</text>
 
-          <button type="button" class="folder-card" data-subject-folder="sub2" role="tab" aria-selected="false">
-            <div class="folder-icon-row">
-              <svg width="34" height="28" viewBox="0 0 24 20" fill="none" aria-hidden="true">
-                <path d="M1 3C1 1.9 1.9 1 3 1H9L11 3.5H21C22.1 3.5 23 4.4 23 5.5V17C23 18.1 22.1 19 21 19H3C1.9 19 1 18.1 1 17V3Z" fill="#081529"/>
-                <rect x="3" y="6" width="18" height="10" rx="1.5" fill="#facc15" opacity="0.25"/>
-              </svg>
-              <span class="badge-muted">Soon</span>
-            </div>
-            <div class="folder-title">Subject 2</div>
-            <p class="folder-desc">Upcoming course folder</p>
-          </button>
+              <!-- Force / Pressure overlay group -->
+              <g id="p1-svg-forces-group">
+                <!-- Pressure prism -->
+                <polygon id="p1-svg-prism" points="240,130 240,274 175,274" fill="url(#p1PrismGrad)" stroke="#0284c7" stroke-width="1.6" class="interactive-el" tabindex="0" role="button" data-inspect="fh" aria-label="Hydrostatic pressure prism" />
+                <!-- Fh horizontal force arrow -->
+                <g class="interactive-el" tabindex="0" role="button" data-inspect="fh" aria-label="Horizontal hydrostatic force Fh">
+                  <line id="p1-svg-fh-arrow" x1="118" y1="226" x2="235" y2="226" stroke="#dc2626" stroke-width="3.2" marker-end="url(#p1ArrowRed)" />
+                  <rect id="p1-svg-fh-bg" x="78" y="198" width="110" height="20" rx="5" fill="#ffffff" stroke="#dc2626" stroke-width="1.2" />
+                  <text id="p1-svg-fh-lbl" x="133" y="212" text-anchor="middle" font-size="10.5" font-weight="800" fill="#dc2626">F&#x2095; = 240.35 kN/m</text>
+                </g>
+                <!-- a/3 dim -->
+                <line id="p1-svg-a3-line" x1="165" y1="228" x2="165" y2="272" stroke="#0369a1" stroke-width="1.3" marker-start="url(#p1ArrowBlue)" marker-end="url(#p1ArrowBlue)" />
+                <rect id="p1-svg-a3-bg" x="100" y="241" width="62" height="16" rx="3" fill="#ffffff" opacity="0.92" />
+                <text id="p1-svg-a3-lbl" x="131" y="253" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0369a1">a/3=2.33m</text>
+                <!-- Fv = 0 badge -->
+                <rect x="44" y="92" width="60" height="19" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1" />
+                <text x="74" y="105" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">F&#x1d65; = 0</text>
+              </g>
 
-          <button type="button" class="folder-card" data-subject-folder="sub3" role="tab" aria-selected="false">
-            <div class="folder-icon-row">
-              <svg width="34" height="28" viewBox="0 0 24 20" fill="none" aria-hidden="true">
-                <path d="M1 3C1 1.9 1.9 1 3 1H9L11 3.5H21C22.1 3.5 23 4.4 23 5.5V17C23 18.1 22.1 19 21 19H3C1.9 19 1 18.1 1 17V3Z" fill="#081529"/>
-                <rect x="3" y="6" width="18" height="10" rx="1.5" fill="#facc15" opacity="0.25"/>
-              </svg>
-              <span class="badge-muted">Soon</span>
-            </div>
-            <div class="folder-title">Subject 3</div>
-            <p class="folder-desc">Upcoming course folder</p>
-          </button>
+              <!-- Concrete Gravity Dam Body -->
+              <polygon id="p1-svg-dam" points="240,89 315,89 390,274 240,274" fill="url(#p1ConcreteTex)" stroke="#0f172a" stroke-width="2.5" class="interactive-el" tabindex="0" role="button" data-inspect="dam" aria-label="Concrete gravity dam cross-section" />
+
+              <!-- Split line + W1 / W2 force arrows -->
+              <g id="p1-svg-weights-group">
+                <line id="p1-svg-split" x1="315" y1="89" x2="315" y2="274" stroke="#334155" stroke-width="1.4" stroke-dasharray="5 4" />
+                <!-- W1 -->
+                <g id="p1-svg-w1-group" class="interactive-el" tabindex="0" role="button" data-inspect="w1" aria-label="Rectangular concrete weight W1">
+                  <line id="p1-svg-w1-arrow" x1="277" y1="96" x2="277" y2="160" stroke="#dc2626" stroke-width="2.6" marker-end="url(#p1ArrowRed)" />
+                  <rect id="p1-svg-w1-bg" x="260" y="166" width="34" height="18" rx="4" fill="#ffffff" stroke="#dc2626" stroke-width="1.1" />
+                  <text id="p1-svg-w1-lbl" x="277" y="179" text-anchor="middle" font-size="10.5" font-weight="800" fill="#dc2626">W&#x2081;</text>
+                </g>
+                <!-- W2 -->
+                <g id="p1-svg-w2-group" class="interactive-el" tabindex="0" role="button" data-inspect="w2" aria-label="Triangular concrete weight W2">
+                  <line id="p1-svg-w2-arrow" x1="340" y1="162" x2="340" y2="218" stroke="#dc2626" stroke-width="2.6" marker-end="url(#p1ArrowRed)" />
+                  <rect id="p1-svg-w2-bg" x="323" y="224" width="34" height="18" rx="4" fill="#ffffff" stroke="#dc2626" stroke-width="1.1" />
+                  <text id="p1-svg-w2-lbl" x="340" y="237" text-anchor="middle" font-size="10.5" font-weight="800" fill="#dc2626">W&#x2082;</text>
+                </g>
+              </g>
+
+              <!-- Dam & Downstream labels -->
+              <text id="p1-svg-dam-lbl" x="305" y="261" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Dam Section</text>
+              <text id="p1-svg-down-lbl" x="374" y="170" font-size="12.5" font-weight="600" fill="#0f172a">Downstream</text>
+
+              <!-- Ground / Foundation hatched strip -->
+              <rect x="28" y="274" width="544" height="22" fill="url(#p1SoilHatch)" />
+              <line x1="28" y1="274" x2="572" y2="274" stroke="#0f172a" stroke-width="2.4" />
+
+              <!-- TOE marker -->
+              <g class="interactive-el" tabindex="0" role="button" data-inspect="toe" aria-label="Dam toe pivot point">
+                <circle id="p1-svg-toe-dot" cx="390" cy="274" r="5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5" />
+                <rect id="p1-svg-toe-bg" x="398" y="279" width="42" height="17" rx="4" fill="#081529" />
+                <text id="p1-svg-toe-lbl" x="419" y="291" text-anchor="middle" font-size="9.5" font-weight="800" fill="#facc15">TOE</text>
+              </g>
+
+              <!-- Dimension: a (water depth) -->
+              <line id="p1-svg-dim-a-top" x1="34" y1="130" x2="68" y2="130" stroke="#334155" stroke-width="1" />
+              <line id="p1-svg-dim-a-line" x1="56" y1="132" x2="56" y2="272" stroke="#0f172a" stroke-width="1.5" marker-start="url(#p1ArrowDark)" marker-end="url(#p1ArrowDark)" />
+              <rect id="p1-svg-dim-a-bg" x="28" y="191" width="56" height="18" rx="3" fill="#ffffff" opacity="0.92" />
+              <text id="p1-svg-dim-a-lbl" x="56" y="204" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">a = 7.00m</text>
+
+              <!-- Dimension: d (top crest width) -->
+              <line id="p1-svg-dim-d-l" x1="240" y1="44" x2="240" y2="85" stroke="#334155" stroke-width="1" />
+              <line id="p1-svg-dim-d-r" x1="315" y1="44" x2="315" y2="85" stroke="#334155" stroke-width="1" />
+              <line id="p1-svg-dim-d-line" x1="242" y1="54" x2="313" y2="54" stroke="#0f172a" stroke-width="1.5" marker-start="url(#p1ArrowDark)" marker-end="url(#p1ArrowDark)" />
+              <text id="p1-svg-dim-d-lbl" x="277" y="42" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">d = 2.50 m</text>
+
+              <!-- Dimension: b (bottom base width) -->
+              <line id="p1-svg-dim-b-l" x1="240" y1="278" x2="240" y2="324" stroke="#334155" stroke-width="1" />
+              <line id="p1-svg-dim-b-r" x1="390" y1="278" x2="390" y2="324" stroke="#334155" stroke-width="1" />
+              <line id="p1-svg-dim-b-line" x1="242" y1="314" x2="388" y2="314" stroke="#0f172a" stroke-width="1.5" marker-start="url(#p1ArrowDark)" marker-end="url(#p1ArrowDark)" />
+              <text id="p1-svg-dim-b-lbl" x="315" y="332" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">b = 5.00 m</text>
+
+              <!-- Dimension: c (total height) -->
+              <line id="p1-svg-dim-c-top" x1="320" y1="89" x2="520" y2="89" stroke="#334155" stroke-width="1" stroke-dasharray="4 3" />
+              <line id="p1-svg-dim-c-line" x1="506" y1="91" x2="506" y2="272" stroke="#0f172a" stroke-width="1.5" marker-start="url(#p1ArrowDark)" marker-end="url(#p1ArrowDark)" />
+              <rect x="478" y="172" width="58" height="18" rx="3" fill="#ffffff" />
+              <text id="p1-svg-dim-c-lbl" x="507" y="185" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">c = 9.00m</text>
+            </svg>
+          </div>
+
+          <div class="svg-controls no-print">
+            <label class="toggle-label">
+              <input type="checkbox" id="p1-toggle-forces" checked />
+              Show force vectors &amp; pressure prism
+            </label>
+            <span>Unit strip: <strong>L = 1.00 m</strong></span>
+          </div>
+
+          <div class="inspector-bar">
+            <span id="p1-inspector"><strong>Click or focus any part</strong> (W&#x2081;, W&#x2082;, F&#x2095;, dam, or TOE) to inspect values.</span>
+            <span class="svg-tag">Interactive SVG</span>
+          </div>
         </div>
 
-        <!-- Subject Folder Panel: Hydraulics (CE 410) -->
-        <div id="subject-panel-hydraulics" class="folder-panel" role="tabpanel">
-          <div class="folder-panel-head">
-            <h3>Hydraulics (CE 410) — Interactive Problems</h3>
-            <span class="badge-dark">3 Assigned Problems</span>
-          </div>
-          <p class="muted">
-            Interactive HTML calculators for CE 410 Hydraulics using SI units, live step-by-step
-            solutions, input validation, and SVG diagrams.
-          </p>
-
-          <div class="solver-grid">
-            <article class="solver-card">
-              <div>
-                <div class="solver-top">
-                  <span class="badge-dark">P1</span>
-                  <span class="badge-muted">Pending Upload</span>
-                </div>
-                <h3>Hydraulics Problem P1</h3>
-                <p class="muted">Target file: <span class="code-inline">3105-hydraulics-p1-macatangay.html</span></p>
+        <!-- RIGHT: LIVE INPUTS -->
+        <div class="inputs-panel">
+          <h3>Dam Dimensions &amp; Water Depth (Auto-Solves)</h3>
+          <div class="input-grid">
+            <div class="field">
+              <label for="p1-a">Water Depth <strong>a</strong></label>
+              <div class="input-box">
+                <input id="p1-a" type="number" step="0.1" min="0.01" value="7" />
+                <span class="unit">m</span>
               </div>
-              <!-- Replace with: <a href="3105-hydraulics-p1-macatangay.html" class="btn btn-primary btn-small btn-full">Open P1 Solver</a> -->
-              <button type="button" class="btn btn-disabled btn-small btn-full" disabled>Coming Soon</button>
-            </article>
-
-            <article class="solver-card">
-              <div>
-                <div class="solver-top">
-                  <span class="badge-dark">P2</span>
-                  <span class="badge-muted">Pending Upload</span>
-                </div>
-                <h3>Hydraulics Problem P2</h3>
-                <p class="muted">Target file: <span class="code-inline">3105-hydraulics-p2-macatangay.html</span></p>
-              </div>
-              <!-- Replace with: <a href="3105-hydraulics-p2-macatangay.html" class="btn btn-primary btn-small btn-full">Open P2 Solver</a> -->
-              <button type="button" class="btn btn-disabled btn-small btn-full" disabled>Coming Soon</button>
-            </article>
-
-            <article class="solver-card">
-              <div>
-                <div class="solver-top">
-                  <span class="badge-dark">P3</span>
-                  <span class="badge-muted">Pending Upload</span>
-                </div>
-                <h3>Hydraulics Problem P3</h3>
-                <p class="muted">Target file: <span class="code-inline">3105-hydraulics-p3-macatangay.html</span></p>
-              </div>
-              <!-- Replace with: <a href="3105-hydraulics-p3-macatangay.html" class="btn btn-primary btn-small btn-full">Open P3 Solver</a> -->
-              <button type="button" class="btn btn-disabled btn-small btn-full" disabled>Coming Soon</button>
-            </article>
-          </div>
-        </div>
-
-        <div id="subject-panel-sub1" class="folder-panel" role="tabpanel" hidden>
-          <div class="folder-panel-head">
-            <h3>Subject 1</h3>
-            <span class="badge-muted">Upcoming</span>
-          </div>
-          <p class="empty-state">No interactive problems added to Subject 1 yet. This folder is ready for future coursework.</p>
-        </div>
-
-        <div id="subject-panel-sub2" class="folder-panel" role="tabpanel" hidden>
-          <div class="folder-panel-head">
-            <h3>Subject 2</h3>
-            <span class="badge-muted">Upcoming</span>
-          </div>
-          <p class="empty-state">No interactive problems added to Subject 2 yet. This folder is ready for future coursework.</p>
-        </div>
-
-        <div id="subject-panel-sub3" class="folder-panel" role="tabpanel" hidden>
-          <div class="folder-panel-head">
-            <h3>Subject 3</h3>
-            <span class="badge-muted">Upcoming</span>
-          </div>
-          <p class="empty-state">No interactive problems added to Subject 3 yet. This folder is ready for future coursework.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== TAB 3: FORMULA SHEETS ==================== -->
-    <section id="tab-formulas" class="tab-panel" role="tabpanel" hidden>
-      <div class="card">
-        <div class="section-head">
-          <div>
-            <span class="pill-tag">Printable Reference</span>
-            <h2>Hydraulics Formula Sheets</h2>
-          </div>
-          <button type="button" id="print-btn" class="btn btn-outline btn-small no-print">Print / Save PDF</button>
-        </div>
-        <p class="muted">Search by keyword or filter by topic. All quantities strictly follow SI units.</p>
-
-        <div class="filter-bar no-print">
-          <input
-            type="search"
-            id="formula-search"
-            class="search-input"
-            placeholder="Search formulas (e.g., pressure, Bernoulli, Manning, Darcy, SI)..."
-            aria-label="Search formulas"
-          />
-          <div class="filter-group" role="group" aria-label="Filter formulas by topic">
-            <button type="button" class="filter-btn active" data-formula-filter="all" aria-pressed="true">All</button>
-            <button type="button" class="filter-btn" data-formula-filter="hydrostatics" aria-pressed="false">Hydrostatics</button>
-            <button type="button" class="filter-btn" data-formula-filter="pipe" aria-pressed="false">Pipe &amp; Energy</button>
-            <button type="button" class="filter-btn" data-formula-filter="open" aria-pressed="false">Open Channel</button>
-            <button type="button" class="filter-btn" data-formula-filter="si" aria-pressed="false">SI Constants</button>
-          </div>
-        </div>
-
-        <div class="formula-grid">
-          <article class="formula-card" data-category="hydrostatics">
-            <span class="formula-cat">Hydrostatics</span>
-            <h3>Fluid Properties</h3>
-            <div class="formula-eq">ρ = m / V &nbsp;|&nbsp; γ = ρ · g = W / V &nbsp;|&nbsp; SG = ρ / ρ_water</div>
-            <p class="formula-note">Density ρ (kg/m³), specific weight γ (kN/m³), specific gravity SG (dimensionless).</p>
-          </article>
-
-          <article class="formula-card" data-category="hydrostatics">
-            <span class="formula-cat">Hydrostatics</span>
-            <h3>Hydrostatic Pressure</h3>
-            <div class="formula-eq">P = γ · h &nbsp;|&nbsp; P_abs = P_atm + P_gauge</div>
-            <p class="formula-note">Pressure P in kPa (kN/m²), vertical depth h in m, P_atm = 101.325 kPa.</p>
-          </article>
-
-          <article class="formula-card" data-category="hydrostatics">
-            <span class="formula-cat">Hydrostatics</span>
-            <h3>Hydrostatic Force on Plane Surface</h3>
-            <div class="formula-eq">F = γ · h̄ · A &nbsp;|&nbsp; yₚ = ȳ + Iᶜ / (ȳ · A)</div>
-            <p class="formula-note">Total force F in kN; centroidal depth h̄ and center of pressure yₚ in m.</p>
-          </article>
-
-          <article class="formula-card" data-category="hydrostatics">
-            <span class="formula-cat">Hydrostatics</span>
-            <h3>Buoyancy (Archimedes' Principle)</h3>
-            <div class="formula-eq">F_b = γ_fluid · V_submerged</div>
-            <p class="formula-note">Upward buoyant force F_b in kN equals weight of displaced fluid.</p>
-          </article>
-
-          <article class="formula-card" data-category="pipe">
-            <span class="formula-cat">Pipe &amp; Energy</span>
-            <h3>Continuity Equation</h3>
-            <div class="formula-eq">Q = A · v &nbsp;|&nbsp; A₁ · v₁ = A₂ · v₂</div>
-            <p class="formula-note">Discharge Q in m³/s, flow area A in m², mean velocity v in m/s.</p>
-          </article>
-
-          <article class="formula-card" data-category="pipe">
-            <span class="formula-cat">Pipe &amp; Energy</span>
-            <h3>Bernoulli &amp; General Energy Equation</h3>
-            <div class="formula-eq">P₁/γ + z₁ + v₁²/(2g) + hₚ = P₂/γ + z₂ + v₂²/(2g) + hₜ + hₗ</div>
-            <p class="formula-note">All head terms in m; pump head hₚ, turbine head hₜ, total head loss hₗ.</p>
-          </article>
-
-          <article class="formula-card" data-category="pipe">
-            <span class="formula-cat">Pipe &amp; Energy</span>
-            <h3>Darcy–Weisbach Head Loss</h3>
-            <div class="formula-eq">hᶠ = f · (L / D) · (v² / 2g)</div>
-            <p class="formula-note">Friction factor f (Moody chart), pipe length L (m), inside diameter D (m).</p>
-          </article>
-
-          <article class="formula-card" data-category="pipe">
-            <span class="formula-cat">Pipe &amp; Energy</span>
-            <h3>Orifice Flow &amp; Jet Velocity</h3>
-            <div class="formula-eq">v_a = Cᵥ · √(2gH) &nbsp;|&nbsp; Q = C_d · A · √(2gH)</div>
-            <p class="formula-note">Head above orifice center H in m; discharge coefficient C_d = C_c · Cᵥ.</p>
-          </article>
-
-          <article class="formula-card" data-category="open">
-            <span class="formula-cat">Open Channel</span>
-            <h3>Manning's Equation (SI)</h3>
-            <div class="formula-eq">v = (1 / n) · R^(2/3) · S^(1/2) &nbsp;|&nbsp; Q = A · v</div>
-            <p class="formula-note">Hydraulic radius R = A / P (m), channel slope S (m/m), roughness coefficient n.</p>
-          </article>
-
-          <article class="formula-card" data-category="open">
-            <span class="formula-cat">Open Channel</span>
-            <h3>Rectangular Weir Discharge (SI)</h3>
-            <div class="formula-eq">Q = C_w · L · H^(3/2) &nbsp;(suppressed weir)</div>
-            <p class="formula-note">Crest length L and head H in m; C_w typically ~1.84 in SI units.</p>
-          </article>
-
-          <article class="formula-card" data-category="si">
-            <span class="formula-cat">SI Constants</span>
-            <h3>Standard Water &amp; Gravity Constants</h3>
-            <div class="formula-eq">g = 9.81 m/s² • γ_water = 9.81 kN/m³ • ρ_water = 1,000 kg/m³</div>
-            <p class="formula-note">Standard conditions used in undergraduate civil engineering problems.</p>
-          </article>
-
-          <article class="formula-card" data-category="si">
-            <span class="formula-cat">SI Constants</span>
-            <h3>Quick Unit Conversions</h3>
-            <div class="formula-eq">1 kN = 1,000 N • 1 m³ = 1,000 L • 1 kPa = 1 kN/m² • 1 MPa = 1,000 kPa</div>
-            <p class="formula-note">Convert mm to m and L/s to m³/s before substituting into head equations.</p>
-          </article>
-        </div>
-
-        <p id="formula-empty" class="empty-state" hidden>
-          No matching formulas found. Clear the search bar or switch to "All".
-        </p>
-      </div>
-    </section>
-
-    <!-- ==================== TAB 4: MODULES ==================== -->
-    <section id="tab-modules" class="tab-panel" role="tabpanel" hidden>
-      <div class="card">
-        <span class="pill-tag">Study Resources</span>
-        <h2>Modules</h2>
-        <p class="muted">Select a folder below to browse Hydraulics lessons or curated YouTube tutorial links.</p>
-
-        <div class="folder-grid folder-grid-2" role="tablist" aria-label="Module folders">
-          <button type="button" class="folder-card active" data-module-folder="lessons" role="tab" aria-selected="true">
-            <div class="folder-icon-row">
-              <svg width="34" height="28" viewBox="0 0 24 20" fill="none" aria-hidden="true">
-                <path d="M1 3C1 1.9 1.9 1 3 1H9L11 3.5H21C22.1 3.5 23 4.4 23 5.5V17C23 18.1 22.1 19 21 19H3C1.9 19 1 18.1 1 17V3Z" fill="#081529"/>
-                <rect x="3" y="6" width="18" height="10" rx="1.5" fill="#facc15" opacity="0.25"/>
-              </svg>
-              <span class="badge-dark">6 Lessons</span>
             </div>
-            <div class="folder-title">Lessons</div>
-            <p class="folder-desc">Hydraulics (CE 410) lecture outline and problem-solving guides</p>
-          </button>
 
-          <button type="button" class="folder-card" data-module-folder="youtube" role="tab" aria-selected="false">
-            <div class="folder-icon-row">
-              <svg width="34" height="28" viewBox="0 0 24 20" fill="none" aria-hidden="true">
-                <path d="M1 3C1 1.9 1.9 1 3 1H9L11 3.5H21C22.1 3.5 23 4.4 23 5.5V17C23 18.1 22.1 19 21 19H3C1.9 19 1 18.1 1 17V3Z" fill="#081529"/>
-                <rect x="3" y="6" width="18" height="10" rx="1.5" fill="#facc15" opacity="0.25"/>
-              </svg>
-              <span class="badge-dark">11 Videos</span>
+            <div class="field">
+              <label for="p1-b">Bottom Base Width <strong>b</strong></label>
+              <div class="input-box">
+                <input id="p1-b" type="number" step="0.1" min="0.01" value="5" />
+                <span class="unit">m</span>
+              </div>
             </div>
-            <div class="folder-title">YouTube Links</div>
-            <p class="folder-desc">Worked example tutorials for solving Hydraulics problems</p>
-          </button>
-        </div>
 
-        <!-- Module Folder Panel: Lessons -->
-        <div id="module-panel-lessons" class="folder-panel" role="tabpanel">
-          <div class="folder-panel-head">
-            <h3>Lessons Folder — Hydraulics (CE 410)</h3>
-            <span class="badge-dark">Study Modules</span>
-          </div>
-          <div class="lesson-grid">
-            <article class="lesson-card">
-              <h3>Lesson 1: Fluid Properties</h3>
-              <p>Density, specific weight, specific gravity, viscosity, and shear stress fundamentals in SI units.</p>
-            </article>
-            <article class="lesson-card">
-              <h3>Lesson 2: Hydrostatic Pressure</h3>
-              <p>Pressure variation with depth, gauge vs. absolute pressure, manometry, and pressure head.</p>
-            </article>
-            <article class="lesson-card">
-              <h3>Lesson 3: Plane Surfaces &amp; Buoyancy</h3>
-              <p>Total hydrostatic force, centroidal depth, center of pressure, and Archimedes' principle.</p>
-            </article>
-            <article class="lesson-card">
-              <h3>Lesson 4: Continuity &amp; Energy</h3>
-              <p>Flow discharge, Bernoulli's equation, datum selection, pump/turbine heads, and EGL/HGL lines.</p>
-            </article>
-            <article class="lesson-card">
-              <h3>Lesson 5: Pipe Friction Losses</h3>
-              <p>Reynolds number, laminar vs. turbulent flow, Moody diagram, and Darcy–Weisbach major head loss.</p>
-            </article>
-            <article class="lesson-card">
-              <h3>Lesson 6: Orifices, Weirs &amp; Channels</h3>
-              <p>Discharge coefficients, jet velocity, rectangular weirs, and Manning's uniform open-channel flow.</p>
-            </article>
-          </div>
-        </div>
+            <div class="field">
+              <label for="p1-c">Total Dam Height <strong>c</strong></label>
+              <div class="input-box">
+                <input id="p1-c" type="number" step="0.1" min="0.01" value="9" />
+                <span class="unit">m</span>
+              </div>
+            </div>
 
-        <!-- Module Folder Panel: YouTube Links -->
-        <div id="module-panel-youtube" class="folder-panel" role="tabpanel" hidden>
-          <div class="folder-panel-head">
-            <h3>YouTube Links Folder — Video Walkthroughs</h3>
-            <span class="badge-dark">Tutorials</span>
-          </div>
-
-          <div class="filter-bar no-print" style="margin-top: 6px;">
-            <div class="filter-group" role="group" aria-label="Filter videos by topic">
-              <button type="button" class="filter-btn active" data-video-filter="all" aria-pressed="true">All Videos</button>
-              <button type="button" class="filter-btn" data-video-filter="hydrostatics" aria-pressed="false">Hydrostatics</button>
-              <button type="button" class="filter-btn" data-video-filter="pipe" aria-pressed="false">Bernoulli &amp; Pipe Flow</button>
-              <button type="button" class="filter-btn" data-video-filter="open" aria-pressed="false">Open Channel &amp; Weirs</button>
+            <div class="field">
+              <label for="p1-d">Top Crest Width <strong>d</strong></label>
+              <div class="input-box">
+                <input id="p1-d" type="number" step="0.1" min="0" value="2.5" />
+                <span class="unit">m</span>
+              </div>
             </div>
           </div>
 
-          <div class="video-grid">
-            <article class="video-card" data-topic="hydrostatics">
-              <div>
-                <span class="video-tag">YouTube • Hydrostatics</span>
-                <h3>Hydrostatic Pressure Sample Problem</h3>
-                <p>Tutor Jack Ph — Step-by-step calculations finding fluid pressures at multiple depths (Fluid Mechanics Lesson 6).</p>
+          <h3 class="sub-head">Material &amp; Foundation Constants</h3>
+          <div class="input-grid">
+            <div class="field">
+              <label for="p1-gamma-c">Concrete Unit Wt. &gamma;<sub>c</sub></label>
+              <div class="input-box">
+                <input id="p1-gamma-c" type="number" step="0.1" min="0.01" value="23.5" />
+                <span class="unit">kN/m&sup3;</span>
               </div>
-              <a href="https://www.youtube.com/watch?v=6Cv9ptGckGY" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-small">Watch on YouTube</a>
-            </article>
+            </div>
 
-            <article class="video-card" data-topic="hydrostatics">
-              <div>
-                <span class="video-tag">YouTube • Hydrostatics</span>
-                <h3>Hydrostatic Force on Plane Surfaces</h3>
-                <p>The Organic Chemistry Tutor — Worked practice problems computing resultant fluid force on submerged vertical plates.</p>
+            <div class="field">
+              <label for="p1-gamma-w">Water Unit Wt. &gamma;<sub>w</sub></label>
+              <div class="input-box">
+                <input id="p1-gamma-w" type="number" step="0.01" min="0.01" value="9.81" />
+                <span class="unit">kN/m&sup3;</span>
               </div>
-              <a href="https://www.youtube.com/watch?v=3jG-hWgUJko" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-small">Watch on YouTube</a>
-            </article>
+            </div>
 
-            <article class="video-card" data-topic="hydrostatics">
-              <div>
-                <span class="video-tag">YouTube • Hydrostatics</span>
-                <h3>Fluid Pressure on Plane Surfaces (Ex. 43)</h3>
-                <p>StilHOT's CORNER — Civil engineering example solving submerged plane surface forces and center of pressure.</p>
+            <div class="field">
+              <label for="p1-mu">Friction Coeff. &mu;</label>
+              <div class="input-box">
+                <input id="p1-mu" type="number" step="0.01" min="0.01" value="0.55" />
+                <span class="unit">—</span>
               </div>
-              <a href="https://www.youtube.com/watch?v=2FqPBiRFqzs" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-small">Watch on YouTube</a>
-            </article>
+            </div>
 
-            <article class="video-card" data-topic="hydrostatics">
-              <div>
-                <span class="video-tag">YouTube • Fluid Properties</span>
-                <h3>Viscosity Sample Problem &amp; Lecture</h3>
-                <p>Tutor Jack Ph — Walkthrough of viscosity, shear stress, and velocity gradient calculations (Lesson 3).</p>
+            <div class="field">
+              <label for="p1-length">Analysis Strip Length <em>L</em></label>
+              <div class="input-box">
+                <input id="p1-length" type="number" step="0.1" value="1.0" readonly />
+                <span class="unit">m</span>
               </div>
-              <a href="https://www.youtube.com/watch?v=QR-z6z8bkbg" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-small">Watch on YouTube</a>
-            </article>
-
-            <article class="video-card" data-topic="pipe">
-              <div>
-                <span class="video-tag">YouTube • Energy &amp; Flow</span>
-                <h3>Energy Equation, Pressure &amp; Flow Rate</h3>
-                <p>Tutor Jack Ph — Hydraulics sample problem combining hydrostatic pressure with continuity and energy head.</p>
-              </div>
-              <a href="https://www.youtube.com/watch?v=A9pCuydJapE" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-small">Watch on YouTube</a>
-            </article>
-
-            <article class="video-card" data-topic="pipe">
-              <div>
-                <span class="video-tag">YouTube • Bernoulli</span>
-                <h3>Bernoulli's Equation Example Problems</h3>
-                <p>The Organic Chemistry Tutor — Guided fluid dynamics examples linking pressure, velocity, and elevation heads.</p>
-              </div>
-              <a href="https://www.youtube.com/watch?v=xTAfyc06ZxQ" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-small">Watch on YouTube</a>
-            </article>
-
-            <article class="video-card" data-topic="pipe">
-              <div>
-                <span class="video-tag">YouTube • Pipe Friction</span>
-                <h3>Head Loss via Darcy–Weisbach &amp; Moody Diagram</h3>
-                <p>Fluids Explained — Worked pipe-flow example determining friction factor f and major friction head loss.</p>
-              </div>
-              <a href="https://www.youtube.com/watch?v=FkjAIhZ5Wbc" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-small">Watch on YouTube</a>
-            </article>
-
-            <article class="video-card" data-topic="pipe">
-              <div>
-                <span class="video-tag">YouTube • Pipe Friction</span>
-                <h3>Major Head Loss Calculation Procedure</h3>
-                <p>Dr. Simeng Li — Step-by-step workflow for solving pressurized pipe friction loss with Darcy–Weisbach.</p>
-              </div>
-              <a href="https://www.youtube.com/watch?v=j7jGMQ8UEtk" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-small">Watch on YouTube</a>
-            </article>
-
-            <article class="video-card" data-topic="open">
-              <div>
-                <span class="video-tag">YouTube • Open Channel</span>
-                <h3>Manning's Equation for Steady Uniform Flow</h3>
-                <p>HydroMohsen — Concept breakdown connecting channel velocity, area, hydraulic radius, and slope.</p>
-              </div>
-              <a href="https://www.youtube.com/watch?v=Rkbj15Iy1v4" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-small">Watch on YouTube</a>
-            </article>
-
-            <article class="video-card" data-topic="open">
-              <div>
-                <span class="video-tag">YouTube • Orifice &amp; Weir</span>
-                <h3>Orifice Discharge &amp; Jet Velocity</h3>
-                <p>Tutor Jack Ph — Calculating actual discharge, contracted jet diameter, and velocity using C_c and Cᵥ.</p>
-              </div>
-              <a href="https://www.youtube.com/watch?v=ozGQ7j_iyE4" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-small">Watch on YouTube</a>
-            </article>
-
-            <article class="video-card" data-topic="open">
-              <div>
-                <span class="video-tag">YouTube • Flow Measurement</span>
-                <h3>Rectangular Weir Flow Measurement</h3>
-                <p>Tutor Jack Ph — Step-by-step example solving for the weir constant and discharge on a suppressed rectangular weir.</p>
-              </div>
-              <a href="https://www.youtube.com/watch?v=Bbm3BTUfYKI" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-small">Watch on YouTube</a>
-            </article>
+            </div>
           </div>
+
+          <div class="action-row no-print">
+            <button type="button" id="p1-reset-btn" class="reset-btn">Reset to Quiz 1 Example</button>
+            <span class="strip-note">Uplift neglected (U = 0)</span>
+          </div>
+
+          <div id="p1-error" class="error-box" role="alert" hidden></div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== TAB 5: ALL INTERACTIVE PROBLEM SOLVERS ==================== -->
-    <section id="tab-solvers" class="tab-panel" role="tabpanel" hidden>
-      <div class="card">
-        <div class="section-head">
-          <div>
-            <span class="pill-tag">All Created Solvers</span>
-            <h2>Interactive Problem Solvers</h2>
-          </div>
-          <span class="badge-dark">3 Assigned • 0 Published</span>
-        </div>
-        <p class="muted">
-          Overall directory of every interactive problem solver created across all subjects.
-        </p>
+    <!-- ==================== SEPARATED FORMULAS SECTION ==================== -->
+    <section class="card formulas-card">
+      <span class="section-tag">Formulas Reference</span>
+      <h2>Governing Formulas</h2>
+      <p class="card-lead">General equations used for a trapezoidal concrete gravity dam with a vertical upstream face (per 1 m strip length, uplift neglected).</p>
 
-        <div class="filter-bar no-print">
-          <div class="filter-group" role="group" aria-label="Filter solvers by subject">
-            <button type="button" class="filter-btn active" data-solver-filter="all" aria-pressed="true">All Subjects</button>
-            <button type="button" class="filter-btn" data-solver-filter="hydraulics" aria-pressed="false">Hydraulics (CE 410)</button>
-            <button type="button" class="filter-btn" data-solver-filter="sub1" aria-pressed="false">Subject 1</button>
-            <button type="button" class="filter-btn" data-solver-filter="sub2" aria-pressed="false">Subject 2</button>
-            <button type="button" class="filter-btn" data-solver-filter="sub3" aria-pressed="false">Subject 3</button>
-          </div>
+      <div class="formula-grid">
+        <div class="formula-group">
+          <h3>1. Hydrostatic Forces</h3>
+          <div class="eq-line">F&#x2095; = &gamma;<sub>w</sub> &middot; h&#x0304; &middot; A = &gamma;<sub>w</sub> &middot; (a/2) &middot; (a &middot; 1)</div>
+          <div class="eq-line">F&#x1d65; = 0 &nbsp;&nbsp;(vertical upstream face)</div>
+          <div class="eq-line">y&#x209a; = a / 3 &nbsp;&nbsp;(above base)</div>
+          <p class="eq-note">Resultant horizontal force acts rightward at a/3 from the base.</p>
         </div>
 
-        <div class="solver-grid">
-          <article class="solver-card alt" data-subject="hydraulics">
-            <div>
-              <div class="solver-top">
-                <span class="badge-dark">P1</span>
-                <span class="badge-muted">Hydraulics • CE 410</span>
-              </div>
-              <h3>Problem P1 Solver</h3>
-              <p class="muted">Standalone HTML/JS calculator with SI units, live steps, and SVG diagram.</p>
-              <ul class="solver-specs">
-                <li>File: <span class="code-inline">3105-hydraulics-p1-macatangay.html</span></li>
-                <li>DOM ID: <span class="code-inline">solver-p1</span></li>
-                <li>Function: <span class="code-inline">solveP1()</span></li>
-              </ul>
-            </div>
-            <!-- Replace with: <a href="3105-hydraulics-p1-macatangay.html" class="btn btn-primary btn-small btn-full">Launch P1 Solver</a> -->
-            <button type="button" class="btn btn-disabled btn-small btn-full" disabled>Coming Soon</button>
-          </article>
-
-          <article class="solver-card alt" data-subject="hydraulics">
-            <div>
-              <div class="solver-top">
-                <span class="badge-dark">P2</span>
-                <span class="badge-muted">Hydraulics • CE 410</span>
-              </div>
-              <h3>Problem P2 Solver</h3>
-              <p class="muted">Standalone HTML/JS calculator with SI units, live steps, and SVG diagram.</p>
-              <ul class="solver-specs">
-                <li>File: <span class="code-inline">3105-hydraulics-p2-macatangay.html</span></li>
-                <li>DOM ID: <span class="code-inline">solver-p2</span></li>
-                <li>Function: <span class="code-inline">solveP2()</span></li>
-              </ul>
-            </div>
-            <!-- Replace with: <a href="3105-hydraulics-p2-macatangay.html" class="btn btn-primary btn-small btn-full">Launch P2 Solver</a> -->
-            <button type="button" class="btn btn-disabled btn-small btn-full" disabled>Coming Soon</button>
-          </article>
-
-          <article class="solver-card alt" data-subject="hydraulics">
-            <div>
-              <div class="solver-top">
-                <span class="badge-dark">P3</span>
-                <span class="badge-muted">Hydraulics • CE 410</span>
-              </div>
-              <h3>Problem P3 Solver</h3>
-              <p class="muted">Standalone HTML/JS calculator with SI units, live steps, and SVG diagram.</p>
-              <ul class="solver-specs">
-                <li>File: <span class="code-inline">3105-hydraulics-p3-macatangay.html</span></li>
-                <li>DOM ID: <span class="code-inline">solver-p3</span></li>
-                <li>Function: <span class="code-inline">solveP3()</span></li>
-              </ul>
-            </div>
-            <!-- Replace with: <a href="3105-hydraulics-p3-macatangay.html" class="btn btn-primary btn-small btn-full">Launch P3 Solver</a> -->
-            <button type="button" class="btn btn-disabled btn-small btn-full" disabled>Coming Soon</button>
-          </article>
+        <div class="formula-group">
+          <h3>2. Dam Weight &amp; &Sigma;R<sub>y</sub></h3>
+          <div class="eq-line">W&#x2081; = &gamma;<sub>c</sub> &middot; d &middot; c &middot; 1 &nbsp;&nbsp;(rectangle)</div>
+          <div class="eq-line">W&#x2082; = &gamma;<sub>c</sub> &middot; &frac12; &middot; (b &minus; d) &middot; c &middot; 1 &nbsp;&nbsp;(triangle)</div>
+          <div class="eq-line">&Sigma;R<sub>y</sub> = W&#x2081; + W&#x2082; + F&#x1d65;</div>
+          <p class="eq-note">Both concrete segments use &gamma;<sub>c</sub> = 23.5 kN/m&sup3; (default).</p>
         </div>
 
-        <p id="solver-empty" class="empty-state" hidden>
-          No interactive problem solvers have been added for this subject yet.
-        </p>
+        <div class="formula-group">
+          <h3>3. Moments About the Toe</h3>
+          <div class="eq-line">OM = F&#x2095; &middot; (a / 3)</div>
+          <div class="eq-line">x&#x2081; = (b &minus; d) + d/2 = b &minus; d/2</div>
+          <div class="eq-line">x&#x2082; = (2/3) &middot; (b &minus; d)</div>
+          <div class="eq-line">RM = W&#x2081; &middot; x&#x2081; + W&#x2082; &middot; x&#x2082;</div>
+          <p class="eq-note">Clockwise-overturning about toe = OM; counter-resisting = RM.</p>
+        </div>
+
+        <div class="formula-group">
+          <h3>4. Factors of Safety</h3>
+          <div class="eq-line">FS<sub>sliding</sub> = (&mu; &middot; &Sigma;R<sub>y</sub>) / F&#x2095;</div>
+          <div class="eq-line">FS<sub>overturning</sub> = RM / OM</div>
+          <p class="eq-note">Typical stability benchmark: FS &ge; 1.50 against sliding and overturning (or 2.0 in strict design codes).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STEP-BY-STEP SOLUTION SECTION ==================== -->
+    <section class="card steps-card">
+      <span class="section-tag">Detailed Working</span>
+      <h2>Step-by-Step Solution</h2>
+      <p class="card-lead">Live intermediate calculations updating automatically whenever you edit any input above.</p>
+
+      <div class="step-blocks" id="p1-steps-container"></div>
+    </section>
+
+    <!-- ==================== BOXED FINAL ANSWERS SECTION ==================== -->
+    <section class="card final-card">
+      <span class="section-tag">Final Answers</span>
+      <h2>Boxed Final Answers</h2>
+      <p class="card-lead">Required outputs for Situation 5 (per meter length of dam).</p>
+
+      <div class="boxed-grid">
+        <div class="answer-box">
+          <div class="answer-box-label">Factor of Safety Against Sliding</div>
+          <div class="answer-box-value" id="p1-out-fs-slide">—</div>
+          <div class="answer-box-sub" id="p1-out-slide-status">FS<sub>sliding</sub> = (&mu; &Sigma;R<sub>y</sub>) / F&#x2095;</div>
+        </div>
+
+        <div class="answer-box">
+          <div class="answer-box-label">Factor of Safety Against Overturning</div>
+          <div class="answer-box-value" id="p1-out-fs-overturn">—</div>
+          <div class="answer-box-sub" id="p1-out-overturn-status">FS<sub>overturning</sub> = RM / OM</div>
+        </div>
+
+        <div class="answer-box">
+          <div class="answer-box-label">Overturning Moment on Dam</div>
+          <div class="answer-box-value" id="p1-out-om">—</div>
+          <div class="answer-box-sub">OM = F&#x2095; &middot; (a/3) (kN&middot;m/m)</div>
+        </div>
+      </div>
+
+      <div class="summary-table-wrap">
+        <table class="summary-table">
+          <thead>
+            <tr>
+              <th scope="col">Parameter</th>
+              <th scope="col">Symbol</th>
+              <th scope="col">Computed Value</th>
+              <th scope="col">Unit</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Horizontal Hydrostatic Force</td><td><strong>F<sub>h</sub></strong></td><td class="num" id="p1-tbl-fh">—</td><td>kN/m</td></tr>
+            <tr><td>Vertical Hydrostatic Force</td><td><strong>F<sub>v</sub></strong></td><td class="num" id="p1-tbl-fv">—</td><td>kN/m</td></tr>
+            <tr><td>Weight of Rectangular Section</td><td><strong>W<sub>1</sub></strong></td><td class="num" id="p1-tbl-w1">—</td><td>kN/m</td></tr>
+            <tr><td>Weight of Triangular Section</td><td><strong>W<sub>2</sub></strong></td><td class="num" id="p1-tbl-w2">—</td><td>kN/m</td></tr>
+            <tr><td>Summation of Vertical Forces</td><td><strong>&Sigma;R<sub>y</sub></strong></td><td class="num" id="p1-tbl-ry">—</td><td>kN/m</td></tr>
+            <tr><td>Overturning Moment (about TOE)</td><td><strong>OM</strong></td><td class="num" id="p1-tbl-om">—</td><td>kN&middot;m/m</td></tr>
+            <tr><td>Resisting Moment (about TOE)</td><td><strong>RM</strong></td><td class="num" id="p1-tbl-rm">—</td><td>kN&middot;m/m</td></tr>
+            <tr><td>Factor of Safety — Sliding</td><td><strong>FS<sub>sliding</sub></strong></td><td class="num" id="p1-tbl-fss">—</td><td>unitless</td></tr>
+            <tr><td>Factor of Safety — Overturning</td><td><strong>FS<sub>overturning</sub></strong></td><td class="num" id="p1-tbl-fso">—</td><td>unitless</td></tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
   </main>
 
-  <footer class="site-footer">
-    &copy; 2026 Rayniel B. Macatangay (BSCE-3105) &bull; Batangas State University — The National Engineering University. For educational use.
+  <footer class="footer">
+    &copy; 2026 Rayniel B. Macatangay (BSCE-3105) &bull; CE 410 Hydraulics Interactive Problem Solver Hub
   </footer>
 
   <script>
-    (() => {
-      // Portrait fallback if profile.jpg is missing
-      const profileImg = document.getElementById('profile-img');
-      const profileFallback = document.getElementById('profile-fallback');
-      if (profileImg && profileFallback) {
-        const showFallback = () => {
-          profileImg.hidden = true;
-          profileFallback.hidden = false;
+    const p1State = { latest: null };
+
+    function p1Fmt(val, dec = 3) {
+      return Number(val).toLocaleString('en-US', {
+        minimumFractionDigits: dec,
+        maximumFractionDigits: dec
+      });
+    }
+
+    function p1UpdateSVG(v) {
+      const yBase = 274;
+      const maxHpx = 185;
+      const xHeel = 240;
+
+      // Scale dam visually to match trapezoidal proportions clearly
+      const bPx = Math.min(226, Math.max(132, v.b * (maxHpx / v.c)));
+      const dPx = bPx * (v.d / v.b);
+      const aPx = maxHpx * (v.a / v.c);
+      const yTop = yBase - maxHpx;
+      const yWater = yBase - aPx;
+      const xCrestEnd = xHeel + dPx;
+      const xToe = xHeel + bPx;
+
+      // Water block & surface
+      document.getElementById('p1-svg-water').setAttribute('y', yWater.toFixed(1));
+      document.getElementById('p1-svg-water').setAttribute('height', aPx.toFixed(1));
+      document.getElementById('p1-svg-wsurf').setAttribute('y1', yWater.toFixed(1));
+      document.getElementById('p1-svg-wsurf').setAttribute('y2', yWater.toFixed(1));
+      document.getElementById('p1-svg-wtri').setAttribute('points', `118,${yWater.toFixed(1)} 111,${(yWater - 11).toFixed(1)} 125,${(yWater - 11).toFixed(1)}`);
+
+      const rip1 = document.getElementById('p1-svg-wrip1');
+      rip1.setAttribute('y1', (yWater + 6).toFixed(1));
+      rip1.setAttribute('y2', (yWater + 6).toFixed(1));
+      rip1.setAttribute('visibility', aPx < 10 ? 'hidden' : 'visible');
+
+      const rip2 = document.getElementById('p1-svg-wrip2');
+      rip2.setAttribute('y1', (yWater + 11).toFixed(1));
+      rip2.setAttribute('y2', (yWater + 11).toFixed(1));
+      rip2.setAttribute('visibility', aPx < 16 ? 'hidden' : 'visible');
+
+      const upLbl = document.getElementById('p1-svg-upstream-lbl');
+      upLbl.setAttribute('y', (aPx >= 42 ? yWater + Math.min(40, aPx * 0.35) : yWater - 24).toFixed(1));
+
+      // Hydrostatic pressure prism & Fh
+      const prismW = 28 + (v.a / v.c) * 48;
+      document.getElementById('p1-svg-prism').setAttribute('points', `${xHeel},${yWater.toFixed(1)} ${xHeel},${yBase} ${(xHeel - prismW).toFixed(1)},${yBase}`);
+
+      const yFh = yBase - aPx / 3;
+      const fhStart = Math.max(86, xHeel - prismW - 18);
+      document.getElementById('p1-svg-fh-arrow').setAttribute('x1', fhStart.toFixed(1));
+      document.getElementById('p1-svg-fh-arrow').setAttribute('y1', yFh.toFixed(1));
+      document.getElementById('p1-svg-fh-arrow').setAttribute('y2', yFh.toFixed(1));
+
+      const fhText = `F\u2095 = ${p1Fmt(v.fh, 2)} kN/m`;
+      const fhPillW = Math.max(114, fhText.length * 6.9 + 14);
+      const fhPillX = Math.max(36, xHeel - fhPillW - 14);
+      const fhPillY = Math.max(118, yFh - 28);
+      document.getElementById('p1-svg-fh-bg').setAttribute('x', fhPillX.toFixed(1));
+      document.getElementById('p1-svg-fh-bg').setAttribute('y', fhPillY.toFixed(1));
+      document.getElementById('p1-svg-fh-bg').setAttribute('width', fhPillW.toFixed(1));
+      document.getElementById('p1-svg-fh-lbl').setAttribute('x', (fhPillX + fhPillW / 2).toFixed(1));
+      document.getElementById('p1-svg-fh-lbl').setAttribute('y', (fhPillY + 14).toFixed(1));
+      document.getElementById('p1-svg-fh-lbl').textContent = fhText;
+
+      // a/3 dimension (inherit visibility so force toggle works reliably)
+      const a3X = Math.max(96, xHeel - prismW - 10);
+      const a3Line = document.getElementById('p1-svg-a3-line');
+      a3Line.setAttribute('x1', a3X.toFixed(1));
+      a3Line.setAttribute('x2', a3X.toFixed(1));
+      a3Line.setAttribute('y1', (yFh + 2).toFixed(1));
+      a3Line.setAttribute('y2', (yBase - 2).toFixed(1));
+      a3Line.setAttribute('visibility', aPx < 18 ? 'hidden' : 'inherit');
+
+      const a3Mid = Math.min(yBase - 10, (yFh + yBase) / 2);
+      document.getElementById('p1-svg-a3-bg').setAttribute('x', (a3X - 65).toFixed(1));
+      document.getElementById('p1-svg-a3-bg').setAttribute('y', (a3Mid - 8).toFixed(1));
+      document.getElementById('p1-svg-a3-lbl').setAttribute('x', (a3X - 34).toFixed(1));
+      document.getElementById('p1-svg-a3-lbl').setAttribute('y', (a3Mid + 3).toFixed(1));
+      document.getElementById('p1-svg-a3-lbl').textContent = `a/3=${p1Fmt(v.yp, 2)}m`;
+
+      // Dam polygon
+      document.getElementById('p1-svg-dam').setAttribute('points', `${xHeel},${yTop} ${xCrestEnd.toFixed(1)},${yTop} ${xToe.toFixed(1)},${yBase} ${xHeel},${yBase}`);
+      document.getElementById('p1-svg-split').setAttribute('x1', xCrestEnd.toFixed(1));
+      document.getElementById('p1-svg-split').setAttribute('x2', xCrestEnd.toFixed(1));
+      document.getElementById('p1-svg-split').setAttribute('visibility', v.triW <= 0.0001 ? 'hidden' : 'inherit');
+
+      // W1 vector (centered in rectangular strip; inherit parent toggle visibility)
+      const w1Group = document.getElementById('p1-svg-w1-group');
+      if (v.d <= 0.0001) {
+        w1Group.setAttribute('visibility', 'hidden');
+      } else {
+        w1Group.setAttribute('visibility', 'inherit');
+        const xW1 = xHeel + dPx / 2;
+        document.getElementById('p1-svg-w1-arrow').setAttribute('x1', xW1.toFixed(1));
+        document.getElementById('p1-svg-w1-arrow').setAttribute('x2', xW1.toFixed(1));
+        document.getElementById('p1-svg-w1-bg').setAttribute('x', (xW1 - 17).toFixed(1));
+        document.getElementById('p1-svg-w1-lbl').setAttribute('x', xW1.toFixed(1));
+      }
+
+      // W2 vector (centered at xCrestEnd + triWpx / 3; inherit parent toggle visibility)
+      const w2Group = document.getElementById('p1-svg-w2-group');
+      if (v.triW <= 0.0001) {
+        w2Group.setAttribute('visibility', 'hidden');
+      } else {
+        w2Group.setAttribute('visibility', 'inherit');
+        const xW2 = xCrestEnd + (bPx - dPx) / 3;
+        document.getElementById('p1-svg-w2-arrow').setAttribute('x1', xW2.toFixed(1));
+        document.getElementById('p1-svg-w2-arrow').setAttribute('x2', xW2.toFixed(1));
+        document.getElementById('p1-svg-w2-bg').setAttribute('x', (xW2 - 17).toFixed(1));
+        document.getElementById('p1-svg-w2-lbl').setAttribute('x', xW2.toFixed(1));
+      }
+
+      // Labels inside/near dam
+      document.getElementById('p1-svg-dam-lbl').setAttribute('x', ((xHeel + xToe) / 2).toFixed(1));
+      document.getElementById('p1-svg-down-lbl').setAttribute('x', (xCrestEnd + (xToe - xCrestEnd) * 0.45 + 16).toFixed(1));
+
+      // TOE marker
+      document.getElementById('p1-svg-toe-dot').setAttribute('cx', xToe.toFixed(1));
+      document.getElementById('p1-svg-toe-bg').setAttribute('x', (xToe + 8).toFixed(1));
+      document.getElementById('p1-svg-toe-lbl').setAttribute('x', (xToe + 29).toFixed(1));
+
+      // Dimension a
+      document.getElementById('p1-svg-dim-a-top').setAttribute('y1', yWater.toFixed(1));
+      document.getElementById('p1-svg-dim-a-top').setAttribute('y2', yWater.toFixed(1));
+      const dimALine = document.getElementById('p1-svg-dim-a-line');
+      dimALine.setAttribute('y1', (yWater + 2).toFixed(1));
+      dimALine.setAttribute('visibility', aPx < 10 ? 'hidden' : 'visible');
+      const aMid = Math.min(yBase - 12, (yWater + yBase) / 2);
+      document.getElementById('p1-svg-dim-a-bg').setAttribute('y', (aMid - 9).toFixed(1));
+      document.getElementById('p1-svg-dim-a-lbl').setAttribute('y', (aMid + 4).toFixed(1));
+      document.getElementById('p1-svg-dim-a-lbl').textContent = `a = ${p1Fmt(v.a, 2)}m`;
+
+      // Dimension d
+      document.getElementById('p1-svg-dim-d-r').setAttribute('x1', xCrestEnd.toFixed(1));
+      document.getElementById('p1-svg-dim-d-r').setAttribute('x2', xCrestEnd.toFixed(1));
+      const dimDLine = document.getElementById('p1-svg-dim-d-line');
+      dimDLine.setAttribute('x2', Math.max(xHeel + 4, xCrestEnd - 2).toFixed(1));
+      dimDLine.setAttribute('visibility', dPx < 8 ? 'hidden' : 'visible');
+      document.getElementById('p1-svg-dim-d-lbl').setAttribute('x', ((xHeel + xCrestEnd) / 2).toFixed(1));
+      document.getElementById('p1-svg-dim-d-lbl').textContent = `d = ${p1Fmt(v.d, 2)} m`;
+
+      // Dimension b
+      document.getElementById('p1-svg-dim-b-r').setAttribute('x1', xToe.toFixed(1));
+      document.getElementById('p1-svg-dim-b-r').setAttribute('x2', xToe.toFixed(1));
+      document.getElementById('p1-svg-dim-b-line').setAttribute('x2', (xToe - 2).toFixed(1));
+      document.getElementById('p1-svg-dim-b-lbl').setAttribute('x', ((xHeel + xToe) / 2).toFixed(1));
+      document.getElementById('p1-svg-dim-b-lbl').textContent = `b = ${p1Fmt(v.b, 2)} m`;
+
+      // Dimension c
+      document.getElementById('p1-svg-dim-c-top').setAttribute('x1', xCrestEnd.toFixed(1));
+      document.getElementById('p1-svg-dim-c-lbl').textContent = `c = ${p1Fmt(v.c, 2)}m`;
+    }
+
+    function solveP1() {
+      const a = parseFloat(document.getElementById('p1-a').value);
+      const b = parseFloat(document.getElementById('p1-b').value);
+      const c = parseFloat(document.getElementById('p1-c').value);
+      const d = parseFloat(document.getElementById('p1-d').value);
+      const gammaC = parseFloat(document.getElementById('p1-gamma-c').value);
+      const gammaW = parseFloat(document.getElementById('p1-gamma-w').value);
+      const mu = parseFloat(document.getElementById('p1-mu').value);
+
+      const errEl = document.getElementById('p1-error');
+      const stepsEl = document.getElementById('p1-steps-container');
+      const errors = [];
+
+      if (!Number.isFinite(a) || a <= 0) errors.push('Water depth a must be greater than 0 m (prevents division by zero in FS).');
+      if (!Number.isFinite(b) || b <= 0) errors.push('Base width b must be greater than 0 m.');
+      if (!Number.isFinite(c) || c <= 0) errors.push('Total dam height c must be greater than 0 m.');
+      if (!Number.isFinite(d) || d < 0) errors.push('Crest width d cannot be negative (use 0 for a triangular dam).');
+      if (!Number.isFinite(gammaC) || gammaC <= 0) errors.push('Concrete unit weight γc must be greater than 0 kN/m³.');
+      if (!Number.isFinite(gammaW) || gammaW <= 0) errors.push('Water unit weight γw must be greater than 0 kN/m³.');
+      if (!Number.isFinite(mu) || mu <= 0) errors.push('Coefficient of friction μ must be greater than 0.');
+      if (Number.isFinite(b) && Number.isFinite(d) && b < d) errors.push('Base width b must be greater than or equal to crest width d (b ≥ d).');
+      if (Number.isFinite(a) && Number.isFinite(c) && a > c) errors.push('Water depth a cannot exceed total dam height c (non-overflowing dam requires a ≤ c).');
+
+      const resetIds = [
+        'p1-out-fs-slide', 'p1-out-fs-overturn', 'p1-out-om',
+        'p1-tbl-fh', 'p1-tbl-fv', 'p1-tbl-w1', 'p1-tbl-w2',
+        'p1-tbl-ry', 'p1-tbl-om', 'p1-tbl-rm', 'p1-tbl-fss', 'p1-tbl-fso'
+      ];
+
+      if (errors.length > 0) {
+        errEl.textContent = errors.join(' ');
+        errEl.hidden = false;
+        stepsEl.innerHTML = '<div class="step-block"><p class="calc-line">Please fix the input values above to view live step-by-step calculations.</p></div>';
+        resetIds.forEach((id) => { document.getElementById(id).textContent = '—'; });
+        document.getElementById('p1-out-slide-status').textContent = 'Awaiting valid inputs';
+        document.getElementById('p1-out-overturn-status').textContent = 'Awaiting valid inputs';
+        p1State.latest = null;
+        return;
+      }
+
+      errEl.hidden = true;
+
+      // Exact calculations per 1 m strip length
+      const triW = b - d;
+      const hBar = a / 2;
+      const fh = gammaW * hBar * a;
+      const fv = 0;
+      const yp = a / 3;
+
+      const w1 = gammaC * d * c;
+      const w2 = gammaC * 0.5 * triW * c;
+      const sumRy = w1 + w2 + fv;
+
+      const om = fh * yp;
+      const x1 = triW + d / 2;
+      const x2 = (2 / 3) * triW;
+      const m1 = w1 * x1;
+      const m2 = w2 * x2;
+      const rm = m1 + m2;
+
+      const fsSlide = (mu * sumRy) / fh;
+      const fsOverturn = rm / om;
+
+      const slideSafe = fsSlide >= 1.5;
+      const overturnSafe = fsOverturn >= 1.5;
+
+      p1State.latest = { a, b, c, d, triW, gammaC, gammaW, mu, hBar, fh, fv, yp, w1, w2, sumRy, om, x1, x2, m1, m2, rm, fsSlide, fsOverturn };
+
+      // Build separated step-by-step solution blocks
+      stepsEl.innerHTML = `
+        <div class="step-block">
+          <div class="step-head">
+            <div class="step-title"><span class="step-num">STEP 1</span>Hydrostatic Forces (F<sub>h</sub>, F<sub>v</sub>) &amp; Line of Action (a/3)</div>
+          </div>
+          <div class="calc-line">F<sub>h</sub> = &gamma;<sub>w</sub> &middot; (a/2) &middot; (a &middot; 1) = (${p1Fmt(gammaW, 2)})(${p1Fmt(a, 2)}/2)(${p1Fmt(a, 2)})(1) = <strong>${p1Fmt(fh, 3)} kN/m &rarr;</strong></div>
+          <div class="calc-line">F<sub>v</sub> = <strong>0.000 kN/m</strong> (upstream face is vertical; no water directly rests on dam slope)</div>
+          <div class="calc-line">y<sub>p</sub> = a / 3 = ${p1Fmt(a, 2)} / 3 = <strong>${p1Fmt(yp, 4)} m</strong> above base</div>
+        </div>
+
+        <div class="step-block">
+          <div class="step-head">
+            <div class="step-title"><span class="step-num">STEP 2</span>Dam Weight Components (W<sub>1</sub>, W<sub>2</sub>) &amp; Summation of Vertical Forces (&Sigma;R<sub>y</sub>)</div>
+          </div>
+          <div class="calc-line">W<sub>1</sub> = &gamma;<sub>c</sub> &middot; d &middot; c &middot; 1 = (${p1Fmt(gammaC, 2)})(${p1Fmt(d, 2)})(${p1Fmt(c, 2)})(1) = <strong>${p1Fmt(w1, 3)} kN/m &darr;</strong></div>
+          <div class="calc-line">W<sub>2</sub> = &gamma;<sub>c</sub> &middot; &frac12; &middot; (b &minus; d) &middot; c &middot; 1 = (${p1Fmt(gammaC, 2)})(0.5)(${p1Fmt(triW, 2)})(${p1Fmt(c, 2)})(1) = <strong>${p1Fmt(w2, 3)} kN/m &darr;</strong></div>
+          <div class="calc-line">&Sigma;R<sub>y</sub> = W<sub>1</sub> + W<sub>2</sub> + F<sub>v</sub> = ${p1Fmt(w1, 3)} + ${p1Fmt(w2, 3)} + 0.000 = <strong>${p1Fmt(sumRy, 3)} kN/m &darr;</strong></div>
+        </div>
+
+        <div class="step-block">
+          <div class="step-head">
+            <div class="step-title"><span class="step-num">STEP 3</span>Overturning Moment About the Toe (OM)</div>
+          </div>
+          <div class="calc-line">OM = F<sub>h</sub> &middot; (a/3) = (${p1Fmt(fh, 3)})(${p1Fmt(a, 2)} / 3) = <strong>${p1Fmt(om, 3)} kN&middot;m/m</strong> (clockwise about TOE)</div>
+        </div>
+
+        <div class="step-block">
+          <div class="step-head">
+            <div class="step-title"><span class="step-num">STEP 4</span>Resisting Moment About the Toe (RM)</div>
+          </div>
+          <div class="calc-line">x<sub>1</sub> = (b &minus; d) + d/2 = ${p1Fmt(triW, 2)} + ${p1Fmt(d / 2, 3)} = <strong>${p1Fmt(x1, 4)} m</strong> &nbsp;|&nbsp; M<sub>1</sub> = W<sub>1</sub> &middot; x<sub>1</sub> = (${p1Fmt(w1, 3)})(${p1Fmt(x1, 4)}) = <strong>${p1Fmt(m1, 4)} kN&middot;m/m</strong></div>
+          <div class="calc-line">x<sub>2</sub> = (2/3)(b &minus; d) = (2/3)(${p1Fmt(triW, 2)}) = <strong>${p1Fmt(x2, 4)} m</strong> &nbsp;|&nbsp; M<sub>2</sub> = W<sub>2</sub> &middot; x<sub>2</sub> = (${p1Fmt(w2, 3)})(${p1Fmt(x2, 4)}) = <strong>${p1Fmt(m2, 4)} kN&middot;m/m</strong></div>
+          <div class="calc-line">RM = M<sub>1</sub> + M<sub>2</sub> = ${p1Fmt(m1, 4)} + ${p1Fmt(m2, 4)} = <strong>${p1Fmt(rm, 4)} kN&middot;m/m</strong> (counter-clockwise about TOE)</div>
+          <p class="step-note">Note: Unrounded values (e.g., exact 2/3 fraction) are carried internally across steps before formatting.</p>
+        </div>
+
+        <div class="step-block">
+          <div class="step-head">
+            <div class="step-title"><span class="step-num">STEP 5</span>Factor of Safety Against Sliding (FS<sub>sliding</sub>)</div>
+            <span class="status-pill ${slideSafe ? 'status-safe' : 'status-unsafe'}">${slideSafe ? 'Safe (&ge; 1.50)' : 'Check Design (&lt; 1.50)'}</span>
+          </div>
+          <div class="calc-line">FS<sub>sliding</sub> = (&mu; &middot; &Sigma;R<sub>y</sub>) / F<sub>h</sub> = (${p1Fmt(mu, 2)} &times; ${p1Fmt(sumRy, 3)}) / ${p1Fmt(fh, 3)} = ${p1Fmt(mu * sumRy, 5)} / ${p1Fmt(fh, 3)} = <strong>${p1Fmt(fsSlide, 4)} &approx; ${p1Fmt(fsSlide, 2)}</strong></div>
+        </div>
+
+        <div class="step-block">
+          <div class="step-head">
+            <div class="step-title"><span class="step-num">STEP 6</span>Factor of Safety Against Overturning (FS<sub>overturning</sub>)</div>
+            <span class="status-pill ${overturnSafe ? 'status-safe' : 'status-unsafe'}">${overturnSafe ? 'Safe (&ge; 1.50)' : 'Check Design (&lt; 1.50)'}</span>
+          </div>
+          <div class="calc-line">FS<sub>overturning</sub> = RM / OM = ${p1Fmt(rm, 4)} / ${p1Fmt(om, 3)} = <strong>${p1Fmt(fsOverturn, 4)} &approx; ${p1Fmt(fsOverturn, 2)}</strong></div>
+        </div>
+      `;
+
+      // Update Boxed Final Answers
+      document.getElementById('p1-out-fs-slide').textContent = p1Fmt(fsSlide, 2);
+      document.getElementById('p1-out-slide-status').textContent = `Exact: ${p1Fmt(fsSlide, 4)} • ${slideSafe ? 'Safe (≥ 1.50)' : 'Below 1.50'}`;
+
+      document.getElementById('p1-out-fs-overturn').textContent = p1Fmt(fsOverturn, 2);
+      document.getElementById('p1-out-overturn-status').textContent = `Exact: ${p1Fmt(fsOverturn, 4)} • ${overturnSafe ? 'Safe (≥ 1.50)' : 'Below 1.50'}`;
+
+      document.getElementById('p1-out-om').textContent = `${p1Fmt(om, 3)} kN·m/m`;
+
+      // Update Summary Table
+      document.getElementById('p1-tbl-fh').textContent = p1Fmt(fh, 3);
+      document.getElementById('p1-tbl-fv').textContent = p1Fmt(fv, 3);
+      document.getElementById('p1-tbl-w1').textContent = p1Fmt(w1, 3);
+      document.getElementById('p1-tbl-w2').textContent = p1Fmt(w2, 3);
+      document.getElementById('p1-tbl-ry').textContent = p1Fmt(sumRy, 3);
+      document.getElementById('p1-tbl-om').textContent = p1Fmt(om, 3);
+      document.getElementById('p1-tbl-rm').textContent = p1Fmt(rm, 4);
+      document.getElementById('p1-tbl-fss').textContent = `${p1Fmt(fsSlide, 4)} (${p1Fmt(fsSlide, 2)})`;
+      document.getElementById('p1-tbl-fso').textContent = `${p1Fmt(fsOverturn, 4)} (${p1Fmt(fsOverturn, 2)})`;
+
+      p1UpdateSVG(p1State.latest);
+    }
+
+    // Wire live input listeners
+    ['p1-a', 'p1-b', 'p1-c', 'p1-d', 'p1-gamma-c', 'p1-gamma-w', 'p1-mu'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', solveP1);
+    });
+
+    // Reset button
+    document.getElementById('p1-reset-btn').addEventListener('click', () => {
+      document.getElementById('p1-a').value = '7';
+      document.getElementById('p1-b').value = '5';
+      document.getElementById('p1-c').value = '9';
+      document.getElementById('p1-d').value = '2.5';
+      document.getElementById('p1-gamma-c').value = '23.5';
+      document.getElementById('p1-gamma-w').value = '9.81';
+      document.getElementById('p1-mu').value = '0.55';
+      solveP1();
+    });
+
+    // Force overlay toggle
+    document.getElementById('p1-toggle-forces').addEventListener('change', (evt) => {
+      const show = evt.target.checked;
+      document.getElementById('p1-svg-forces-group').setAttribute('visibility', show ? 'visible' : 'hidden');
+      document.getElementById('p1-svg-weights-group').setAttribute('visibility', show ? 'visible' : 'hidden');
+    });
+
+    // Click / focus inspector
+    const inspectorEl = document.getElementById('p1-inspector');
+    document.querySelectorAll('[data-inspect]').forEach((el) => {
+      const inspect = () => {
+        const v = p1State.latest;
+        if (!v) return;
+        const key = el.getAttribute('data-inspect');
+        const info = {
+          dam: `<strong>Dam Section:</strong> Base b = ${p1Fmt(v.b, 2)} m, Height c = ${p1Fmt(v.c, 2)} m, Crest d = ${p1Fmt(v.d, 2)} m, γc = ${p1Fmt(v.gammaC, 2)} kN/m³.`,
+          w1: `<strong>W₁ (Rectangle):</strong> ${p1Fmt(v.w1, 3)} kN/m ↓ at x₁ = ${p1Fmt(v.x1, 3)} m from TOE (M₁ = ${p1Fmt(v.m1, 2)} kN·m/m).`,
+          w2: `<strong>W₂ (Triangle):</strong> ${p1Fmt(v.w2, 3)} kN/m ↓ at x₂ = ${p1Fmt(v.x2, 3)} m from TOE (M₂ = ${p1Fmt(v.m2, 2)} kN·m/m).`,
+          fh: `<strong>Fₕ (Water Force):</strong> ${p1Fmt(v.fh, 3)} kN/m → acting at a/3 = ${p1Fmt(v.yp, 3)} m above base (OM = ${p1Fmt(v.om, 3)} kN·m/m).`,
+          toe: `<strong>TOE Pivot:</strong> Right downstream base corner where OM and RM moments are summed.`
         };
-        profileImg.addEventListener('error', showFallback);
-        if (profileImg.complete && profileImg.naturalWidth === 0) showFallback();
-      }
-
-      // Main Tab Switcher (only shows selected tab)
-      const navTabs = document.querySelectorAll('.nav-tab');
-      const tabPanels = {
-        home: document.getElementById('tab-home'),
-        subjects: document.getElementById('tab-subjects'),
-        formulas: document.getElementById('tab-formulas'),
-        modules: document.getElementById('tab-modules'),
-        solvers: document.getElementById('tab-solvers')
+        if (info[key]) inspectorEl.innerHTML = info[key];
       };
-
-      function switchTab(tabKey, updateHash = true) {
-        if (!tabPanels[tabKey]) tabKey = 'home';
-        navTabs.forEach((btn) => {
-          const active = btn.getAttribute('data-tab') === tabKey;
-          btn.classList.toggle('active', active);
-          btn.setAttribute('aria-selected', active ? 'true' : 'false');
-        });
-        Object.keys(tabPanels).forEach((key) => {
-          if (tabPanels[key]) tabPanels[key].hidden = key !== tabKey;
-        });
-        if (updateHash && history.replaceState) {
-          history.replaceState(null, '', '#' + tabKey);
+      el.addEventListener('click', inspect);
+      el.addEventListener('focus', inspect);
+      el.addEventListener('keydown', (evt) => {
+        if (evt.key === 'Enter' || evt.key === ' ') {
+          evt.preventDefault();
+          inspect();
         }
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-
-      navTabs.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          switchTab(btn.getAttribute('data-tab'));
-        });
       });
+    });
 
-      const initialHash = window.location.hash.replace('#', '');
-      if (initialHash && tabPanels[initialHash]) {
-        switchTab(initialHash, false);
-      }
+    // Print / Save PDF button
+    document.getElementById('p1-print-btn').addEventListener('click', () => window.print());
 
-      // Folder helper (used for Subjects & Modules)
-      function wireFolders(buttonAttr, panelMap) {
-        const buttons = document.querySelectorAll('[' + buttonAttr + ']');
-        buttons.forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const target = btn.getAttribute(buttonAttr);
-            buttons.forEach((b) => {
-              const active = b === btn;
-              b.classList.toggle('active', active);
-              b.setAttribute('aria-selected', active ? 'true' : 'false');
-            });
-            Object.keys(panelMap).forEach((key) => {
-              if (panelMap[key]) panelMap[key].hidden = key !== target;
-            });
-          });
-        });
-      }
-
-      wireFolders('data-subject-folder', {
-        hydraulics: document.getElementById('subject-panel-hydraulics'),
-        sub1: document.getElementById('subject-panel-sub1'),
-        sub2: document.getElementById('subject-panel-sub2'),
-        sub3: document.getElementById('subject-panel-sub3')
-      });
-
-      wireFolders('data-module-folder', {
-        lessons: document.getElementById('module-panel-lessons'),
-        youtube: document.getElementById('module-panel-youtube')
-      });
-
-      // Formula Sheets search & filter
-      const searchInput = document.getElementById('formula-search');
-      const formulaFilterBtns = document.querySelectorAll('[data-formula-filter]');
-      const formulaCards = document.querySelectorAll('.formula-card');
-      const formulaEmpty = document.getElementById('formula-empty');
-      let activeFormulaFilter = 'all';
-
-      function updateFormulas() {
-        if (!searchInput || !formulaEmpty) return;
-        const query = searchInput.value.trim().toLowerCase();
-        let visible = 0;
-        formulaCards.forEach((card) => {
-          const cat = card.getAttribute('data-category') || '';
-          const text = (card.textContent || '').toLowerCase();
-          const show = (activeFormulaFilter === 'all' || cat === activeFormulaFilter) &&
-                       (query === '' || text.includes(query));
-          card.hidden = !show;
-          if (show) visible += 1;
-        });
-        formulaEmpty.hidden = visible > 0;
-      }
-
-      if (searchInput) searchInput.addEventListener('input', updateFormulas);
-      formulaFilterBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          activeFormulaFilter = btn.getAttribute('data-formula-filter') || 'all';
-          formulaFilterBtns.forEach((b) => {
-            const active = b === btn;
-            b.classList.toggle('active', active);
-            b.setAttribute('aria-pressed', active ? 'true' : 'false');
-          });
-          updateFormulas();
-        });
-      });
-
-      // YouTube Videos topic filter
-      const videoFilterBtns = document.querySelectorAll('[data-video-filter]');
-      const videoCards = document.querySelectorAll('.video-card');
-      videoFilterBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const filter = btn.getAttribute('data-video-filter') || 'all';
-          videoFilterBtns.forEach((b) => {
-            const active = b === btn;
-            b.classList.toggle('active', active);
-            b.setAttribute('aria-pressed', active ? 'true' : 'false');
-          });
-          videoCards.forEach((card) => {
-            const topic = card.getAttribute('data-topic') || '';
-            card.hidden = filter !== 'all' && topic !== filter;
-          });
-        });
-      });
-
-      // All Interactive Problem Solvers subject filter
-      const solverFilterBtns = document.querySelectorAll('[data-solver-filter]');
-      const solverCards = document.querySelectorAll('#tab-solvers [data-subject]');
-      const solverEmpty = document.getElementById('solver-empty');
-      solverFilterBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const filter = btn.getAttribute('data-solver-filter') || 'all';
-          let visible = 0;
-          solverFilterBtns.forEach((b) => {
-            const active = b === btn;
-            b.classList.toggle('active', active);
-            b.setAttribute('aria-pressed', active ? 'true' : 'false');
-          });
-          solverCards.forEach((card) => {
-            const subj = card.getAttribute('data-subject') || '';
-            const show = filter === 'all' || subj === filter;
-            card.hidden = !show;
-            if (show) visible += 1;
-          });
-          if (solverEmpty) solverEmpty.hidden = visible > 0;
-        });
-      });
-
-      // Print / Save PDF
-      const printBtn = document.getElementById('print-btn');
-      if (printBtn) {
-        printBtn.addEventListener('click', () => window.print());
-      }
-    })();
+    // Initial calculation on load
+    solveP1();
   </script>
 
 </body>
