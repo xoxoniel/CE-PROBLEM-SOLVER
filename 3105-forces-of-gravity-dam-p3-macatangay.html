@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Problem P3: Forces of Gravity Dam — Rayniel B. Macatangay</title>
+  <style>
+    :root {
+      --navy: #081529;
+      --navy-bar: #0b192c;
+      --navy-pill: #13233b;
+      --navy-border: #2a3f5f;
+      --yellow: #facc15;
+      --yellow-soft: #fef3c7;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --card-alt: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+      --ok-bg: #dcfce7;
+      --ok-text: #166534;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+      --err-bg: #fee2e2;
+      --err-text: #991b1b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== HEADER ===== */
+    .site-header {
+      background-color: var(--navy);
+      color: #ffffff;
+      border-bottom: 4px solid var(--yellow);
+      padding: 18px 24px;
+    }
+
+    .header-inner, .container, .site-footer {
+      max-width: 1120px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-badge {
+      background-color: var(--yellow);
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      padding: 10px 16px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+
+    .brand-text h1 {
+      font-size: 1.38rem;
+      font-weight: 800;
+      line-height: 1.25;
+      color: #ffffff;
+    }
+
+    .brand-text p {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 9px 15px;
+      border-radius: 8px;
+      border: 1.5px solid var(--navy);
+      cursor: pointer;
+      transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+    }
+
+    .btn-header {
+      background-color: var(--navy-pill);
+      color: #ffffff;
+      border-color: var(--navy-border);
+    }
+
+    .btn-header:hover { border-color: var(--yellow); color: var(--yellow); }
+
+    .btn-yellow {
+      background-color: var(--yellow);
+      color: var(--navy);
+      border-color: var(--yellow);
+    }
+
+    .btn-yellow:hover { background-color: #fde047; }
+
+    .btn-outline {
+      background-color: #ffffff;
+      color: var(--navy);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover { background-color: var(--navy); color: #ffffff; border-color: var(--navy); }
+
+    /* ===== MAIN ===== */
+    .container {
+      flex: 1;
+      margin: 24px auto 44px;
+      padding: 0 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      box-shadow: 0 2px 10px rgba(8, 21, 41, 0.05);
+    }
+
+    .problem-card {
+      border-left: 6px solid var(--navy-bar);
+    }
+
+    .pill-tag {
+      display: inline-block;
+      background-color: var(--yellow-soft);
+      color: var(--navy);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .card h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .card h3 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .muted { color: var(--muted); font-size: 0.92rem; }
+
+    /* ===== SOLVER LAYOUT ===== */
+    .solver-layout {
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .input-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .field label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.87rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .field .unit {
+      font-weight: 600;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 9px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--navy);
+      background-color: var(--card-alt);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+
+    .field input:focus {
+      outline: 2px solid var(--yellow);
+      border-color: var(--navy);
+      background-color: #ffffff;
+    }
+
+    .field-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .input-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+
+    .error-banner {
+      background-color: var(--err-bg);
+      color: var(--err-text);
+      border: 1px solid #fca5a5;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.89rem;
+      font-weight: 600;
+      margin-top: 12px;
+    }
+
+    /* ===== SVG CARD ===== */
+    .diagram-wrap {
+      background-color: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 10px;
+      overflow: hidden;
+    }
+
+    .diagram-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ===== RESULTS GRID ===== */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .kpi-box {
+      background-color: var(--card-alt);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--navy);
+      border-radius: 10px;
+      padding: 13px 14px;
+    }
+
+    .kpi-box.primary {
+      background-color: #fffbeb;
+      border-top-color: var(--yellow);
+      border-color: #fcd34d;
+    }
+
+    .kpi-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .kpi-value {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-top: 2px;
+    }
+
+    .kpi-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .sec-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .mini-box {
+      background-color: var(--card-alt);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .mini-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .mini-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-top: 2px;
+    }
+
+    .status-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.79rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .status-ok { background-color: var(--ok-bg); color: var(--ok-text); border: 1px solid #86efac; }
+    .status-warn { background-color: var(--warn-bg); color: var(--warn-text); border: 1px solid #fcd34d; }
+    .status-err { background-color: var(--err-bg); color: var(--err-text); border: 1px solid #fca5a5; }
+
+    /* ===== STEPS ===== */
+    .steps-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .step-item {
+      background-color: var(--card-alt);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--navy);
+      border-radius: 10px;
+      padding: 14px 16px;
+      break-inside: avoid;
+    }
+
+    .step-head {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .step-eq {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84rem;
+      color: var(--navy);
+      background-color: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      padding: 8px 10px;
+      white-space: pre-wrap;
+      line-height: 1.5;
+    }
+
+    .step-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* ===== FOOTER ===== */
+    .site-footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 18px 24px 28px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 960px) {
+      .solver-layout { grid-template-columns: 1fr; }
+      .steps-list { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 680px) {
+      .kpi-grid, .sec-grid { grid-template-columns: 1fr; }
+      .card { padding: 18px; }
+      .brand-text h1 { font-size: 1.18rem; }
+    }
+
+    /* ===== PRINT ===== */
+    @media print {
+      body { background-color: #ffffff; }
+      .site-header { background: #ffffff; color: #000000; border-bottom: 2px solid #000000; padding: 0 0 10px; }
+      .brand-text h1, .brand-text p { color: #000000; }
+      .brand-badge { border: 1px solid #000000; }
+      .no-print { display: none !important; }
+      .container { margin: 12px auto; padding: 0; }
+      .solver-layout { grid-template-columns: 1fr; }
+      .card { box-shadow: none; border: 1px solid #94a3b8; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand-row">
+          <div class="brand-badge">RBM</div>
+          <div class="brand-text">
+            <h1>Problem P3: Forces of Gravity Dam</h1>
+            <p>Hydraulics (CE 410) &bull; Rayniel B. Macatangay &bull; BSCE-3105 &bull; SR Code: 24-08199</p>
+          </div>
+        </div>
+        <div class="header-actions no-print">
+          <a href="index.html#subjects" class="btn btn-header">&larr; Back to Hub</a>
+          <button type="button" id="p3-print" class="btn btn-yellow">Print / Save PDF</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="solver-p3">
+
+    <!-- PROBLEM STATEMENT -->
+    <section class="card problem-card">
+      <span class="pill-tag">Problem P3 &bull; Hydrostatics &amp; Dam Stability</span>
+      <h2>Forces of Gravity Dam (Per 1.0 m Length)</h2>
+      <p class="muted">
+        During a structural safety check for a small municipal reservoir, an engineer evaluates a
+        concrete gravity dam that has a right-triangular cross-section with a vertical upstream face,
+        standing <strong>8.0 m</strong> tall with a base width of <strong>6.0 m</strong>. Following
+        heavy rainfall, the reservoir water rises flush with the top crest (<strong>8.0 m</strong>
+        deep). Assuming the concrete has a unit weight of <strong>23.544 kN/m³</strong>, the
+        coefficient of friction at the base is <strong>0.80</strong>, and hydrostatic uplift is
+        negligible, determine the <strong>location of the resultant reaction measured from the toe
+        (in meters)</strong>, as well as the <strong>maximum and minimum soil pressures acting
+        against the foundation base (in kPa)</strong>.
+      </p>
+    </section>
+
+    <!-- INPUTS + SVG DIAGRAM -->
+    <section class="solver-layout">
+      <div class="card">
+        <h3>Input Parameters (SI Units)</h3>
+        <div class="input-stack">
+          <div class="field">
+            <label for="p3-a">Dam Height (<em>a</em>) <span class="unit">m</span></label>
+            <input type="number" id="p3-a" value="8.0" step="0.1" min="0.1" />
+          </div>
+
+          <div class="field">
+            <label for="p3-b">Base Width (<em>b</em>) <span class="unit">m</span></label>
+            <input type="number" id="p3-b" value="6.0" step="0.1" min="0.1" />
+          </div>
+
+          <div class="field">
+            <label for="p3-h">Water Depth (<em>h</em>) <span class="unit">m</span></label>
+            <input type="number" id="p3-h" value="8.0" step="0.1" min="0" />
+            <div class="field-note">Measured from foundation base (0 &le; h &le; a).</div>
+          </div>
+
+          <div class="field">
+            <label for="p3-gamma-c">Unit Weight of Concrete (<em>&gamma;<sub>c</sub></em>) <span class="unit">kN/m³</span></label>
+            <input type="number" id="p3-gamma-c" value="23.544" step="0.001" min="0.1" />
+          </div>
+
+          <div class="field">
+            <label for="p3-gamma-w">Unit Weight of Water (<em>&gamma;<sub>w</sub></em>) <span class="unit">kN/m³</span></label>
+            <input type="number" id="p3-gamma-w" value="9.81" step="0.01" min="0.1" />
+          </div>
+
+          <div class="field">
+            <label for="p3-mu">Base Friction Coefficient (<em>&mu;</em>) <span class="unit">dimensionless</span></label>
+            <input type="number" id="p3-mu" value="0.80" step="0.01" min="0" />
+          </div>
+
+          <div class="field-note">
+            Assumed: unit dam length <strong>L = 1.0 m</strong> and <strong>hydrostatic uplift U = 0 kN/m</strong>.
+          </div>
+
+          <div class="input-actions no-print">
+            <button type="button" id="p3-reset" class="btn btn-outline">Reset to Given</button>
+          </div>
+        </div>
+
+        <div id="p3-error" class="error-banner" role="alert" hidden></div>
+      </div>
+
+      <div class="card">
+        <h3>Live Free-Body &amp; Foundation Pressure Diagram</h3>
+        <div class="diagram-wrap">
+          <svg id="p3-svg" viewBox="0 0 660 440" role="img" aria-label="Right-triangular gravity dam free-body diagram and foundation soil pressure distribution">
+            <!-- Rendered dynamically by solveP3() -->
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL RESULTS -->
+    <section class="card" id="p3-results-card">
+      <h3>Computed Results</h3>
+
+      <div class="kpi-grid">
+        <div class="kpi-box primary">
+          <div class="kpi-label">Resultant Location from Toe (x&#772;)</div>
+          <div class="kpi-value" id="p3-out-xbar">—</div>
+          <div class="kpi-sub" id="p3-note-mt">Eccentricity e from base center</div>
+        </div>
+
+        <div class="kpi-box primary">
+          <div class="kpi-label">Max Soil Pressure (q<sub>max</sub>)</div>
+          <div class="kpi-value" id="p3-out-qmax">—</div>
+          <div class="kpi-sub" id="p3-note-qmax">Acting at toe</div>
+        </div>
+
+        <div class="kpi-box primary">
+          <div class="kpi-label">Min Soil Pressure (q<sub>min</sub>)</div>
+          <div class="kpi-value" id="p3-out-qmin">—</div>
+          <div class="kpi-sub" id="p3-note-qmin">Acting at heel</div>
+        </div>
+      </div>
+
+      <div class="sec-grid">
+        <div class="mini-box">
+          <div class="mini-label">Concrete Weight (W = R<sub>y</sub>)</div>
+          <div class="mini-val" id="p3-out-W">—</div>
+        </div>
+        <div class="mini-box">
+          <div class="mini-label">Hydrostatic Force (F = R<sub>x</sub>)</div>
+          <div class="mini-val" id="p3-out-F">—</div>
+        </div>
+        <div class="mini-box">
+          <div class="mini-label">Resultant Magnitude (R)</div>
+          <div class="mini-val" id="p3-out-R">—</div>
+        </div>
+        <div class="mini-box">
+          <div class="mini-label">Eccentricity (e = b/2 &minus; x&#772;)</div>
+          <div class="mini-val" id="p3-out-e">—</div>
+        </div>
+        <div class="mini-box">
+          <div class="mini-label">FS Against Sliding (&mu;R<sub>y</sub> / F)</div>
+          <div class="mini-val" id="p3-out-FSs">—</div>
+        </div>
+        <div class="mini-box">
+          <div class="mini-label">FS Against Overturning (RM / OM)</div>
+          <div class="mini-val" id="p3-out-FSo">—</div>
+        </div>
+      </div>
+
+      <div class="status-row">
+        <span id="p3-badge-mt" class="status-badge status-ok">—</span>
+        <span id="p3-badge-sliding" class="status-badge status-ok">—</span>
+        <span id="p3-badge-overturning" class="status-badge status-ok">—</span>
+      </div>
+    </section>
+
+    <!-- STEP-BY-STEP SOLUTION -->
+    <section class="card">
+      <h3>Step-by-Step Solution (Live Intermediate Calculations)</h3>
+      <div id="p3-steps" class="steps-list"></div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    &copy; 2026 Rayniel B. Macatangay (BSCE-3105) &bull; Batangas State University — The National Engineering University.
+    Problem P3 Interactive Solver (CE 410 Hydraulics).
+  </footer>
+
+  <script>
+    (() => {
+      const DEFAULTS = {
+        a: 8.0,
+        b: 6.0,
+        h: 8.0,
+        gammaC: 23.544,
+        gammaW: 9.81,
+        mu: 0.80
+      };
+
+      const el = (id) => document.getElementById(id);
+
+      const fmt = (val, dec = 3) => {
+        if (!Number.isFinite(val)) return '∞';
+        const cleaned = Math.abs(val) < 1e-10 ? 0 : val;
+        return cleaned.toLocaleString('en-US', {
+          minimumFractionDigits: dec,
+          maximumFractionDigits: dec
+        });
+      };
+
+      const clamp = (val, min, max) => Math.max(min, Math.min(max, val));
+
+      function clearError() {
+        const err = el('p3-error');
+        err.hidden = true;
+        err.textContent = '';
+        el('p3-results-card').style.opacity = '1';
+      }
+
+      function showError(msg) {
+        const err = el('p3-error');
+        err.textContent = msg;
+        err.hidden = false;
+        el('p3-results-card').style.opacity = '0.45';
+        const ids = [
+          'p3-out-xbar', 'p3-out-qmax', 'p3-out-qmin',
+          'p3-out-W', 'p3-out-F', 'p3-out-R',
+          'p3-out-e', 'p3-out-FSs', 'p3-out-FSo'
+        ];
+        ids.forEach((id) => { el(id).textContent = '—'; });
+        el('p3-steps').innerHTML = '';
+        el('p3-svg').innerHTML =
+          '<rect x="0" y="0" width="660" height="440" fill="#f8fafc"/>' +
+          '<text x="330" y="220" text-anchor="middle" fill="#991b1b" font-size="14" font-weight="700">' +
+          'Adjust input values to display the diagram.' +
+          '</text>';
+      }
+
+      function setBadge(id, text, cls) {
+        const node = el(id);
+        node.textContent = text;
+        node.className = 'status-badge ' + cls;
+      }
+
+      function renderSteps(steps) {
+        const container = el('p3-steps');
+        container.innerHTML = '';
+        steps.forEach((s) => {
+          const item = document.createElement('div');
+          item.className = 'step-item';
+          const head = document.createElement('div');
+          head.className = 'step-head';
+          head.textContent = s.title;
+          const eq = document.createElement('div');
+          eq.className = 'step-eq';
+          eq.textContent = s.body;
+          item.appendChild(head);
+          item.appendChild(eq);
+          if (s.note) {
+            const note = document.createElement('div');
+            note.className = 'step-note';
+            note.textContent = s.note;
+            item.appendChild(note);
+          }
+          container.appendChild(item);
+        });
+      }
+
+      function renderP3SVG(d) {
+        const svg = el('p3-svg');
+        const W_SVG = 660;
+        const yBase = 248;
+        const maxH = 186;
+        const maxW = 225;
+
+        const scaleFit = Math.min(maxW / d.b, maxH / d.a);
+        const aspect = d.b / d.a;
+        let drawW = d.b * scaleFit;
+        let drawH = d.a * scaleFit;
+        if (aspect < 0.35 || aspect > 3.2) {
+          drawW = clamp(drawW, 85, maxW);
+          drawH = clamp(drawH, 78, maxH);
+        }
+
+        const xHeel = 258;
+        const xToe = xHeel + drawW;
+        const yCrest = yBase - drawH;
+
+        const wRatio = d.a > 0 ? clamp(d.h / d.a, 0, 1) : 0;
+        const drawHW = drawH * wRatio;
+        const yWater = yBase - drawHW;
+        const wPress = d.h > 0 ? clamp(96 * wRatio * (d.gammaW / 9.81), 24, 114) : 0;
+
+        // Moment arms along base
+        const xW = xHeel + drawW / 3; // 2b/3 from toe
+        const yF = yBase - drawHW / 3;
+        const xThirdHeel = xHeel + drawW / 3;
+        const xThirdToe = xHeel + (2 * drawW) / 3;
+
+        // Resultant position (clamped only for drawing if overturned)
+        const rawXR = xToe - (d.xBar / d.b) * drawW;
+        const xR = clamp(rawXR, xHeel - 26, xToe + 26);
+        const theta = Math.atan2(d.Ry, Math.max(d.Rx, 0.0001));
+        const rLen = 42;
+        const xRTail = xR - rLen * Math.cos(theta);
+        const yRTail = yBase + 6 + rLen * Math.sin(theta);
+
+        // Water pressure arrows
+        let waterArrows = '';
+        if (d.h > 0 && drawHW > 12) {
+          const count = 7;
+          for (let i = 1; i <= count; i++) {
+            const frac = i / count;
+            const ay = yWater + frac * drawHW;
+            const axStart = xHeel - frac * wPress;
+            if (xHeel - axStart > 10) {
+              waterArrows += `<line x1="${axStart.toFixed(1)}" y1="${ay.toFixed(1)}" x2="${(xHeel - 2).toFixed(1)}" y2="${ay.toFixed(1)}" stroke="#0f4c81" stroke-width="1.3" marker-end="url(#p3-arr-blue)" />`;
+            }
+          }
+        }
+
+        // Soil pressure diagram below foundation
+        const yPTop = 272;
+        const pMaxDrawH = 54;
+        let pressMarkup = '';
+        if (d.regime === 'overturned') {
+          pressMarkup = `
+            <line x1="${xHeel}" y1="${yPTop}" x2="${xToe}" y2="${yPTop}" stroke="#991b1b" stroke-width="2" />
+            <text x="${(xHeel + xToe) / 2}" y="${yPTop + 26}" text-anchor="middle" fill="#991b1b" font-size="12" font-weight="800">
+              OVERTURNED (x&#772; &le; 0) — UNSTABLE BEARING
+            </text>`;
+        } else {
+          const pScale = d.qMax > 0 ? pMaxDrawH / d.qMax : 0;
+          let polyPts = '';
+          let arrowHtml = '';
+          let labelsHtml = '';
+          if (d.regime === 'full') {
+            const hHeel = d.qHeel * pScale;
+            const hToe = d.qToe * pScale;
+            polyPts = `${xHeel},${yPTop} ${xHeel},${(yPTop + hHeel).toFixed(1)} ${xToe},${(yPTop + hToe).toFixed(1)} ${xToe},${yPTop}`;
+            for (let i = 0; i <= 6; i++) {
+              const t = i / 6;
+              const px = xHeel + t * drawW;
+              const ph = hHeel + t * (hToe - hHeel);
+              if (ph > 10) {
+                arrowHtml += `<line x1="${px.toFixed(1)}" y1="${(yPTop + ph).toFixed(1)}" x2="${px.toFixed(1)}" y2="${(yPTop + 3).toFixed(1)}" stroke="#b45309" stroke-width="1.3" marker-end="url(#p3-arr-amber)" />`;
+              }
+            }
+            labelsHtml = `
+              <text x="${(xHeel - 6).toFixed(1)}" y="${(yPTop + Math.max(hHeel, 14) + 3).toFixed(1)}" text-anchor="end" fill="#92400e" font-size="11" font-weight="700">q<tspan dy="2" font-size="8.5">heel</tspan><tspan dy="-2"> = ${fmt(d.qHeel, 2)} kPa</tspan></text>
+              <text x="${(xToe + 6).toFixed(1)}" y="${(yPTop + Math.max(hToe, 14) + 3).toFixed(1)}" text-anchor="start" fill="#92400e" font-size="11" font-weight="700">q<tspan dy="2" font-size="8.5">toe</tspan><tspan dy="-2"> = ${fmt(d.qToe, 2)} kPa</tspan></text>`;
+          } else if (d.regime === 'cracked-toe') {
+            const effW = clamp((3 * d.xBar / d.b) * drawW, 12, drawW);
+            const xStart = xToe - effW;
+            const hToe = d.qToe * pScale;
+            polyPts = `${xStart.toFixed(1)},${yPTop} ${xToe},${(yPTop + hToe).toFixed(1)} ${xToe},${yPTop}`;
+            for (let i = 1; i <= 5; i++) {
+              const t = i / 5;
+              const px = xStart + t * effW;
+              const ph = t * hToe;
+              if (ph > 10) {
+                arrowHtml += `<line x1="${px.toFixed(1)}" y1="${(yPTop + ph).toFixed(1)}" x2="${px.toFixed(1)}" y2="${(yPTop + 3).toFixed(1)}" stroke="#b91c1c" stroke-width="1.3" marker-end="url(#p3-arr-red)" />`;
+              }
+            }
+            labelsHtml = `
+              <text x="${(xHeel - 6).toFixed(1)}" y="${yPTop + 16}" text-anchor="end" fill="#991b1b" font-size="10.5" font-weight="700">Tension / Gap (0 kPa)</text>
+              <text x="${(xToe + 6).toFixed(1)}" y="${(yPTop + Math.max(hToe, 14) + 3).toFixed(1)}" text-anchor="start" fill="#991b1b" font-size="11" font-weight="700">q<tspan dy="2" font-size="8.5">max</tspan><tspan dy="-2"> = ${fmt(d.qToe, 2)} kPa</tspan></text>`;
+          } else {
+            // cracked-heel
+            const effW = clamp((3 * (d.b - d.xBar) / d.b) * drawW, 12, drawW);
+            const xEnd = xHeel + effW;
+            const hHeel = d.qHeel * pScale;
+            polyPts = `${xHeel},${yPTop} ${xHeel},${(yPTop + hHeel).toFixed(1)} ${xEnd.toFixed(1)},${yPTop}`;
+            for (let i = 0; i <= 4; i++) {
+              const t = i / 4;
+              const px = xHeel + t * effW;
+              const ph = (1 - t) * hHeel;
+              if (ph > 10) {
+                arrowHtml += `<line x1="${px.toFixed(1)}" y1="${(yPTop + ph).toFixed(1)}" x2="${px.toFixed(1)}" y2="${(yPTop + 3).toFixed(1)}" stroke="#b91c1c" stroke-width="1.3" marker-end="url(#p3-arr-red)" />`;
+              }
+            }
+            labelsHtml = `
+              <text x="${(xHeel - 6).toFixed(1)}" y="${(yPTop + Math.max(hHeel, 14) + 3).toFixed(1)}" text-anchor="end" fill="#991b1b" font-size="11" font-weight="700">q<tspan dy="2" font-size="8.5">max</tspan><tspan dy="-2"> = ${fmt(d.qHeel, 2)} kPa</tspan></text>
+              <text x="${(xToe + 6).toFixed(1)}" y="${yPTop + 16}" text-anchor="start" fill="#991b1b" font-size="10.5" font-weight="700">Gap (0 kPa)</text>`;
+          }
+          const fillCol = d.regime === 'full' ? 'rgba(250, 204, 21, 0.25)' : 'rgba(239, 68, 68, 0.16)';
+          const strokeCol = d.regime === 'full' ? '#b45309' : '#b91c1c';
+          pressMarkup = `
+            <line x1="${xHeel - 6}" y1="${yPTop}" x2="${xToe + 6}" y2="${yPTop}" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3 3" />
+            <polygon points="${polyPts}" fill="${fillCol}" stroke="${strokeCol}" stroke-width="1.6" />
+            ${arrowHtml}
+            ${labelsHtml}`;
+        }
+
+        const xDimLeft = 58;
+        const xDimH3 = 112;
+        const xDimRight = Math.min(xToe + 82, 608);
+        const yDimXbar = 356;
+        const yDimB = 388;
+
+        const mtText = `Middle Third: ${fmt(d.b / 3, 2)} m – ${fmt((2 * d.b) / 3, 2)} m from toe`;
+
+        svg.innerHTML = `
+          <defs>
+            <pattern id="p3-concrete-pat" width="16" height="16" patternUnits="userSpaceOnUse">
+              <rect width="16" height="16" fill="#e2e8f0" />
+              <circle cx="3" cy="4" r="1" fill="#94a3b8" />
+              <circle cx="11" cy="11" r="1.1" fill="#94a3b8" />
+              <polygon points="10,2 13,5 9,6" fill="none" stroke="#94a3b8" stroke-width="0.7" />
+              <polygon points="2,12 5,10 5,14" fill="none" stroke="#94a3b8" stroke-width="0.7" />
+            </pattern>
+            <pattern id="p3-ground-pat" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <line x1="0" y1="0" x2="0" y2="10" stroke="#94a3b8" stroke-width="1.6" />
+            </pattern>
+            <marker id="p3-arr-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1.2 L 10 5 L 0 8.8 z" fill="#081529" />
+            </marker>
+            <marker id="p3-arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+              <path d="M 0 1.4 L 10 5 L 0 8.6 z" fill="#0f4c81" />
+            </marker>
+            <marker id="p3-arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+              <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#b45309" />
+            </marker>
+            <marker id="p3-arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+              <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#b91c1c" />
+            </marker>
+            <marker id="p3-arr-dim" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569" />
+            </marker>
+          </defs>
+
+          <!-- Background -->
+          <rect x="0" y="0" width="${W_SVG}" height="440" fill="#ffffff" />
+
+          <!-- Subtle Title / Scale Tag -->
+          <text x="20" y="24" fill="#475569" font-size="11" font-weight="700">
+            RIGHT-TRIANGULAR CONCRETE GRAVITY DAM (L = 1.0 m, Uplift = 0)
+          </text>
+          <text x="${W_SVG - 20}" y="24" text-anchor="end" fill="#0f4c81" font-size="11" font-weight="700">
+            h = ${fmt(d.h, 2)} m &bull; &gamma;<tspan dy="2" font-size="8.5">c</tspan><tspan dy="-2"> = ${fmt(d.gammaC, 3)} kN/m³</tspan>
+          </text>
+
+          <!-- Water Pressure Triangle -->
+          ${d.h > 0 ? `
+            <polygon points="${xHeel},${yWater.toFixed(1)} ${xHeel},${yBase} ${(xHeel - wPress).toFixed(1)},${yBase}"
+                     fill="#dbeafe" stroke="#1e40af" stroke-width="1.5" />
+            ${waterArrows}
+            <!-- Bold Resultant Hydrostatic Force F -->
+            <line x1="${(xHeel - wPress - 24).toFixed(1)}" y1="${yF.toFixed(1)}" x2="${(xHeel - 3).toFixed(1)}" y2="${yF.toFixed(1)}"
+                  stroke="#081529" stroke-width="2.8" marker-end="url(#p3-arr-navy)" />
+            <text x="${(xHeel - wPress - 28).toFixed(1)}" y="${(yF - 8).toFixed(1)}" text-anchor="middle"
+                  fill="#081529" font-size="13" font-weight="800" paint-order="stroke" stroke="#ffffff" stroke-width="4">F</text>
+            <text x="${(xHeel - wPress - 28).toFixed(1)}" y="${(yF + 14).toFixed(1)}" text-anchor="middle"
+                  fill="#0f4c81" font-size="10" font-weight="700" paint-order="stroke" stroke="#ffffff" stroke-width="3.5">${fmt(d.F, 1)} kN</text>
+          ` : `
+            <text x="${xHeel - 52}" y="${(yBase - drawH / 2).toFixed(1)}" text-anchor="middle" fill="#64748b" font-size="11" font-weight="700">
+              Empty Reservoir
+            </text>
+          `}
+
+          <!-- Ground Strip & Middle Third Zone -->
+          <rect x="${xHeel - 48}" y="${yBase}" width="${drawW + 96}" height="10" fill="url(#p3-ground-pat)" />
+          <line x1="${xHeel - 52}" y1="${yBase}" x2="${xToe + 52}" y2="${yBase}" stroke="#081529" stroke-width="2" />
+          <rect x="${xThirdHeel.toFixed(1)}" y="${yBase - 2}" width="${(xThirdToe - xThirdHeel).toFixed(1)}" height="5"
+                fill="${d.inMiddleThird ? '#16a34a' : '#f59e0b'}" opacity="0.85" />
+
+          <!-- Dam Cross-Section -->
+          <polygon points="${xHeel},${yBase} ${xHeel},${yCrest.toFixed(1)} ${xToe},${yBase}"
+                   fill="url(#p3-concrete-pat)" stroke="#081529" stroke-width="2.2" />
+
+          <!-- Concrete Unit Weight Label inside Dam -->
+          <text x="${(xHeel + drawW * 0.44).toFixed(1)}" y="${(yBase - drawH * 0.28).toFixed(1)}"
+                fill="#081529" font-size="12" font-weight="800" paint-order="stroke" stroke="#e2e8f0" stroke-width="3">
+            &gamma;<tspan dy="2.5" font-size="9">c</tspan>
+          </text>
+
+          <!-- Weight Vector W -->
+          <line x1="${xW.toFixed(1)}" y1="${(yCrest + 24).toFixed(1)}" x2="${xW.toFixed(1)}" y2="${(yBase - drawH * 0.42).toFixed(1)}"
+                stroke="#081529" stroke-width="2.6" marker-end="url(#p3-arr-navy)" />
+          <line x1="${xW.toFixed(1)}" y1="${(yBase - drawH * 0.42).toFixed(1)}" x2="${xW.toFixed(1)}" y2="${yBase}"
+                stroke="#081529" stroke-width="1.1" stroke-dasharray="3 3" />
+          <text x="${(xW + 9).toFixed(1)}" y="${(yCrest + 30).toFixed(1)}" fill="#081529" font-size="13" font-weight="800"
+                paint-order="stroke" stroke="#ffffff" stroke-width="3.5">W = ${fmt(d.W, 1)} kN</text>
+
+          <!-- x dimension (W centroid from TOE) -->
+          <line x1="${xW.toFixed(1)}" y1="${(yBase - drawH * 0.60).toFixed(1)}" x2="${xToe}" y2="${(yBase - drawH * 0.60).toFixed(1)}"
+                stroke="#475569" stroke-width="1.1" marker-start="url(#p3-arr-dim)" marker-end="url(#p3-arr-dim)" />
+          <line x1="${xToe}" y1="${(yBase - drawH * 0.60 - 6).toFixed(1)}" x2="${xToe}" y2="${yBase}"
+                stroke="#94a3b8" stroke-width="1" stroke-dasharray="2 2" />
+          <text x="${((xW + xToe) / 2).toFixed(1)}" y="${(yBase - drawH * 0.60 - 5).toFixed(1)}" text-anchor="middle"
+                fill="#081529" font-size="10.5" font-weight="700" paint-order="stroke" stroke="#ffffff" stroke-width="3">
+            x = ${fmt((2 * d.b) / 3, 2)} m
+          </text>
+
+          <!-- Resultant Reaction R -->
+          ${d.regime !== 'overturned' ? `
+            <line x1="${xRTail.toFixed(1)}" y1="${yRTail.toFixed(1)}" x2="${xR.toFixed(1)}" y2="${(yBase + 2).toFixed(1)}"
+                  stroke="#081529" stroke-width="2.6" marker-end="url(#p3-arr-navy)" />
+            <text x="${(xRTail - 10).toFixed(1)}" y="${(yRTail + 5).toFixed(1)}" text-anchor="end"
+                  fill="#081529" font-size="12.5" font-weight="800" paint-order="stroke" stroke="#ffffff" stroke-width="3.5">
+              R
+            </text>
+          ` : ''}
+
+          <!-- HEEL & TOE Labels -->
+          <text x="${xHeel - 8}" y="${yBase - 6}" text-anchor="end" fill="#475569" font-size="10.5" font-weight="800"
+                paint-order="stroke" stroke="#ffffff" stroke-width="3">HEEL</text>
+          <text x="${xToe + 8}" y="${yBase - 6}" text-anchor="start" fill="#081529" font-size="11" font-weight="800"
+                paint-order="stroke" stroke="#ffffff" stroke-width="3">TOE</text>
+
+          <!-- Left Dimension: a -->
+          <line x1="${xDimLeft}" y1="${yCrest.toFixed(1)}" x2="${xDimLeft}" y2="${yBase}"
+                stroke="#475569" stroke-width="1.2" marker-start="url(#p3-arr-dim)" marker-end="url(#p3-arr-dim)" />
+          <line x1="${xDimLeft - 8}" y1="${yCrest.toFixed(1)}" x2="${xHeel}" y2="${yCrest.toFixed(1)}" stroke="#cbd5e1" stroke-width="1" />
+          <line x1="${xDimLeft - 8}" y1="${yBase}" x2="${xHeel - 52}" y2="${yBase}" stroke="#cbd5e1" stroke-width="1" />
+          <text x="${xDimLeft - 6}" y="${((yCrest + yBase) / 2 + 4).toFixed(1)}" text-anchor="end" fill="#081529" font-size="11" font-weight="700">
+            a = ${fmt(d.a, 1)} m
+          </text>
+
+          <!-- h/3 Dimension -->
+          ${d.h > 0 ? `
+            <line x1="${xDimH3}" y1="${yF.toFixed(1)}" x2="${xDimH3}" y2="${yBase}"
+                  stroke="#0f4c81" stroke-width="1.2" marker-start="url(#p3-arr-blue)" marker-end="url(#p3-arr-dim)" />
+            <line x1="${xDimH3 - 6}" y1="${yF.toFixed(1)}" x2="${(xHeel - wPress - 24).toFixed(1)}" y2="${yF.toFixed(1)}" stroke="#cbd5e1" stroke-width="0.9" />
+            <text x="${xDimH3 - 5}" y="${((yF + yBase) / 2 + 3).toFixed(1)}" text-anchor="end" fill="#0f4c81" font-size="10.5" font-weight="700">
+              h/3 = ${fmt(d.h / 3, 2)} m
+            </text>
+          ` : ''}
+
+          <!-- Right Dimension: a -->
+          <line x1="${xDimRight}" y1="${yCrest.toFixed(1)}" x2="${xDimRight}" y2="${yBase}"
+                stroke="#475569" stroke-width="1.2" marker-start="url(#p3-arr-dim)" marker-end="url(#p3-arr-dim)" />
+          <line x1="${xHeel}" y1="${yCrest.toFixed(1)}" x2="${xDimRight + 8}" y2="${yCrest.toFixed(1)}" stroke="#cbd5e1" stroke-width="1" />
+          <line x1="${xToe + 52}" y1="${yBase}" x2="${xDimRight + 8}" y2="${yBase}" stroke="#cbd5e1" stroke-width="1" />
+          <text x="${xDimRight + 7}" y="${((yCrest + yBase) / 2 + 4).toFixed(1)}" text-anchor="start" fill="#081529" font-size="11" font-weight="700">
+            ${fmt(d.a, 1)} m
+          </text>
+
+          <!-- Soil Pressure Diagram -->
+          ${pressMarkup}
+
+          <!-- xbar Dimension (from Toe) -->
+          ${d.regime !== 'overturned' ? `
+            <line x1="${xR.toFixed(1)}" y1="${yBase}" x2="${xR.toFixed(1)}" y2="${yDimXbar + 6}" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2 2" />
+            <line x1="${xR.toFixed(1)}" y1="${yDimXbar}" x2="${xToe}" y2="${yDimXbar}"
+                  stroke="#081529" stroke-width="1.3" marker-start="url(#p3-arr-dim)" marker-end="url(#p3-arr-dim)" />
+            <text x="${((xR + xToe) / 2).toFixed(1)}" y="${yDimXbar - 5}" text-anchor="middle" fill="#081529" font-size="11" font-weight="800"
+                  paint-order="stroke" stroke="#ffffff" stroke-width="3">
+              x&#772; = ${fmt(d.xBar, 3)} m
+            </text>
+          ` : ''}
+
+          <!-- Base Dimension b -->
+          <line x1="${xHeel}" y1="${yBase}" x2="${xHeel}" y2="${yDimB + 6}" stroke="#94a3b8" stroke-width="1" />
+          <line x1="${xToe}" y1="${yBase}" x2="${xToe}" y2="${yDimB + 6}" stroke="#94a3b8" stroke-width="1" />
+          <line x1="${xHeel}" y1="${yDimB}" x2="${xToe}" y2="${yDimB}"
+                stroke="#475569" stroke-width="1.3" marker-start="url(#p3-arr-dim)" marker-end="url(#p3-arr-dim)" />
+          <text x="${((xHeel + xToe) / 2).toFixed(1)}" y="${yDimB - 5}" text-anchor="middle" fill="#081529" font-size="11.5" font-weight="700"
+                paint-order="stroke" stroke="#ffffff" stroke-width="3">
+            b = ${fmt(d.b, 2)} m
+          </text>
+
+          <!-- Bottom Legend -->
+          <rect x="${xHeel - 18}" y="408" width="12" height="5" fill="${d.inMiddleThird ? '#16a34a' : '#f59e0b'}" />
+          <text x="${xHeel}" y="414" fill="#475569" font-size="10.5" font-weight="600">
+            ${mtText} &nbsp;|&nbsp; Upward Foundation Soil Pressure Diagram
+          </text>
+        `;
+      }
+
+      function solveP3() {
+        const a = parseFloat(el('p3-a').value);
+        const b = parseFloat(el('p3-b').value);
+        const h = parseFloat(el('p3-h').value);
+        const gammaC = parseFloat(el('p3-gamma-c').value);
+        const gammaW = parseFloat(el('p3-gamma-w').value);
+        const mu = parseFloat(el('p3-mu').value);
+
+        if ([a, b, h, gammaC, gammaW, mu].some((v) => Number.isNaN(v))) {
+          showError('Please enter valid numerical values in all input fields.');
+          return;
+        }
+        if (a <= 0 || b <= 0) {
+          showError('Dam height (a) and base width (b) must both be greater than 0 m.');
+          return;
+        }
+        if (h < 0) {
+          showError('Water depth (h) cannot be negative.');
+          return;
+        }
+        if (h > a) {
+          showError('Water depth (h) cannot exceed dam height (a) for this non-overtopping gravity dam model.');
+          return;
+        }
+        if (gammaC <= 0 || gammaW <= 0) {
+          showError('Unit weights (γc and γw) must be greater than 0 kN/m³.');
+          return;
+        }
+        if (mu < 0) {
+          showError('Coefficient of friction (μ) cannot be negative.');
+          return;
+        }
+
+        clearError();
+
+        // 1. Concrete Weight (per 1 m length)
+        const areaDam = 0.5 * b * a;
+        const W = gammaC * areaDam;
+        const xW = (2 * b) / 3; // measured from toe (vertical face is upstream)
+        const RM = W * xW;
+
+        // 2. Hydrostatic Force (per 1 m length)
+        const F = 0.5 * gammaW * h * h;
+        const yF = h / 3;
+        const OM = F * yF;
+
+        // 3. Resultant Reaction
+        const Ry = W; // uplift = 0
+        const Rx = F;
+        const R = Math.hypot(Rx, Ry);
+        const thetaDeg = Math.atan2(Ry, Rx) * (180 / Math.PI);
+
+        // 4. Location from Toe & Eccentricity
+        const mNet = RM - OM;
+        const xBar = mNet / Ry;
+        const e = b / 2 - xBar;
+        const bOver6 = b / 6;
+        const tol = 1e-9;
+        const inMiddleThird = xBar >= b / 3 - tol && xBar <= (2 * b) / 3 + tol;
+
+        // 5. Soil Pressure Distribution
+        let regime = 'full';
+        let qToe = 0;
+        let qHeel = 0;
+        let qMax = 0;
+        let qMin = 0;
+        let qMaxSide = 'Acting at toe';
+        let qMinSide = 'Acting at heel';
+        const qAvg = Ry / b;
+        const qToeLinear = qAvg * (1 + (6 * e) / b);
+        const qHeelLinear = qAvg * (1 - (6 * e) / b);
+
+        if (xBar <= 0) {
+          regime = 'overturned';
+          qMax = NaN;
+          qMin = NaN;
+          qMaxSide = 'Overturning condition';
+          qMinSide = 'Overturning condition';
+        } else if (xBar < b / 3 - tol) {
+          regime = 'cracked-toe';
+          qToe = (2 * Ry) / (3 * xBar);
+          qHeel = 0;
+          qMax = qToe;
+          qMin = 0;
+          qMaxSide = 'At toe (no-tension triangular)';
+          qMinSide = 'Heel tension zone (gap)';
+        } else if (xBar > (2 * b) / 3 + tol) {
+          regime = 'cracked-heel';
+          qHeel = (2 * Ry) / (3 * (b - xBar));
+          qToe = 0;
+          qMax = qHeel;
+          qMin = 0;
+          qMaxSide = 'At heel (no-tension triangular)';
+          qMinSide = 'Toe tension zone (gap)';
+        } else {
+          regime = 'full';
+          qToe = Math.abs(qToeLinear) < 1e-9 ? 0 : qToeLinear;
+          qHeel = Math.abs(qHeelLinear) < 1e-9 ? 0 : qHeelLinear;
+          if (qToe >= qHeel) {
+            qMax = qToe;
+            qMin = qHeel;
+            qMaxSide = 'Acting at toe';
+            qMinSide = 'Acting at heel';
+          } else {
+            qMax = qHeel;
+            qMin = qToe;
+            qMaxSide = 'Acting at heel';
+            qMinSide = 'Acting at toe';
+          }
+        }
+
+        // 6. Stability Factors of Safety
+        const maxFriction = mu * Ry;
+        const FSs = F > 0 ? maxFriction / F : Infinity;
+        const FSo = OM > 0 ? RM / OM : Infinity;
+
+        // Populate KPI outputs
+        el('p3-out-xbar').textContent = fmt(xBar, 3) + ' m';
+        el('p3-note-mt').textContent = xBar <= 0
+          ? 'Past toe — dam overturns'
+          : `Middle third: ${fmt(b / 3, 2)} m to ${fmt((2 * b) / 3, 2)} m`;
+
+        el('p3-out-qmax').textContent = regime === 'overturned' ? 'N/A' : fmt(qMax, 3) + ' kPa';
+        el('p3-out-qmin').textContent = regime === 'overturned' ? 'N/A' : fmt(qMin, 3) + ' kPa';
+        el('p3-note-qmax').textContent = qMaxSide;
+        el('p3-note-qmin').textContent = qMinSide;
+
+        el('p3-out-W').textContent = fmt(W, 3) + ' kN/m';
+        el('p3-out-F').textContent = fmt(F, 3) + ' kN/m';
+        el('p3-out-R').textContent = `${fmt(R, 3)} kN/m (${fmt(thetaDeg, 2)}°)`;
+        el('p3-out-e').textContent = `${fmt(e, 3)} m (${e > tol ? 'toward toe' : e < -tol ? 'toward heel' : 'centered'})`;
+        el('p3-out-FSs').textContent = Number.isFinite(FSs) ? fmt(FSs, 3) : '∞ (h = 0)';
+        el('p3-out-FSo').textContent = Number.isFinite(FSo) ? fmt(FSo, 3) : '∞ (h = 0)';
+
+        // Status Badges
+        if (regime === 'overturned') {
+          setBadge('p3-badge-mt', 'Middle Third: FAIL (x̄ ≤ 0, Overturned)', 'status-err');
+        } else if (inMiddleThird) {
+          setBadge('p3-badge-mt', `Middle Third: OK (|e| = ${fmt(Math.abs(e), 3)} m ≤ ${fmt(bOver6, 3)} m)`, 'status-ok');
+        } else {
+          setBadge('p3-badge-mt', `Middle Third: OUTSIDE (|e| = ${fmt(Math.abs(e), 3)} m > ${fmt(bOver6, 3)} m)`, 'status-warn');
+        }
+
+        if (!Number.isFinite(FSs) || FSs >= 1.5) {
+          setBadge('p3-badge-sliding', `Sliding FS = ${Number.isFinite(FSs) ? fmt(FSs, 2) : '∞'} (≥ 1.50 Safe)`, 'status-ok');
+        } else if (FSs >= 1.0) {
+          setBadge('p3-badge-sliding', `Sliding FS = ${fmt(FSs, 2)} (No slip, below 1.50 target)`, 'status-warn');
+        } else {
+          setBadge('p3-badge-sliding', `Sliding FS = ${fmt(FSs, 2)} (< 1.00 UNSAFE)`, 'status-err');
+        }
+
+        if (!Number.isFinite(FSo) || FSo >= 2.0) {
+          setBadge('p3-badge-overturning', `Overturning FS = ${Number.isFinite(FSo) ? fmt(FSo, 2) : '∞'} (≥ 2.00 Safe)`, 'status-ok');
+        } else if (FSo >= 1.0) {
+          setBadge('p3-badge-overturning', `Overturning FS = ${fmt(FSo, 2)} (Below 2.00 target)`, 'status-warn');
+        } else {
+          setBadge('p3-badge-overturning', `Overturning FS = ${fmt(FSo, 2)} (< 1.00 UNSAFE)`, 'status-err');
+        }
+
+        // Step-by-step calculations
+        const step5Body = regime === 'full'
+          ? `q = (Ry / b) · [1 ± (6e / b)]  (since |e| ≤ b/6 = ${fmt(bOver6, 3)} m)\n` +
+            `Ry / b = ${fmt(Ry, 3)} / ${fmt(b, 2)} = ${fmt(qAvg, 3)} kPa\n` +
+            `6e / b = 6(${fmt(e, 3)}) / ${fmt(b, 2)} = ${fmt((6 * e) / b, 4)}\n` +
+            `q_toe = ${fmt(qAvg, 3)} · (1 + ${fmt((6 * e) / b, 4)}) = ${fmt(qToe, 3)} kPa\n` +
+            `q_heel = ${fmt(qAvg, 3)} · (1 - ${fmt((6 * e) / b, 4)}) = ${fmt(qHeel, 3)} kPa`
+          : regime === 'cracked-toe'
+            ? `Resultant is outside middle third (x̄ = ${fmt(xBar, 3)} m < b/3 = ${fmt(b / 3, 3)} m).\n` +
+              `No-tension triangular bearing (width = 3x̄ = ${fmt(3 * xBar, 3)} m):\n` +
+              `q_max (toe) = 2Ry / (3x̄) = ${fmt(qToe, 3)} kPa | q_min (heel) = 0.000 kPa\n` +
+              `(Theoretical elastic value at heel: ${fmt(qHeelLinear, 3)} kPa)`
+            : regime === 'cracked-heel'
+              ? `Resultant is outside middle third (x̄ = ${fmt(xBar, 3)} m > 2b/3 = ${fmt((2 * b) / 3, 3)} m).\n` +
+                `No-tension triangular bearing (width = 3(b - x̄) = ${fmt(3 * (b - xBar), 3)} m):\n` +
+                `q_max (heel) = 2Ry / [3(b - x̄)] = ${fmt(qHeel, 3)} kPa | q_min (toe) = 0.000 kPa`
+              : `Overturning condition reached (x̄ = ${fmt(xBar, 3)} m ≤ 0). Bearing pressure is unstable.`;
+
+        renderSteps([
+          {
+            title: 'Step 1 — Weight of Concrete Dam (W)',
+            body: `A = ½ · b · a = ½(${fmt(b, 2)})(${fmt(a, 2)}) = ${fmt(areaDam, 3)} m²\n` +
+                  `W = γc · A · 1 m = ${fmt(gammaC, 3)} × ${fmt(areaDam, 3)} = ${fmt(W, 3)} kN/m\n` +
+                  `x = (2/3) · b = (2/3)(${fmt(b, 2)}) = ${fmt(xW, 3)} m from toe\n` +
+                  `RM = W · x = ${fmt(W, 3)} × ${fmt(xW, 3)} = ${fmt(RM, 3)} kN·m/m`,
+            note: 'Vertical face is upstream (heel), so the triangle centroid sits at 2b/3 from the toe.'
+          },
+          {
+            title: 'Step 2 — Hydrostatic Water Force (F)',
+            body: `F = ½ · γw · h² = ½(${fmt(gammaW, 3)})(${fmt(h, 2)})² = ${fmt(F, 3)} kN/m\n` +
+                  `h / 3 = ${fmt(h, 2)} / 3 = ${fmt(yF, 3)} m above base\n` +
+                  `OM = F · (h / 3) = ${fmt(F, 3)} × ${fmt(yF, 3)} = ${fmt(OM, 3)} kN·m/m`,
+            note: 'Hydrostatic pressure acts horizontally on the vertical upstream face; uplift U = 0.'
+          },
+          {
+            title: 'Step 3 — Resultant Reaction Components (R)',
+            body: `Ry = ΣFy = W = ${fmt(Ry, 3)} kN/m  (upward)\n` +
+                  `Rx = ΣFx = F = ${fmt(Rx, 3)} kN/m  (resisting friction)\n` +
+                  `R = √(Rx² + Ry²) = ${fmt(R, 3)} kN/m  (θ = ${fmt(thetaDeg, 2)}° from horizontal)`
+          },
+          {
+            title: 'Step 4 — Location of Resultant from Toe (x̄) & Eccentricity (e)',
+            body: `Ry · x̄ = RM - OM = ${fmt(RM, 3)} - ${fmt(OM, 3)} = ${fmt(mNet, 3)} kN·m/m\n` +
+                  `x̄ = ${fmt(mNet, 3)} / ${fmt(Ry, 3)} = ${fmt(xBar, 3)} m from toe\n` +
+                  `e = b/2 - x̄ = ${fmt(b / 2, 3)} - ${fmt(xBar, 3)} = ${fmt(e, 3)} m  (limit b/6 = ${fmt(bOver6, 3)} m)`,
+            note: inMiddleThird
+              ? 'Resultant lies within the middle third — full base stays in compression.'
+              : 'Resultant lies outside the middle third — cracked-base analysis triggered.'
+          },
+          {
+            title: 'Step 5 — Foundation Soil Pressures (qmax and qmin)',
+            body: step5Body,
+            note: 'Pressures act vertically upward along the foundation base per 1.0 m dam length.'
+          },
+          {
+            title: 'Step 6 — Stability Factor of Safety Checks',
+            body: `Max friction = μ · Ry = ${fmt(mu, 2)} × ${fmt(Ry, 3)} = ${fmt(maxFriction, 3)} kN/m\n` +
+                  `FS_sliding = (μ · Ry) / F = ${Number.isFinite(FSs) ? fmt(FSs, 3) : '∞'}\n` +
+                  `FS_overturning = RM / OM = ${Number.isFinite(FSo) ? fmt(FSo, 3) : '∞'}`,
+            note: 'Typical textbook benchmarks: FS_sliding ≥ 1.50 and FS_overturning ≥ 2.00 (no-slip > 1.00).'
+          }
+        ]);
+
+        // Render SVG
+        renderP3SVG({
+          a, b, h, gammaC, gammaW, mu, W, F, Rx, Ry, xBar,
+          qToe, qHeel, qMax, qMin, regime, inMiddleThird
+        });
+      }
+
+      // Wire live listeners
+      ['p3-a', 'p3-b', 'p3-h', 'p3-gamma-c', 'p3-gamma-w', 'p3-mu'].forEach((id) => {
+        el(id).addEventListener('input', solveP3);
+      });
+
+      el('p3-reset').addEventListener('click', () => {
+        el('p3-a').value = DEFAULTS.a;
+        el('p3-b').value = DEFAULTS.b;
+        el('p3-h').value = DEFAULTS.h;
+        el('p3-gamma-c').value = DEFAULTS.gammaC;
+        el('p3-gamma-w').value = DEFAULTS.gammaW;
+        el('p3-mu').value = DEFAULTS.mu;
+        solveP3();
+      });
+
+      el('p3-print').addEventListener('click', () => window.print());
+
+      window.solveP3 = solveP3;
+      solveP3();
+    })();
+  </script>
+
+</body>
+</html>
