@@ -508,7 +508,7 @@
 
     .formula-eq {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       font-weight: 700;
       color: var(--navy);
       background-color: #ffffff;
@@ -867,7 +867,7 @@
             type="search"
             id="formula-search"
             class="search-input"
-            placeholder="Search formulas (e.g., pressure, Bernoulli, Manning, Darcy, SI)..."
+            placeholder="Search formulas (e.g., pressure, gravity dam, Bernoulli, Manning, SI)..."
             aria-label="Search formulas"
           />
           <div class="filter-group" role="group" aria-label="Filter formulas by topic">
@@ -906,6 +906,13 @@
             <h3>Buoyancy (Archimedes' Principle)</h3>
             <div class="formula-eq">F_b = γ_fluid · V_submerged</div>
             <p class="formula-note">Upward buoyant force F_b in kN equals weight of displaced fluid.</p>
+          </article>
+
+          <article class="formula-card" data-category="hydrostatics">
+            <span class="formula-cat">Hydrostatics • Gravity Dam (P3)</span>
+            <h3>Gravity Dam Stability &amp; Soil Pressure</h3>
+            <div class="formula-eq">W = ½γc·b·a &nbsp;|&nbsp; F = ½γw·h² &nbsp;|&nbsp; x̄ = (RM − OM) / Ry &nbsp;|&nbsp; q = (Ry / b)[1 ± 6e / b]</div>
+            <p class="formula-note">Right-triangular dam (no uplift, per 1 m): x = 2b/3 from toe, e = b/2 − x̄; if |e| &gt; b/6: qmax = 2Ry/(3x̄) or 2Ry/[3(b − x̄)], qmin = 0; FS_sliding = μRy/F; FS_overturning = RM/OM.</p>
           </article>
 
           <article class="formula-card" data-category="pipe">
