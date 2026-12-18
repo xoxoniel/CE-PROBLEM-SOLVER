@@ -190,6 +190,56 @@
 
     .muted { color: var(--muted); font-size: 0.92rem; }
 
+    /* ===== FORMULAS USED CARD ===== */
+    .formulas-card {
+      border-left: 6px solid var(--yellow);
+    }
+
+    .formulas-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .f-box {
+      background-color: var(--card-alt);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--navy);
+      border-radius: 10px;
+      padding: 12px 14px;
+      break-inside: avoid;
+    }
+
+    .f-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .f-eq {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--navy);
+      background-color: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      padding: 8px 10px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      overflow-x: auto;
+    }
+
+    .f-note {
+      font-size: 0.79rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
     /* ===== SOLVER LAYOUT ===== */
     .solver-layout {
       display: grid;
@@ -423,7 +473,7 @@
     /* ===== RESPONSIVE ===== */
     @media (max-width: 960px) {
       .solver-layout { grid-template-columns: 1fr; }
-      .steps-list { grid-template-columns: 1fr; }
+      .steps-list, .formulas-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 680px) {
@@ -484,6 +534,65 @@
       </p>
     </section>
 
+    <!-- GOVERNING FORMULAS -->
+    <section class="card formulas-card" aria-label="Formulas Used">
+      <span class="pill-tag">Governing Equations &bull; SI Units</span>
+      <h2>Formulas Used</h2>
+      <p class="muted">
+        Applied per <strong>1.0 m</strong> strip of a right-triangular concrete gravity dam with a
+        vertical upstream face and negligible uplift (<em>U</em> = 0 kN/m).
+      </p>
+
+      <div class="formulas-grid">
+        <div class="f-box">
+          <div class="f-label">1. Weight of Dam &amp; Resisting Moment</div>
+          <div class="f-eq">W = γc · (½ · b · a) · L
+x = (2/3) · b  (from toe)
+RM = W · x</div>
+          <div class="f-note">Unit weight γc (kN/m³), height a (m), base width b (m), strip length L = 1.0 m.</div>
+        </div>
+
+        <div class="f-box">
+          <div class="f-label">2. Hydrostatic Force &amp; Overturning Moment</div>
+          <div class="f-eq">F = ½ · γw · h² · L
+yF = h / 3  (above base)
+OM = F · (h / 3)</div>
+          <div class="f-note">Water unit weight γw (kN/m³), depth h (m). Acts horizontally on upstream face.</div>
+        </div>
+
+        <div class="f-box">
+          <div class="f-label">3. Resultant Foundation Reaction</div>
+          <div class="f-eq">Ry = ΣFy = W   |   Rx = ΣFx = F
+R = √(Rx² + Ry²)
+θ = arctan(Ry / Rx)</div>
+          <div class="f-note">Forces in kN/m; angle θ measured from the horizontal base plane.</div>
+        </div>
+
+        <div class="f-box">
+          <div class="f-label">4. Resultant Location &amp; Eccentricity</div>
+          <div class="f-eq">x̄ = (RM − OM) / Ry  (from toe)
+e = (b / 2) − x̄
+Middle-third rule: |e| ≤ b / 6</div>
+          <div class="f-note">Positive e shifts toward the toe; full compression when b/3 ≤ x̄ ≤ 2b/3.</div>
+        </div>
+
+        <div class="f-box">
+          <div class="f-label">5. Foundation Soil Pressure (q<sub>max</sub>, q<sub>min</sub>)</div>
+          <div class="f-eq">If |e| ≤ b/6:  q = (Ry / b) · [1 ± (6e / b)]
+If x̄ &lt; b/3:   qmax = 2Ry / (3x̄),  qmin = 0
+If x̄ &gt; 2b/3:  qmax = 2Ry / [3(b − x̄)],  qmin = 0</div>
+          <div class="f-note">Trapezoidal distribution inside middle third; no-tension triangular bearing outside.</div>
+        </div>
+
+        <div class="f-box">
+          <div class="f-label">6. Stability Factors of Safety</div>
+          <div class="f-eq">FS_sliding = (μ · Ry) / F
+FS_overturning = RM / OM</div>
+          <div class="f-note">Typical targets: FS_sliding ≥ 1.50 and FS_overturning ≥ 2.00 (no slip &gt; 1.00).</div>
+        </div>
+      </div>
+    </section>
+
     <!-- INPUTS + SVG DIAGRAM -->
     <section class="solver-layout">
       <div class="card">
@@ -502,21 +611,21 @@
           <div class="field">
             <label for="p3-h">Water Depth (<em>h</em>) <span class="unit">m</span></label>
             <input type="number" id="p3-h" value="8.0" step="0.1" min="0" />
-            <div class="field-note">Measured from foundation base (0 &le; h &le; a).</div>
+            <div class="field-note">Measured from foundation base (0 ≤ h ≤ a).</div>
           </div>
 
           <div class="field">
-            <label for="p3-gamma-c">Unit Weight of Concrete (<em>&gamma;<sub>c</sub></em>) <span class="unit">kN/m³</span></label>
+            <label for="p3-gamma-c">Unit Weight of Concrete (<em>γ<sub>c</sub></em>) <span class="unit">kN/m³</span></label>
             <input type="number" id="p3-gamma-c" value="23.544" step="0.001" min="0.1" />
           </div>
 
           <div class="field">
-            <label for="p3-gamma-w">Unit Weight of Water (<em>&gamma;<sub>w</sub></em>) <span class="unit">kN/m³</span></label>
+            <label for="p3-gamma-w">Unit Weight of Water (<em>γ<sub>w</sub></em>) <span class="unit">kN/m³</span></label>
             <input type="number" id="p3-gamma-w" value="9.81" step="0.01" min="0.1" />
           </div>
 
           <div class="field">
-            <label for="p3-mu">Base Friction Coefficient (<em>&mu;</em>) <span class="unit">dimensionless</span></label>
+            <label for="p3-mu">Base Friction Coefficient (<em>μ</em>) <span class="unit">dimensionless</span></label>
             <input type="number" id="p3-mu" value="0.80" step="0.01" min="0" />
           </div>
 
@@ -548,7 +657,7 @@
 
       <div class="kpi-grid">
         <div class="kpi-box primary">
-          <div class="kpi-label">Resultant Location from Toe (x&#772;)</div>
+          <div class="kpi-label">Resultant Location from Toe (x̄)</div>
           <div class="kpi-value" id="p3-out-xbar">—</div>
           <div class="kpi-sub" id="p3-note-mt">Eccentricity e from base center</div>
         </div>
@@ -580,11 +689,11 @@
           <div class="mini-val" id="p3-out-R">—</div>
         </div>
         <div class="mini-box">
-          <div class="mini-label">Eccentricity (e = b/2 &minus; x&#772;)</div>
+          <div class="mini-label">Eccentricity (e = b/2 − x̄)</div>
           <div class="mini-val" id="p3-out-e">—</div>
         </div>
         <div class="mini-box">
-          <div class="mini-label">FS Against Sliding (&mu;R<sub>y</sub> / F)</div>
+          <div class="mini-label">FS Against Sliding (μR<sub>y</sub> / F)</div>
           <div class="mini-val" id="p3-out-FSs">—</div>
         </div>
         <div class="mini-box">
@@ -718,13 +827,11 @@
         const yWater = yBase - drawHW;
         const wPress = d.h > 0 ? clamp(96 * wRatio * (d.gammaW / 9.81), 24, 114) : 0;
 
-        // Moment arms along base
-        const xW = xHeel + drawW / 3; // 2b/3 from toe
+        const xW = xHeel + drawW / 3;
         const yF = yBase - drawHW / 3;
         const xThirdHeel = xHeel + drawW / 3;
         const xThirdToe = xHeel + (2 * drawW) / 3;
 
-        // Resultant position (clamped only for drawing if overturned)
         const rawXR = xToe - (d.xBar / d.b) * drawW;
         const xR = clamp(rawXR, xHeel - 26, xToe + 26);
         const theta = Math.atan2(d.Ry, Math.max(d.Rx, 0.0001));
@@ -732,7 +839,6 @@
         const xRTail = xR - rLen * Math.cos(theta);
         const yRTail = yBase + 6 + rLen * Math.sin(theta);
 
-        // Water pressure arrows
         let waterArrows = '';
         if (d.h > 0 && drawHW > 12) {
           const count = 7;
@@ -746,7 +852,6 @@
           }
         }
 
-        // Soil pressure diagram below foundation
         const yPTop = 272;
         const pMaxDrawH = 54;
         let pressMarkup = '';
@@ -754,7 +859,7 @@
           pressMarkup = `
             <line x1="${xHeel}" y1="${yPTop}" x2="${xToe}" y2="${yPTop}" stroke="#991b1b" stroke-width="2" />
             <text x="${(xHeel + xToe) / 2}" y="${yPTop + 26}" text-anchor="middle" fill="#991b1b" font-size="12" font-weight="800">
-              OVERTURNED (x&#772; &le; 0) — UNSTABLE BEARING
+              OVERTURNED (x̄ ≤ 0) — UNSTABLE BEARING
             </text>`;
         } else {
           const pScale = d.qMax > 0 ? pMaxDrawH / d.qMax : 0;
@@ -793,7 +898,6 @@
               <text x="${(xHeel - 6).toFixed(1)}" y="${yPTop + 16}" text-anchor="end" fill="#991b1b" font-size="10.5" font-weight="700">Tension / Gap (0 kPa)</text>
               <text x="${(xToe + 6).toFixed(1)}" y="${(yPTop + Math.max(hToe, 14) + 3).toFixed(1)}" text-anchor="start" fill="#991b1b" font-size="11" font-weight="700">q<tspan dy="2" font-size="8.5">max</tspan><tspan dy="-2"> = ${fmt(d.qToe, 2)} kPa</tspan></text>`;
           } else {
-            // cracked-heel
             const effW = clamp((3 * (d.b - d.xBar) / d.b) * drawW, 12, drawW);
             const xEnd = xHeel + effW;
             const hHeel = d.qHeel * pScale;
@@ -856,23 +960,19 @@
             </marker>
           </defs>
 
-          <!-- Background -->
           <rect x="0" y="0" width="${W_SVG}" height="440" fill="#ffffff" />
 
-          <!-- Subtle Title / Scale Tag -->
           <text x="20" y="24" fill="#475569" font-size="11" font-weight="700">
             RIGHT-TRIANGULAR CONCRETE GRAVITY DAM (L = 1.0 m, Uplift = 0)
           </text>
           <text x="${W_SVG - 20}" y="24" text-anchor="end" fill="#0f4c81" font-size="11" font-weight="700">
-            h = ${fmt(d.h, 2)} m &bull; &gamma;<tspan dy="2" font-size="8.5">c</tspan><tspan dy="-2"> = ${fmt(d.gammaC, 3)} kN/m³</tspan>
+            h = ${fmt(d.h, 2)} m &bull; γ<tspan dy="2" font-size="8.5">c</tspan><tspan dy="-2"> = ${fmt(d.gammaC, 3)} kN/m³</tspan>
           </text>
 
-          <!-- Water Pressure Triangle -->
           ${d.h > 0 ? `
             <polygon points="${xHeel},${yWater.toFixed(1)} ${xHeel},${yBase} ${(xHeel - wPress).toFixed(1)},${yBase}"
                      fill="#dbeafe" stroke="#1e40af" stroke-width="1.5" />
             ${waterArrows}
-            <!-- Bold Resultant Hydrostatic Force F -->
             <line x1="${(xHeel - wPress - 24).toFixed(1)}" y1="${yF.toFixed(1)}" x2="${(xHeel - 3).toFixed(1)}" y2="${yF.toFixed(1)}"
                   stroke="#081529" stroke-width="2.8" marker-end="url(#p3-arr-navy)" />
             <text x="${(xHeel - wPress - 28).toFixed(1)}" y="${(yF - 8).toFixed(1)}" text-anchor="middle"
@@ -885,23 +985,19 @@
             </text>
           `}
 
-          <!-- Ground Strip & Middle Third Zone -->
           <rect x="${xHeel - 48}" y="${yBase}" width="${drawW + 96}" height="10" fill="url(#p3-ground-pat)" />
           <line x1="${xHeel - 52}" y1="${yBase}" x2="${xToe + 52}" y2="${yBase}" stroke="#081529" stroke-width="2" />
           <rect x="${xThirdHeel.toFixed(1)}" y="${yBase - 2}" width="${(xThirdToe - xThirdHeel).toFixed(1)}" height="5"
                 fill="${d.inMiddleThird ? '#16a34a' : '#f59e0b'}" opacity="0.85" />
 
-          <!-- Dam Cross-Section -->
           <polygon points="${xHeel},${yBase} ${xHeel},${yCrest.toFixed(1)} ${xToe},${yBase}"
                    fill="url(#p3-concrete-pat)" stroke="#081529" stroke-width="2.2" />
 
-          <!-- Concrete Unit Weight Label inside Dam -->
           <text x="${(xHeel + drawW * 0.44).toFixed(1)}" y="${(yBase - drawH * 0.28).toFixed(1)}"
                 fill="#081529" font-size="12" font-weight="800" paint-order="stroke" stroke="#e2e8f0" stroke-width="3">
-            &gamma;<tspan dy="2.5" font-size="9">c</tspan>
+            γ<tspan dy="2.5" font-size="9">c</tspan>
           </text>
 
-          <!-- Weight Vector W -->
           <line x1="${xW.toFixed(1)}" y1="${(yCrest + 24).toFixed(1)}" x2="${xW.toFixed(1)}" y2="${(yBase - drawH * 0.42).toFixed(1)}"
                 stroke="#081529" stroke-width="2.6" marker-end="url(#p3-arr-navy)" />
           <line x1="${xW.toFixed(1)}" y1="${(yBase - drawH * 0.42).toFixed(1)}" x2="${xW.toFixed(1)}" y2="${yBase}"
@@ -909,7 +1005,6 @@
           <text x="${(xW + 9).toFixed(1)}" y="${(yCrest + 30).toFixed(1)}" fill="#081529" font-size="13" font-weight="800"
                 paint-order="stroke" stroke="#ffffff" stroke-width="3.5">W = ${fmt(d.W, 1)} kN</text>
 
-          <!-- x dimension (W centroid from TOE) -->
           <line x1="${xW.toFixed(1)}" y1="${(yBase - drawH * 0.60).toFixed(1)}" x2="${xToe}" y2="${(yBase - drawH * 0.60).toFixed(1)}"
                 stroke="#475569" stroke-width="1.1" marker-start="url(#p3-arr-dim)" marker-end="url(#p3-arr-dim)" />
           <line x1="${xToe}" y1="${(yBase - drawH * 0.60 - 6).toFixed(1)}" x2="${xToe}" y2="${yBase}"
@@ -919,7 +1014,6 @@
             x = ${fmt((2 * d.b) / 3, 2)} m
           </text>
 
-          <!-- Resultant Reaction R -->
           ${d.regime !== 'overturned' ? `
             <line x1="${xRTail.toFixed(1)}" y1="${yRTail.toFixed(1)}" x2="${xR.toFixed(1)}" y2="${(yBase + 2).toFixed(1)}"
                   stroke="#081529" stroke-width="2.6" marker-end="url(#p3-arr-navy)" />
@@ -929,13 +1023,11 @@
             </text>
           ` : ''}
 
-          <!-- HEEL & TOE Labels -->
           <text x="${xHeel - 8}" y="${yBase - 6}" text-anchor="end" fill="#475569" font-size="10.5" font-weight="800"
                 paint-order="stroke" stroke="#ffffff" stroke-width="3">HEEL</text>
           <text x="${xToe + 8}" y="${yBase - 6}" text-anchor="start" fill="#081529" font-size="11" font-weight="800"
                 paint-order="stroke" stroke="#ffffff" stroke-width="3">TOE</text>
 
-          <!-- Left Dimension: a -->
           <line x1="${xDimLeft}" y1="${yCrest.toFixed(1)}" x2="${xDimLeft}" y2="${yBase}"
                 stroke="#475569" stroke-width="1.2" marker-start="url(#p3-arr-dim)" marker-end="url(#p3-arr-dim)" />
           <line x1="${xDimLeft - 8}" y1="${yCrest.toFixed(1)}" x2="${xHeel}" y2="${yCrest.toFixed(1)}" stroke="#cbd5e1" stroke-width="1" />
@@ -944,7 +1036,6 @@
             a = ${fmt(d.a, 1)} m
           </text>
 
-          <!-- h/3 Dimension -->
           ${d.h > 0 ? `
             <line x1="${xDimH3}" y1="${yF.toFixed(1)}" x2="${xDimH3}" y2="${yBase}"
                   stroke="#0f4c81" stroke-width="1.2" marker-start="url(#p3-arr-blue)" marker-end="url(#p3-arr-dim)" />
@@ -954,7 +1045,6 @@
             </text>
           ` : ''}
 
-          <!-- Right Dimension: a -->
           <line x1="${xDimRight}" y1="${yCrest.toFixed(1)}" x2="${xDimRight}" y2="${yBase}"
                 stroke="#475569" stroke-width="1.2" marker-start="url(#p3-arr-dim)" marker-end="url(#p3-arr-dim)" />
           <line x1="${xHeel}" y1="${yCrest.toFixed(1)}" x2="${xDimRight + 8}" y2="${yCrest.toFixed(1)}" stroke="#cbd5e1" stroke-width="1" />
@@ -963,21 +1053,18 @@
             ${fmt(d.a, 1)} m
           </text>
 
-          <!-- Soil Pressure Diagram -->
           ${pressMarkup}
 
-          <!-- xbar Dimension (from Toe) -->
           ${d.regime !== 'overturned' ? `
             <line x1="${xR.toFixed(1)}" y1="${yBase}" x2="${xR.toFixed(1)}" y2="${yDimXbar + 6}" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2 2" />
             <line x1="${xR.toFixed(1)}" y1="${yDimXbar}" x2="${xToe}" y2="${yDimXbar}"
                   stroke="#081529" stroke-width="1.3" marker-start="url(#p3-arr-dim)" marker-end="url(#p3-arr-dim)" />
             <text x="${((xR + xToe) / 2).toFixed(1)}" y="${yDimXbar - 5}" text-anchor="middle" fill="#081529" font-size="11" font-weight="800"
                   paint-order="stroke" stroke="#ffffff" stroke-width="3">
-              x&#772; = ${fmt(d.xBar, 3)} m
+              x̄ = ${fmt(d.xBar, 3)} m
             </text>
           ` : ''}
 
-          <!-- Base Dimension b -->
           <line x1="${xHeel}" y1="${yBase}" x2="${xHeel}" y2="${yDimB + 6}" stroke="#94a3b8" stroke-width="1" />
           <line x1="${xToe}" y1="${yBase}" x2="${xToe}" y2="${yDimB + 6}" stroke="#94a3b8" stroke-width="1" />
           <line x1="${xHeel}" y1="${yDimB}" x2="${xToe}" y2="${yDimB}"
@@ -987,7 +1074,6 @@
             b = ${fmt(d.b, 2)} m
           </text>
 
-          <!-- Bottom Legend -->
           <rect x="${xHeel - 18}" y="408" width="12" height="5" fill="${d.inMiddleThird ? '#16a34a' : '#f59e0b'}" />
           <text x="${xHeel}" y="414" fill="#475569" font-size="10.5" font-weight="600">
             ${mtText} &nbsp;|&nbsp; Upward Foundation Soil Pressure Diagram
@@ -1030,24 +1116,20 @@
 
         clearError();
 
-        // 1. Concrete Weight (per 1 m length)
         const areaDam = 0.5 * b * a;
         const W = gammaC * areaDam;
-        const xW = (2 * b) / 3; // measured from toe (vertical face is upstream)
+        const xW = (2 * b) / 3;
         const RM = W * xW;
 
-        // 2. Hydrostatic Force (per 1 m length)
         const F = 0.5 * gammaW * h * h;
         const yF = h / 3;
         const OM = F * yF;
 
-        // 3. Resultant Reaction
-        const Ry = W; // uplift = 0
+        const Ry = W;
         const Rx = F;
         const R = Math.hypot(Rx, Ry);
         const thetaDeg = Math.atan2(Ry, Rx) * (180 / Math.PI);
 
-        // 4. Location from Toe & Eccentricity
         const mNet = RM - OM;
         const xBar = mNet / Ry;
         const e = b / 2 - xBar;
@@ -1055,7 +1137,6 @@
         const tol = 1e-9;
         const inMiddleThird = xBar >= b / 3 - tol && xBar <= (2 * b) / 3 + tol;
 
-        // 5. Soil Pressure Distribution
         let regime = 'full';
         let qToe = 0;
         let qHeel = 0;
@@ -1106,12 +1187,10 @@
           }
         }
 
-        // 6. Stability Factors of Safety
         const maxFriction = mu * Ry;
         const FSs = F > 0 ? maxFriction / F : Infinity;
         const FSo = OM > 0 ? RM / OM : Infinity;
 
-        // Populate KPI outputs
         el('p3-out-xbar').textContent = fmt(xBar, 3) + ' m';
         el('p3-note-mt').textContent = xBar <= 0
           ? 'Past toe — dam overturns'
@@ -1129,7 +1208,6 @@
         el('p3-out-FSs').textContent = Number.isFinite(FSs) ? fmt(FSs, 3) : '∞ (h = 0)';
         el('p3-out-FSo').textContent = Number.isFinite(FSo) ? fmt(FSo, 3) : '∞ (h = 0)';
 
-        // Status Badges
         if (regime === 'overturned') {
           setBadge('p3-badge-mt', 'Middle Third: FAIL (x̄ ≤ 0, Overturned)', 'status-err');
         } else if (inMiddleThird) {
@@ -1154,13 +1232,12 @@
           setBadge('p3-badge-overturning', `Overturning FS = ${fmt(FSo, 2)} (< 1.00 UNSAFE)`, 'status-err');
         }
 
-        // Step-by-step calculations
         const step5Body = regime === 'full'
           ? `q = (Ry / b) · [1 ± (6e / b)]  (since |e| ≤ b/6 = ${fmt(bOver6, 3)} m)\n` +
             `Ry / b = ${fmt(Ry, 3)} / ${fmt(b, 2)} = ${fmt(qAvg, 3)} kPa\n` +
             `6e / b = 6(${fmt(e, 3)}) / ${fmt(b, 2)} = ${fmt((6 * e) / b, 4)}\n` +
             `q_toe = ${fmt(qAvg, 3)} · (1 + ${fmt((6 * e) / b, 4)}) = ${fmt(qToe, 3)} kPa\n` +
-            `q_heel = ${fmt(qAvg, 3)} · (1 - ${fmt((6 * e) / b, 4)}) = ${fmt(qHeel, 3)} kPa`
+            `q_heel = ${fmt(qAvg, 3)} · (1 − ${fmt((6 * e) / b, 4)}) = ${fmt(qHeel, 3)} kPa`
           : regime === 'cracked-toe'
             ? `Resultant is outside middle third (x̄ = ${fmt(xBar, 3)} m < b/3 = ${fmt(b / 3, 3)} m).\n` +
               `No-tension triangular bearing (width = 3x̄ = ${fmt(3 * xBar, 3)} m):\n` +
@@ -1168,8 +1245,8 @@
               `(Theoretical elastic value at heel: ${fmt(qHeelLinear, 3)} kPa)`
             : regime === 'cracked-heel'
               ? `Resultant is outside middle third (x̄ = ${fmt(xBar, 3)} m > 2b/3 = ${fmt((2 * b) / 3, 3)} m).\n` +
-                `No-tension triangular bearing (width = 3(b - x̄) = ${fmt(3 * (b - xBar), 3)} m):\n` +
-                `q_max (heel) = 2Ry / [3(b - x̄)] = ${fmt(qHeel, 3)} kPa | q_min (toe) = 0.000 kPa`
+                `No-tension triangular bearing (width = 3(b − x̄) = ${fmt(3 * (b - xBar), 3)} m):\n` +
+                `q_max (heel) = 2Ry / [3(b − x̄)] = ${fmt(qHeel, 3)} kPa | q_min (toe) = 0.000 kPa`
               : `Overturning condition reached (x̄ = ${fmt(xBar, 3)} m ≤ 0). Bearing pressure is unstable.`;
 
         renderSteps([
@@ -1196,9 +1273,9 @@
           },
           {
             title: 'Step 4 — Location of Resultant from Toe (x̄) & Eccentricity (e)',
-            body: `Ry · x̄ = RM - OM = ${fmt(RM, 3)} - ${fmt(OM, 3)} = ${fmt(mNet, 3)} kN·m/m\n` +
+            body: `Ry · x̄ = RM − OM = ${fmt(RM, 3)} − ${fmt(OM, 3)} = ${fmt(mNet, 3)} kN·m/m\n` +
                   `x̄ = ${fmt(mNet, 3)} / ${fmt(Ry, 3)} = ${fmt(xBar, 3)} m from toe\n` +
-                  `e = b/2 - x̄ = ${fmt(b / 2, 3)} - ${fmt(xBar, 3)} = ${fmt(e, 3)} m  (limit b/6 = ${fmt(bOver6, 3)} m)`,
+                  `e = b/2 − x̄ = ${fmt(b / 2, 3)} − ${fmt(xBar, 3)} = ${fmt(e, 3)} m  (limit b/6 = ${fmt(bOver6, 3)} m)`,
             note: inMiddleThird
               ? 'Resultant lies within the middle third — full base stays in compression.'
               : 'Resultant lies outside the middle third — cracked-base analysis triggered.'
@@ -1217,14 +1294,12 @@
           }
         ]);
 
-        // Render SVG
         renderP3SVG({
           a, b, h, gammaC, gammaW, mu, W, F, Rx, Ry, xBar,
           qToe, qHeel, qMax, qMin, regime, inMiddleThird
         });
       }
 
-      // Wire live listeners
       ['p3-a', 'p3-b', 'p3-h', 'p3-gamma-c', 'p3-gamma-w', 'p3-mu'].forEach((id) => {
         el(id).addEventListener('input', solveP3);
       });
