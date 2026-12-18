@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Problem P2: Hand-Operated Hydraulic Jack — RBM CE 410</title>
+  <style>
+    :root {
+      --navy: #081529;
+      --navy-pill: #13233b;
+      --navy-border: #2a3f5f;
+      --yellow: #facc15;
+      --yellow-soft: #fef9c3;
+      --yellow-border: #eab308;
+      --blue: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --cyan: #0284c7;
+      --red: #dc2626;
+      --green-bg: #dcfce7;
+      --green-text: #166534;
+      --warn-bg: #fee2e2;
+      --warn-text: #991b1b;
+      --bg: #eef2f6;
+      --card: #ffffff;
+      --card-alt: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== TOP NAVY BAR ===== */
+    .topbar {
+      background-color: var(--navy);
+      color: #ffffff;
+      border-bottom: 4px solid var(--yellow);
+      padding: 16px 24px;
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand-badge {
+      background-color: var(--yellow);
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: 0.04em;
+      padding: 10px 16px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .brand h1 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      line-height: 1.2;
+      color: #ffffff;
+    }
+
+    .brand p {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .back-btn, .print-btn {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      font-family: inherit;
+      color: var(--yellow);
+      background: transparent;
+      border: 1.5px solid var(--yellow);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .back-btn:hover, .print-btn:hover {
+      background-color: var(--yellow);
+      color: var(--navy);
+    }
+
+    .topic-pill {
+      background-color: var(--navy-pill);
+      border: 1px solid var(--navy-border);
+      color: #f1f5f9;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    /* ===== MAIN CONTAINER ===== */
+    .container {
+      max-width: 1180px;
+      margin: 24px auto 44px;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .card {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 2px 10px rgba(8, 21, 41, 0.05);
+    }
+
+    .section-tag {
+      display: inline-block;
+      background-color: var(--yellow-soft);
+      color: var(--navy);
+      border: 1px solid var(--yellow-border);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    /* ===== TITLE & PROBLEM STATEMENT ===== */
+    .title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 16px;
+    }
+
+    .title-block h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.46rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .source-pill {
+      display: inline-block;
+      background-color: #f1f5f9;
+      border: 1px solid var(--border-light);
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .convention-pill {
+      background-color: var(--yellow-soft);
+      border: 1px solid var(--yellow-border);
+      color: #422006;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .problem-statement {
+      background-color: var(--card-alt);
+      border-left: 4px solid var(--navy);
+      border-radius: 0 10px 10px 0;
+      padding: 14px 18px;
+      font-size: 0.94rem;
+      color: #1e293b;
+      margin-bottom: 22px;
+    }
+
+    /* ===== WORKSPACE GRID (SVG + INPUTS) ===== */
+    .solver-layout {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .svg-panel {
+      background-color: var(--card-alt);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .svg-wrap {
+      width: 100%;
+      background-color: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .svg-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .interactive-el { cursor: pointer; outline: none; }
+    .interactive-el:hover, .interactive-el:focus { filter: brightness(0.93); }
+
+    .svg-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    .inspector-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background-color: #f1f5f9;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-top: 10px;
+      font-size: 0.84rem;
+    }
+
+    .inspector-bar strong { color: var(--navy); }
+    .svg-tag { color: var(--muted); font-size: 0.78rem; font-weight: 700; white-space: nowrap; }
+
+    /* ===== INPUTS PANEL ===== */
+    .inputs-panel h3 {
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .inputs-panel h3.sub-head {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .input-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 5px;
+    }
+
+    .field-note {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .input-box {
+      display: flex;
+      align-items: center;
+      background-color: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 0 8px 0 11px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .input-box:focus-within {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+    }
+
+    .input-box input {
+      width: 100%;
+      min-width: 0;
+      border: none;
+      outline: none;
+      padding: 9px 4px 9px 0;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--navy);
+      background: transparent;
+    }
+
+    .unit {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      padding-left: 6px;
+      padding-right: 3px;
+      white-space: nowrap;
+    }
+
+    .unit-select {
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--navy);
+      background-color: #f1f5f9;
+      border: 1px solid var(--border-light);
+      border-radius: 5px;
+      padding: 3px 5px;
+      margin-left: 4px;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .unit-select:focus {
+      border-color: var(--blue);
+    }
+
+    .action-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .reset-btn {
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 7px;
+      border: 1.5px solid var(--navy);
+      background-color: #ffffff;
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    .reset-btn:hover {
+      background-color: var(--navy);
+      color: #ffffff;
+    }
+
+    .strip-note {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .error-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background-color: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      font-size: 0.87rem;
+      font-weight: 600;
+    }
+
+    .info-box {
+      margin-top: 12px;
+      padding: 10px 13px;
+      border-radius: 8px;
+      background-color: var(--blue-soft);
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      font-size: 0.81rem;
+    }
+
+    /* ===== SEPARATED FORMULAS CARD ===== */
+    .formulas-card { border-left: 5px solid var(--yellow-border); }
+
+    .formulas-card h2, .steps-card h2, .final-card h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.28rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .card-lead {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .formula-group {
+      background-color: var(--card-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 15px 16px;
+      break-inside: avoid;
+    }
+
+    .formula-group h3 {
+      font-size: 0.86rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .eq-line {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--navy);
+      background-color: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      padding: 6px 10px;
+      margin-bottom: 6px;
+      overflow-x: auto;
+    }
+
+    .eq-note { font-size: 0.8rem; color: var(--muted); }
+
+    /* ===== STEP-BY-STEP SOLUTION CARD ===== */
+    .steps-card { border-left: 5px solid var(--blue); }
+
+    .step-blocks {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .step-block {
+      background-color: var(--card-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      break-inside: avoid;
+    }
+
+    .step-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .step-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .step-num {
+      display: inline-block;
+      background-color: var(--navy);
+      color: var(--yellow);
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 5px;
+      margin-right: 8px;
+    }
+
+    .calc-line {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9rem;
+      color: #1e293b;
+      background-color: #ffffff;
+      border: 1px solid var(--border-light);
+      border-left: 3px solid var(--blue);
+      border-radius: 6px;
+      padding: 8px 12px;
+      margin-top: 7px;
+      overflow-x: auto;
+    }
+
+    .calc-line strong { color: var(--navy); }
+
+    .step-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .status-pill {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .status-safe { background-color: var(--green-bg); color: var(--green-text); }
+    .status-info { background-color: var(--blue-soft); color: #1e40af; }
+
+    /* ===== BOXED FINAL ANSWERS CARD ===== */
+    .final-card {
+      border: 2.5px solid var(--navy);
+      background-color: #ffffff;
+    }
+
+    .boxed-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 14px 0 22px;
+    }
+
+    .answer-box {
+      border: 3px solid var(--navy);
+      outline: 2px solid var(--yellow);
+      outline-offset: -7px;
+      border-radius: 12px;
+      padding: 20px 18px;
+      background-color: var(--blue-soft);
+      text-align: center;
+      break-inside: avoid;
+    }
+
+    .answer-box.primary {
+      background-color: var(--yellow-soft);
+      border-color: var(--navy);
+      outline-color: var(--navy);
+    }
+
+    .answer-box-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .answer-box-value {
+      font-size: 1.72rem;
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+
+    .answer-box-sub {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--blue);
+      margin-top: 6px;
+    }
+
+    .answer-box.primary .answer-box-sub {
+      color: #422006;
+    }
+
+    .summary-table-wrap { overflow-x: auto; }
+
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    .summary-table th, .summary-table td {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .summary-table th {
+      background-color: var(--navy);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .summary-table td.num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .summary-table tbody tr:nth-child(even) { background-color: var(--card-alt); }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+      padding: 0 20px 32px;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 920px) {
+      .solver-layout { grid-template-columns: 1fr; }
+      .formula-grid { grid-template-columns: 1fr; }
+      .boxed-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .input-grid { grid-template-columns: 1fr; }
+      .card { padding: 18px; }
+      .brand h1 { font-size: 1.12rem; }
+    }
+
+    /* ===== PRINT / PDF ===== */
+    @media print {
+      body { background-color: #ffffff; }
+      .topbar { background: #ffffff; color: #000000; border-bottom: 2px solid #000000; padding: 0 0 12px; }
+      .brand-badge { border: 1px solid #000000; }
+      .brand h1, .brand p { color: #000000; }
+      .topbar-actions, .no-print { display: none !important; }
+      .container { margin: 14px auto; padding: 0; gap: 14px; }
+      .card { box-shadow: none; padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">RBM</div>
+        <div>
+          <h1>Problem P2: Hand-Operated Hydraulic Jack</h1>
+          <p>CE 410 Hydraulics Hub &bull; SI (N, kN, mm, m, kPa, kN/m&sup3;)</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <a href="index.html#subjects" class="back-btn">&larr; Back</a>
+        <button type="button" id="p2-print-btn" class="print-btn">Print / Save PDF</button>
+        <span class="topic-pill">Hydraulics</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="solver-p2">
+
+    <!-- ==================== PROBLEM & INTERACTIVE WORKSPACE ==================== -->
+    <section class="card">
+      <div class="title-row">
+        <div class="title-block">
+          <h2>Problem P2: Hand-Operated Hydraulic Jack</h2>
+          <span class="source-pill">Pascal&rsquo;s Law &amp; Static Equilibrium</span>
+        </div>
+        <span class="convention-pill">SG<sub>oil</sub> = 0.82 &bull; Piston weights neglected &bull; Moments about Hinge</span>
+      </div>
+
+      <p class="problem-statement">
+        In an automotive repair shop, a mechanic is using a hand-operated hydraulic jack filled with hydraulic oil (specific gravity of <strong>0.82</strong>) to hold up a heavy component. The jack features a large lifting cylinder with a piston diameter of <strong>a</strong> supporting a total load of <strong>b</strong>, connected to a smaller pump cylinder with a piston diameter of <strong>c</strong>. The operator presses down on the end of a hinged lever handle, which is pinned at a distance of <strong>d</strong> from the small pump piston and extends an additional length of <strong>e</strong> from the pump piston to the grip where the force is applied. Neglecting the weights of both pistons, determine the downward force <strong>F</strong> that the mechanic must apply to the handle to steadily support the load.
+      </p>
+
+      <div class="solver-layout">
+        <!-- LEFT: DYNAMIC SVG DIAGRAM -->
+        <div class="svg-panel">
+          <div class="svg-wrap">
+            <svg viewBox="0 0 640 364" role="img" aria-label="Interactive cutaway diagram of a hand-operated hydraulic jack with lifting piston diameter a, load b, pump piston diameter c, lever arms d and e, hinge pin, oil chamber, and applied handle force F">
+              <defs>
+                <!-- Cross-hatched casing -->
+                <pattern id="p2BodyHatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <rect width="10" height="10" fill="#e2e8f0" />
+                  <line x1="0" y1="0" x2="0" y2="10" stroke="#64748b" stroke-width="1.6" />
+                </pattern>
+                <!-- Stippled hydraulic oil -->
+                <pattern id="p2OilTex" width="22" height="22" patternUnits="userSpaceOnUse">
+                  <rect width="22" height="22" fill="#fde68a" />
+                  <circle cx="4" cy="5" r="1.1" fill="#d97706" opacity="0.55" />
+                  <circle cx="15" cy="8" r="0.9" fill="#b45309" opacity="0.5" />
+                  <circle cx="10" cy="17" r="1.2" fill="#d97706" opacity="0.5" />
+                  <circle cx="19" cy="18" r="0.8" fill="#92400e" opacity="0.45" />
+                </pattern>
+                <!-- Metallic piston & load gradients -->
+                <linearGradient id="p2MetalGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#94a3b8" />
+                  <stop offset="32%" stop-color="#f1f5f9" />
+                  <stop offset="68%" stop-color="#cbd5e1" />
+                  <stop offset="100%" stop-color="#64748b" />
+                </linearGradient>
+                <linearGradient id="p2HandleGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#f8fafc" />
+                  <stop offset="50%" stop-color="#cbd5e1" />
+                  <stop offset="100%" stop-color="#64748b" />
+                </linearGradient>
+                <!-- Arrowheads -->
+                <marker id="p2ArrowDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a" />
+                </marker>
+                <marker id="p2ArrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
+                </marker>
+                <marker id="p2ArrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7" />
+                </marker>
+                <marker id="p2ArrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d" />
+                </marker>
+              </defs>
+
+              <!-- Hydraulic Oil Cavity (rendered behind pistons & casing outlines) -->
+              <path id="p2-svg-oil" d="M 128,226 L 204,226 L 204,262 L 330,262 L 330,226 L 362,226 L 362,290 L 128,290 Z" fill="url(#p2OilTex)" stroke="#b45309" stroke-width="1.2" class="interactive-el" tabindex="0" role="button" data-inspect="oil" aria-label="Hydraulic oil chamber" />
+              <text id="p2-svg-oil-lbl" x="166" y="279" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f">oil</text>
+
+              <!-- Outer Jack Casing (left wall + bottom + right outer wall) -->
+              <path id="p2-svg-casing-outer" d="M 102,148 L 128,148 L 128,290 L 362,290 L 362,190 L 378,190 L 378,312 L 102,312 Z" fill="url(#p2BodyHatch)" stroke="#0f172a" stroke-width="2" />
+
+              <!-- Middle Jack Casing + Hinge Lug -->
+              <path id="p2-svg-casing-mid" d="M 204,148 L 232,148 L 244,152 L 284,152 L 284,180 L 234,180 L 234,242 L 252,256 L 308,256 L 318,204 L 318,190 L 330,190 L 330,262 L 204,262 Z" fill="url(#p2BodyHatch)" stroke="#0f172a" stroke-width="2" />
+
+              <!-- Large Lifting Piston & Collar -->
+              <g class="interactive-el" tabindex="0" role="button" data-inspect="bigpiston" aria-label="Large lifting piston diameter a">
+                <rect id="p2-svg-big-piston" x="128" y="106" width="76" height="120" fill="url(#p2MetalGrad)" stroke="#0f172a" stroke-width="2" />
+                <rect id="p2-svg-big-collar" x="118" y="96" width="96" height="12" rx="2" fill="url(#p2MetalGrad)" stroke="#0f172a" stroke-width="2" />
+              </g>
+
+              <!-- Supported Load b -->
+              <g class="interactive-el" tabindex="0" role="button" data-inspect="load" aria-label="Supported load b">
+                <polygon id="p2-svg-load-poly" points="110,96 222,96 198,38 134,38" fill="url(#p2MetalGrad)" stroke="#0f172a" stroke-width="2.2" />
+                <text id="p2-svg-load-b" x="166" y="69" text-anchor="middle" font-size="16" font-weight="900" fill="#0f172a">b</text>
+                <text id="p2-svg-load-val" x="166" y="86" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">12.00 kN</text>
+              </g>
+
+              <!-- Small Pump Piston & Plunger Rod -->
+              <g class="interactive-el" tabindex="0" role="button" data-inspect="smallpiston" aria-label="Small pump piston diameter c">
+                <rect id="p2-svg-plunger-rod" x="342" y="169" width="8" height="42" fill="url(#p2MetalGrad)" stroke="#0f172a" stroke-width="1.6" />
+                <rect id="p2-svg-small-piston" x="330" y="210" width="32" height="16" fill="url(#p2MetalGrad)" stroke="#0f172a" stroke-width="1.8" />
+              </g>
+
+              <!-- Lever Handle & Contoured Grip -->
+              <g class="interactive-el" tabindex="0" role="button" data-inspect="lever" aria-label="Hinged lever handle">
+                <rect id="p2-svg-handle-bar" x="282" y="162" width="248" height="8" rx="4" fill="url(#p2HandleGrad)" stroke="#0f172a" stroke-width="1.8" />
+                <path id="p2-svg-grip" d="M 520,159 C 520,155 526,155 527,159 L 570,159 C 578,159 578,173 570,173 L 563,173 C 560,176 555,176 552,173 C 549,176 544,176 541,173 C 538,176 533,176 530,173 L 527,173 C 526,177 520,177 520,173 Z" fill="#f1f5f9" stroke="#0f172a" stroke-width="1.8" />
+              </g>
+
+              <!-- Hinge Pin -->
+              <g class="interactive-el" tabindex="0" role="button" data-inspect="hinge" aria-label="Hinge pin pivot">
+                <circle id="p2-svg-hinge-outer" cx="282" cy="166" r="6" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+                <circle id="p2-svg-hinge-inner" cx="282" cy="166" r="2.2" fill="#0f172a" />
+                <line id="p2-svg-hinge-leader" x1="256" y1="133" x2="277" y2="160" stroke="#0f172a" stroke-width="1.3" />
+                <rect id="p2-svg-hinge-bg" x="220" y="116" width="44" height="17" rx="4" fill="#081529" />
+                <text id="p2-svg-hinge-lbl" x="242" y="128" text-anchor="middle" font-size="9.5" font-weight="800" fill="#facc15">Hinge</text>
+              </g>
+
+              <!-- Dimension: a (large piston diameter) -->
+              <line id="p2-svg-dim-a-l" x1="94" y1="130" x2="125" y2="130" stroke="#0f172a" stroke-width="1.5" marker-end="url(#p2ArrowDark)" />
+              <line id="p2-svg-dim-a-r" x1="226" y1="130" x2="207" y2="130" stroke="#0f172a" stroke-width="1.5" marker-end="url(#p2ArrowDark)" />
+              <rect id="p2-svg-dim-a-bg" x="18" y="120" width="74" height="19" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+              <text id="p2-svg-dim-a-lbl" x="55" y="133" text-anchor="middle" font-size="10.2" font-weight="800" fill="#0f172a">a = 120 mm</text>
+
+              <!-- Dimension: c (small piston diameter) -->
+              <line id="p2-svg-dim-c-l" x1="304" y1="201" x2="327" y2="201" stroke="#0f172a" stroke-width="1.4" marker-end="url(#p2ArrowDark)" />
+              <line id="p2-svg-dim-c-r" x1="398" y1="201" x2="365" y2="201" stroke="#0f172a" stroke-width="1.4" marker-end="url(#p2ArrowDark)" />
+              <rect id="p2-svg-dim-c-bg" x="401" y="191" width="72" height="19" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+              <text id="p2-svg-dim-c-lbl" x="437" y="204" text-anchor="middle" font-size="10.2" font-weight="800" fill="#0f172a">c = 30 mm</text>
+
+              <!-- Dimension: d & e (lever arms) -->
+              <line id="p2-svg-wit-hinge" x1="282" y1="84" x2="282" y2="156" stroke="#334155" stroke-width="1.1" />
+              <line id="p2-svg-wit-pump" x1="346" y1="84" x2="346" y2="156" stroke="#334155" stroke-width="1.1" />
+              <line id="p2-svg-dim-d-line" x1="284" y1="98" x2="344" y2="98" stroke="#0f172a" stroke-width="1.5" marker-start="url(#p2ArrowDark)" marker-end="url(#p2ArrowDark)" />
+              <text id="p2-svg-dim-d-lbl" x="314" y="88" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">d = 60 mm</text>
+
+              <line id="p2-svg-dim-e-line" x1="348" y1="98" x2="544" y2="98" stroke="#0f172a" stroke-width="1.5" marker-start="url(#p2ArrowDark)" marker-end="url(#p2ArrowDark)" />
+              <text id="p2-svg-dim-e-lbl" x="446" y="88" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">e = 300 mm</text>
+
+              <!-- Downward Applied Force F -->
+              <g class="interactive-el" tabindex="0" role="button" data-inspect="forceF" aria-label="Applied downward force F">
+                <line id="p2-svg-f-wit" x1="546" y1="84" x2="546" y2="108" stroke="#334155" stroke-width="1.1" />
+                <line id="p2-svg-f-arrow" x1="546" y1="108" x2="546" y2="155" stroke="#dc2626" stroke-width="3.2" marker-end="url(#p2ArrowRed)" />
+                <rect id="p2-svg-f-bg" x="495" y="54" width="102" height="22" rx="5" fill="#ffffff" stroke="#dc2626" stroke-width="1.4" />
+                <text id="p2-svg-f-lbl" x="546" y="69" text-anchor="middle" font-size="10.8" font-weight="800" fill="#dc2626">F = 125.00 N</text>
+              </g>
+
+              <!-- Optional Force & Pressure Vector Overlay -->
+              <g id="p2-svg-forces-group">
+                <!-- Upward p1 oil pressure arrows -->
+                <line id="p2-svg-p1-a1" x1="146" y1="248" x2="146" y2="230" stroke="#0284c7" stroke-width="2" marker-end="url(#p2ArrowBlue)" />
+                <line id="p2-svg-p1-a2" x1="166" y1="248" x2="166" y2="230" stroke="#0284c7" stroke-width="2" marker-end="url(#p2ArrowBlue)" />
+                <line id="p2-svg-p1-a3" x1="186" y1="248" x2="186" y2="230" stroke="#0284c7" stroke-width="2" marker-end="url(#p2ArrowBlue)" />
+                <!-- Upward p2 oil pressure arrow -->
+                <line id="p2-svg-p2-a1" x1="346" y1="248" x2="346" y2="230" stroke="#0284c7" stroke-width="2.2" marker-end="url(#p2ArrowBlue)" />
+                <!-- Upward Fp force arrow beside plunger -->
+                <line id="p2-svg-fp-arrow" x1="346" y1="205" x2="346" y2="176" stroke="#15803d" stroke-width="2.6" marker-end="url(#p2ArrowGreen)" />
+              </g>
+
+              <!-- Elevation diff h marker (shown only when h != 0) -->
+              <g id="p2-svg-h-group" visibility="hidden">
+                <line id="p2-svg-h-ref1" x1="204" y1="226" x2="294" y2="226" stroke="#0284c7" stroke-width="1" stroke-dasharray="4 3" />
+                <line id="p2-svg-h-ref2" x1="274" y1="226" x2="330" y2="226" stroke="#0284c7" stroke-width="1" stroke-dasharray="4 3" />
+                <line id="p2-svg-h-line" x1="280" y1="226" x2="280" y2="226" stroke="#0284c7" stroke-width="1.5" />
+                <rect id="p2-svg-h-bg" x="242" y="210" width="76" height="16" rx="3" fill="#eff6ff" stroke="#0284c7" stroke-width="1" />
+                <text id="p2-svg-h-lbl" x="280" y="221" text-anchor="middle" font-size="9.3" font-weight="700" fill="#0369a1">h = 0.00 m</text>
+              </g>
+
+              <!-- Live Status Footer Bar inside SVG (collision-free at all input ratios) -->
+              <rect x="20" y="328" width="600" height="24" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1" />
+              <text id="p2-svg-strip-text" x="320" y="344" text-anchor="middle" font-size="10.4" font-weight="700" fill="#0f172a">
+                p&#x2081; = 1,061.03 kPa &nbsp;|&nbsp; p&#x2082; = 1,061.03 kPa &nbsp;|&nbsp; F&#x209a; = 750.00 N &nbsp;|&nbsp; R&#x2095; = 625.00 N &darr;
+              </text>
+            </svg>
+          </div>
+
+          <div class="svg-controls no-print">
+            <label class="toggle-label">
+              <input type="checkbox" id="p2-toggle-forces" checked />
+              Show pressure &amp; plunger force vectors
+            </label>
+            <span id="p2-ma-badge">Total MA: <strong>96.00&times;</strong></span>
+          </div>
+
+          <div class="inspector-bar">
+            <span id="p2-inspector"><strong>Click or focus any part</strong> (load b, piston a, c, oil, hinge, or F) to inspect values.</span>
+            <span class="svg-tag">Interactive SVG</span>
+          </div>
+        </div>
+
+        <!-- RIGHT: LIVE INPUTS -->
+        <div class="inputs-panel">
+          <h3>Jack Geometry &amp; Load (Auto-Solves)</h3>
+          <div class="input-grid">
+            <div class="field">
+              <label for="p2-a">Large Piston Dia. <strong>a</strong></label>
+              <div class="input-box">
+                <input id="p2-a" type="number" step="1" min="0.001" value="120" />
+                <select id="p2-unit-a" class="unit-select" aria-label="Unit for a">
+                  <option value="mm" selected>mm</option>
+                  <option value="cm">cm</option>
+                  <option value="m">m</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="p2-b">Supported Load <strong>b</strong></label>
+              <div class="input-box">
+                <input id="p2-b" type="number" step="0.5" min="0.001" value="12" />
+                <select id="p2-unit-b" class="unit-select" aria-label="Unit for b">
+                  <option value="kN" selected>kN</option>
+                  <option value="N">N</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="p2-c">Small Piston Dia. <strong>c</strong></label>
+              <div class="input-box">
+                <input id="p2-c" type="number" step="1" min="0.001" value="30" />
+                <select id="p2-unit-c" class="unit-select" aria-label="Unit for c">
+                  <option value="mm" selected>mm</option>
+                  <option value="cm">cm</option>
+                  <option value="m">m</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="p2-d">Hinge to Pump Arm <strong>d</strong></label>
+              <div class="input-box">
+                <input id="p2-d" type="number" step="1" min="0.001" value="60" />
+                <select id="p2-unit-d" class="unit-select" aria-label="Unit for d">
+                  <option value="mm" selected>mm</option>
+                  <option value="cm">cm</option>
+                  <option value="m">m</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field" style="grid-column: span 2;">
+              <label for="p2-e">Pump Piston to Handle Grip <strong>e</strong></label>
+              <div class="input-box">
+                <input id="p2-e" type="number" step="5" min="0" value="300" />
+                <select id="p2-unit-e" class="unit-select" aria-label="Unit for e">
+                  <option value="mm" selected>mm</option>
+                  <option value="cm">cm</option>
+                  <option value="m">m</option>
+                </select>
+              </div>
+              <div class="field-note">Total lever arm from hinge to grip = <strong>d + e</strong></div>
+            </div>
+          </div>
+
+          <h3 class="sub-head">Fluid Properties &amp; Elevation Offset</h3>
+          <div class="input-grid">
+            <div class="field">
+              <label for="p2-sg">Oil Specific Gravity <strong>SG</strong></label>
+              <div class="input-box">
+                <input id="p2-sg" type="number" step="0.01" min="0.01" value="0.82" />
+                <span class="unit">—</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="p2-gamma-w">Water Unit Wt. &gamma;<sub>w</sub></label>
+              <div class="input-box">
+                <input id="p2-gamma-w" type="number" step="0.01" min="0.01" value="9.81" />
+                <span class="unit">kN/m&sup3;</span>
+              </div>
+            </div>
+
+            <div class="field" style="grid-column: span 2;">
+              <label for="p2-h">Piston Elevation Diff. <strong>h</strong> = z<sub>2</sub> &minus; z<sub>1</sub> <em>(optional)</em></label>
+              <div class="input-box">
+                <input id="p2-h" type="number" step="0.05" value="0" />
+                <select id="p2-unit-h" class="unit-select" aria-label="Unit for h">
+                  <option value="m" selected>m</option>
+                  <option value="cm">cm</option>
+                  <option value="mm">mm</option>
+                </select>
+              </div>
+              <div class="field-note">Leave at <strong>0</strong> for equal elevation (p<sub>2</sub> = p<sub>1</sub>). Positive <strong>h</strong> means pump piston is higher than lifting piston.</div>
+            </div>
+          </div>
+
+          <div class="action-row no-print">
+            <button type="button" id="p2-reset-btn" class="reset-btn">Reset to Default Values</button>
+            <span class="strip-note">Piston weights neglected</span>
+          </div>
+
+          <div id="p2-note" class="info-box" hidden></div>
+          <div id="p2-error" class="error-box" role="alert" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SEPARATED FORMULAS SECTION ==================== -->
+    <section class="card formulas-card">
+      <span class="section-tag">Formulas Reference</span>
+      <h2>Governing Formulas</h2>
+      <p class="card-lead">Pascal&rsquo;s Law, hydrostatic pressure variation, and rigid-body moment equilibrium for a hand-operated hydraulic jack.</p>
+
+      <div class="formula-grid">
+        <div class="formula-group">
+          <h3>1. Piston Cross-Sectional Areas</h3>
+          <div class="eq-line">A&#x2081; = (&pi; / 4) &middot; a&sup2; &nbsp;&nbsp;(large lifting piston)</div>
+          <div class="eq-line">A&#x2082; = (&pi; / 4) &middot; c&sup2; &nbsp;&nbsp;(small pump piston)</div>
+          <p class="eq-note">Convert diameters a and c to meters (m) before computing area in m&sup2;.</p>
+        </div>
+
+        <div class="formula-group">
+          <h3>2. Oil Pressure &amp; Hydrostatic Relation</h3>
+          <div class="eq-line">&gamma;<sub>oil</sub> = SG &middot; &gamma;<sub>w</sub></div>
+          <div class="eq-line">p&#x2081; = b / A&#x2081; &nbsp;&nbsp;(kPa when b in kN, A&#x2081; in m&sup2;)</div>
+          <div class="eq-line">p&#x2082; = p&#x2081; &minus; &gamma;<sub>oil</sub> &middot; h &nbsp;&nbsp;(h = z&#x2082; &minus; z&#x2081;)</div>
+          <p class="eq-note">At equal elevation (h = 0), p&#x2082; = p&#x2081; directly by Pascal&rsquo;s Law.</p>
+        </div>
+
+        <div class="formula-group">
+          <h3>3. Small Pump Piston Force (F<sub>p</sub>)</h3>
+          <div class="eq-line">F<sub>p</sub> = p&#x2082; &middot; A&#x2082;</div>
+          <div class="eq-line">When h = 0: &nbsp;F<sub>p</sub> = b &middot; (c / a)&sup2;</div>
+          <p class="eq-note">Upward oil pressure force on the pump piston equals the downward push of the lever rod.</p>
+        </div>
+
+        <div class="formula-group">
+          <h3>4. Lever Equilibrium About Hinge</h3>
+          <div class="eq-line">&Sigma;M<sub>Hinge</sub> = 0: &nbsp;F<sub>p</sub> &middot; d &minus; F &middot; (d + e) = 0</div>
+          <div class="eq-line">F = [ F<sub>p</sub> &middot; d ] / (d + e)</div>
+          <div class="eq-line">R<sub>H</sub> = F<sub>p</sub> &minus; F &darr; &nbsp;|&nbsp; MA<sub>total</sub> = b / F</div>
+          <p class="eq-note">Hinge reaction R<sub>H</sub> acts downward on the lever handle for &Sigma;F<sub>y</sub> = 0.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STEP-BY-STEP SOLUTION SECTION ==================== -->
+    <section class="card steps-card">
+      <span class="section-tag">Detailed Working</span>
+      <h2>Step-by-Step Solution</h2>
+      <p class="card-lead">Live intermediate calculations updating automatically whenever you edit any input or unit.</p>
+
+      <div class="step-blocks" id="p2-steps-container"></div>
+    </section>
+
+    <!-- ==================== BOXED FINAL ANSWERS SECTION ==================== -->
+    <section class="card final-card">
+      <span class="section-tag">Final Answers</span>
+      <h2>Boxed Final Answers</h2>
+      <p class="card-lead">Required mechanic handle force and key hydraulic outputs for Problem P2.</p>
+
+      <div class="boxed-grid">
+        <div class="answer-box primary">
+          <div class="answer-box-label">Required Handle Force (F)</div>
+          <div class="answer-box-value" id="p2-out-F">—</div>
+          <div class="answer-box-sub" id="p2-out-F-sub">Downward force at grip</div>
+        </div>
+
+        <div class="answer-box">
+          <div class="answer-box-label">Small Pump Piston Force (F<sub>p</sub>)</div>
+          <div class="answer-box-value" id="p2-out-Fp">—</div>
+          <div class="answer-box-sub" id="p2-out-Fp-sub">Force transmitted by rod</div>
+        </div>
+
+        <div class="answer-box">
+          <div class="answer-box-label">Oil Pressure Under Load (p<sub>1</sub>)</div>
+          <div class="answer-box-value" id="p2-out-p1">—</div>
+          <div class="answer-box-sub" id="p2-out-p1-sub">p&#x2081; = b / A&#x2081;</div>
+        </div>
+      </div>
+
+      <div class="summary-table-wrap">
+        <table class="summary-table">
+          <thead>
+            <tr>
+              <th scope="col">Parameter</th>
+              <th scope="col">Symbol</th>
+              <th scope="col">Computed Value</th>
+              <th scope="col">Unit</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Specific Weight of Hydraulic Oil</td><td><strong>&gamma;<sub>oil</sub></strong></td><td class="num" id="p2-tbl-gamma-oil">—</td><td>kN/m&sup3;</td></tr>
+            <tr><td>Large Lifting Piston Area</td><td><strong>A<sub>1</sub></strong></td><td class="num" id="p2-tbl-a1">—</td><td>m&sup2;</td></tr>
+            <tr><td>Small Pump Piston Area</td><td><strong>A<sub>2</sub></strong></td><td class="num" id="p2-tbl-a2">—</td><td>m&sup2;</td></tr>
+            <tr><td>Oil Pressure at Large Piston</td><td><strong>p<sub>1</sub></strong></td><td class="num" id="p2-tbl-p1">—</td><td>kPa</td></tr>
+            <tr><td>Oil Pressure at Small Piston</td><td><strong>p<sub>2</sub></strong></td><td class="num" id="p2-tbl-p2">—</td><td>kPa</td></tr>
+            <tr><td>Pump Piston Force</td><td><strong>F<sub>p</sub></strong></td><td class="num" id="p2-tbl-fp">—</td><td>N (kN)</td></tr>
+            <tr><td>Hinge Pin Reaction (on lever)</td><td><strong>R<sub>H</sub></strong></td><td class="num" id="p2-tbl-rh">—</td><td>N (downward)</td></tr>
+            <tr><td>Hydraulic / Lever / Total MA</td><td><strong>MA</strong></td><td class="num" id="p2-tbl-ma">—</td><td>unitless</td></tr>
+            <tr><td>Required Downward Handle Force</td><td><strong>F</strong></td><td class="num" id="p2-tbl-f">—</td><td>N (kN)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    &copy; 2026 Rayniel B. Macatangay (BSCE-3105) &bull; CE 410 Hydraulics Interactive Problem Solver Hub
+  </footer>
+
+  <script>
+    const p2State = { latest: null };
+
+    const p2LenToM = { mm: 0.001, cm: 0.01, m: 1 };
+    const p2ForceToKN = { kN: 1, N: 0.001 };
+
+    function p2Fmt(val, dec = 2) {
+      return Number(val).toLocaleString('en-US', {
+        minimumFractionDigits: dec,
+        maximumFractionDigits: dec
+      });
+    }
+
+    function p2FmtSciOrFixed(val) {
+      const abs = Math.abs(val);
+      if (abs === 0) return '0.000000';
+      if (abs < 0.0001) return val.toExponential(4);
+      return p2Fmt(val, 6);
+    }
+
+    function p2UpdateSVG(v) {
+      const yBigTop = 148;
+      const ySmallTop = 190;
+      const yHinge = 166;
+      const yPassageTop = 262;
+      const yOilBot = 290;
+      const yCasingBot = 312;
+
+      const xBigC = 166;
+      const aPx = 76;
+      const ratioCA = Math.min(1, Math.max(0.15, v.cM / v.aM));
+      const cPx = Math.round(Math.min(46, Math.max(22, 18 + ratioCA * 28)));
+      const xBigL = xBigC - aPx / 2;   // 128
+      const xBigR = xBigC + aPx / 2;   // 204
+      const xOuterL = xBigL - 26;      // 102
+
+      const xHinge = 282;
+      const totalArm = v.dM + v.eM;
+      const leverSpan = 264;
+      let dPx, ePx;
+      if (v.eM <= 0.0000001) {
+        dPx = 190;
+        ePx = 0;
+      } else {
+        dPx = Math.round(Math.min(165, Math.max(64, leverSpan * (v.dM / totalArm))));
+        ePx = Math.round(Math.min(264 - dPx, Math.max(58, leverSpan - dPx)));
+      }
+
+      const xPumpC = xHinge + dPx;
+      const xPumpL = xPumpC - cPx / 2;
+      const xPumpR = xPumpC + cPx / 2;
+      const xSmallOuterR = xPumpR + 16;
+      const xForce = xPumpC + ePx;
+
+      // Oil levels (yOilBig fixed at 226; shift small level proportionally when h != 0)
+      const yOilBig = 226;
+      const hShiftPx = v.hM === 0 ? 0 : Math.max(-20, Math.min(20, v.hM * 36));
+      const yOilSmall = yOilBig - hShiftPx; // positive h -> z2 higher -> smaller y
+
+      // Update Oil Polygon
+      const oilPath = `M ${xBigL},${yOilBig} L ${xBigR},${yOilBig} L ${xBigR},${yPassageTop} L ${xPumpL.toFixed(1)},${yPassageTop} L ${xPumpL.toFixed(1)},${yOilSmall.toFixed(1)} L ${xPumpR.toFixed(1)},${yOilSmall.toFixed(1)} L ${xPumpR.toFixed(1)},${yOilBot} L ${xBigL},${yOilBot} Z`;
+      document.getElementById('p2-svg-oil').setAttribute('d', oilPath);
+
+      // Update Outer Casing
+      const outerPath = `M ${xOuterL},${yBigTop} L ${xBigL},${yBigTop} L ${xBigL},${yOilBot} L ${xPumpR.toFixed(1)},${yOilBot} L ${xPumpR.toFixed(1)},${ySmallTop} L ${xSmallOuterR.toFixed(1)},${ySmallTop} L ${xSmallOuterR.toFixed(1)},${yCasingBot} L ${xOuterL},${yCasingBot} Z`;
+      document.getElementById('p2-svg-casing-outer').setAttribute('d', outerPath);
+
+      // Update Middle Casing & Hinge Lug (guaranteed convex even at max c/a)
+      const throatL = Math.min(xPumpL - 18, xBigR + 44);
+      const throatR = Math.max(throatL + 6, xPumpL - 22);
+      const midPath = `M ${xBigR},${yBigTop} L ${xBigR + 28},${yBigTop} L ${xBigR + 40},${yHinge - 14} L ${xHinge + 2},${yHinge - 14} L ${xHinge + 2},${yHinge + 14} L ${xBigR + 30},${yHinge + 14} L ${xBigR + 30},${yPassageTop - 20} L ${throatL.toFixed(1)},${yPassageTop - 6} L ${throatR.toFixed(1)},${yPassageTop - 6} L ${(xPumpL - 12).toFixed(1)},${ySmallTop + 14} L ${(xPumpL - 12).toFixed(1)},${ySmallTop} L ${xPumpL.toFixed(1)},${ySmallTop} L ${xPumpL.toFixed(1)},${yPassageTop} L ${xBigR},${yPassageTop} Z`;
+      document.getElementById('p2-svg-casing-mid').setAttribute('d', midPath);
+
+      // Small pump piston & rod
+      const plungerW = Math.max(6, Math.min(10, cPx * 0.25));
+      document.getElementById('p2-svg-plunger-rod').setAttribute('x', (xPumpC - plungerW / 2).toFixed(1));
+      document.getElementById('p2-svg-plunger-rod').setAttribute('width', plungerW.toFixed(1));
+      document.getElementById('p2-svg-plunger-rod').setAttribute('y', (yHinge + 4).toFixed(1));
+      document.getElementById('p2-svg-plunger-rod').setAttribute('height', Math.max(10, yOilSmall - 16 - (yHinge + 4)).toFixed(1));
+
+      document.getElementById('p2-svg-small-piston').setAttribute('x', xPumpL.toFixed(1));
+      document.getElementById('p2-svg-small-piston').setAttribute('width', cPx.toFixed(1));
+      document.getElementById('p2-svg-small-piston').setAttribute('y', (yOilSmall - 16).toFixed(1));
+
+      // Load label text
+      document.getElementById('p2-svg-load-val').textContent =
+        v.bUnit === 'kN' ? `${p2Fmt(v.bRaw, 2)} kN` : `${p2Fmt(v.bRaw, 0)} N`;
+
+      // Lever handle & grip
+      const handleEnd = Math.min(570, Math.max(xPumpC + 26, xForce + 14));
+      document.getElementById('p2-svg-handle-bar').setAttribute('x', xHinge);
+      document.getElementById('p2-svg-handle-bar').setAttribute('width', (handleEnd - xHinge).toFixed(1));
+
+      const gripStart = Math.max(xHinge + 18, Math.min(522, xForce - 26));
+      const gX = gripStart;
+      const gripPath = `M ${gX},159 C ${gX},155 ${gX + 6},155 ${gX + 7},159 L ${gX + 50},159 C ${gX + 58},159 ${gX + 58},173 ${gX + 50},173 L ${gX + 43},173 C ${gX + 40},176 ${gX + 35},176 ${gX + 32},173 C ${gX + 29},176 ${gX + 24},176 ${gX + 21},173 C ${gX + 18},176 ${gX + 13},176 ${gX + 10},173 L ${gX + 7},173 C ${gX + 6},177 ${gX},177 ${gX},173 Z`;
+      document.getElementById('p2-svg-grip').setAttribute('d', gripPath);
+
+      // Dimension a label
+      const aText = `a = ${p2Fmt(v.aRaw, v.aUnit === 'm' ? 3 : v.aUnit === 'cm' ? 1 : 0)} ${v.aUnit}`;
+      document.getElementById('p2-svg-dim-a-lbl').textContent = aText;
+
+      // Dimension c arrows & label
+      const cText = `c = ${p2Fmt(v.cRaw, v.cUnit === 'm' ? 3 : v.cUnit === 'cm' ? 1 : 0)} ${v.cUnit}`;
+      document.getElementById('p2-svg-dim-c-l').setAttribute('x1', (xPumpL - 26).toFixed(1));
+      document.getElementById('p2-svg-dim-c-l').setAttribute('x2', (xPumpL - 3).toFixed(1));
+      document.getElementById('p2-svg-dim-c-r').setAttribute('x1', (xSmallOuterR + 18).toFixed(1));
+      document.getElementById('p2-svg-dim-c-r').setAttribute('x2', (xPumpR + 3).toFixed(1));
+      const cBgX = Math.min(548, xSmallOuterR + 21);
+      const cBgW = Math.max(72, cText.length * 6.5 + 12);
+      document.getElementById('p2-svg-dim-c-bg').setAttribute('x', cBgX.toFixed(1));
+      document.getElementById('p2-svg-dim-c-bg').setAttribute('width', cBgW.toFixed(1));
+      document.getElementById('p2-svg-dim-c-lbl').setAttribute('x', (cBgX + cBgW / 2).toFixed(1));
+      document.getElementById('p2-svg-dim-c-lbl').textContent = cText;
+
+      // Witness lines & labels for d and e
+      document.getElementById('p2-svg-wit-hinge').setAttribute('x1', xHinge);
+      document.getElementById('p2-svg-wit-hinge').setAttribute('x2', xHinge);
+      document.getElementById('p2-svg-wit-pump').setAttribute('x1', xPumpC);
+      document.getElementById('p2-svg-wit-pump').setAttribute('x2', xPumpC);
+
+      document.getElementById('p2-svg-dim-d-line').setAttribute('x1', xHinge + 2);
+      document.getElementById('p2-svg-dim-d-line').setAttribute('x2', xPumpC - 2);
+      document.getElementById('p2-svg-dim-d-lbl').setAttribute('x', ((xHinge + xPumpC) / 2).toFixed(1));
+      document.getElementById('p2-svg-dim-d-lbl').textContent = `d = ${p2Fmt(v.dRaw, v.dUnit === 'm' ? 3 : v.dUnit === 'cm' ? 1 : 0)} ${v.dUnit}`;
+
+      const dimELine = document.getElementById('p2-svg-dim-e-line');
+      const dimELbl = document.getElementById('p2-svg-dim-e-lbl');
+      if (ePx <= 0) {
+        dimELine.setAttribute('visibility', 'hidden');
+        dimELbl.setAttribute('visibility', 'hidden');
+      } else {
+        dimELine.setAttribute('visibility', 'visible');
+        dimELbl.setAttribute('visibility', 'visible');
+        dimELine.setAttribute('x1', xPumpC + 2);
+        dimELine.setAttribute('x2', xForce - 2);
+        dimELbl.setAttribute('x', ((xPumpC + xForce) / 2).toFixed(1));
+        dimELbl.textContent = `e = ${p2Fmt(v.eRaw, v.eUnit === 'm' ? 3 : v.eUnit === 'cm' ? 1 : 0)} ${v.eUnit}`;
+      }
+
+      // Force F arrow & badge
+      document.getElementById('p2-svg-f-wit').setAttribute('x1', xForce);
+      document.getElementById('p2-svg-f-wit').setAttribute('x2', xForce);
+      document.getElementById('p2-svg-f-arrow').setAttribute('x1', xForce);
+      document.getElementById('p2-svg-f-arrow').setAttribute('x2', xForce);
+      const fLabelText = `F = ${p2Fmt(v.fN, v.fN >= 1000 ? 1 : 2)} N`;
+      const fW = Math.max(102, fLabelText.length * 6.8 + 14);
+      const fX = Math.max(480, Math.min(626 - fW, xForce - fW / 2));
+      document.getElementById('p2-svg-f-bg').setAttribute('x', fX.toFixed(1));
+      document.getElementById('p2-svg-f-bg').setAttribute('width', fW.toFixed(1));
+      document.getElementById('p2-svg-f-lbl').setAttribute('x', (fX + fW / 2).toFixed(1));
+      document.getElementById('p2-svg-f-lbl').textContent = fLabelText;
+
+      // Pressure & plunger vectors
+      document.getElementById('p2-svg-p2-a1').setAttribute('x1', xPumpC);
+      document.getElementById('p2-svg-p2-a1').setAttribute('x2', xPumpC);
+      document.getElementById('p2-svg-p2-a1').setAttribute('y1', (yOilSmall + 22).toFixed(1));
+      document.getElementById('p2-svg-p2-a1').setAttribute('y2', (yOilSmall + 4).toFixed(1));
+
+      document.getElementById('p2-svg-fp-arrow').setAttribute('x1', xPumpC);
+      document.getElementById('p2-svg-fp-arrow').setAttribute('x2', xPumpC);
+      const fpTop = Math.max(yHinge + 6, yOilSmall - 42);
+      document.getElementById('p2-svg-fp-arrow').setAttribute('y1', (yOilSmall - 17).toFixed(1));
+      document.getElementById('p2-svg-fp-arrow').setAttribute('y2', fpTop.toFixed(1));
+
+      // Optional h marker
+      const hGroup = document.getElementById('p2-svg-h-group');
+      if (Math.abs(v.hM) < 0.00001) {
+        hGroup.setAttribute('visibility', 'hidden');
+      } else {
+        hGroup.setAttribute('visibility', 'visible');
+        const hX = Math.round((xBigR + xPumpL) / 2 + 12);
+        document.getElementById('p2-svg-h-ref1').setAttribute('y1', yOilBig);
+        document.getElementById('p2-svg-h-ref1').setAttribute('y2', yOilBig);
+        document.getElementById('p2-svg-h-ref2').setAttribute('x1', hX - 10);
+        document.getElementById('p2-svg-h-ref2').setAttribute('x2', xPumpL.toFixed(1));
+        document.getElementById('p2-svg-h-ref2').setAttribute('y1', yOilSmall.toFixed(1));
+        document.getElementById('p2-svg-h-ref2').setAttribute('y2', yOilSmall.toFixed(1));
+        document.getElementById('p2-svg-h-line').setAttribute('x1', hX);
+        document.getElementById('p2-svg-h-line').setAttribute('x2', hX);
+        document.getElementById('p2-svg-h-line').setAttribute('y1', Math.min(yOilBig, yOilSmall).toFixed(1));
+        document.getElementById('p2-svg-h-line').setAttribute('y2', Math.max(yOilBig, yOilSmall).toFixed(1));
+        const hMid = (yOilBig + yOilSmall) / 2;
+        document.getElementById('p2-svg-h-bg').setAttribute('x', hX - 38);
+        document.getElementById('p2-svg-h-bg').setAttribute('y', (hMid - 8).toFixed(1));
+        document.getElementById('p2-svg-h-lbl').setAttribute('x', hX);
+        document.getElementById('p2-svg-h-lbl').setAttribute('y', (hMid + 3).toFixed(1));
+        document.getElementById('p2-svg-h-lbl').textContent = `h=${p2Fmt(v.hRaw, 2)}${v.hUnit}`;
+      }
+
+      // Live status strip
+      document.getElementById('p2-svg-strip-text').textContent =
+        `p₁ = ${p2Fmt(v.p1, 2)} kPa  |  p₂ = ${p2Fmt(v.p2, 2)} kPa  |  Fₚ = ${p2Fmt(v.fpN, 2)} N  |  Rₕ = ${p2Fmt(v.rhN, 2)} N ↓`;
+    }
+
+    function solveP2() {
+      const aRaw = parseFloat(document.getElementById('p2-a').value);
+      const bRaw = parseFloat(document.getElementById('p2-b').value);
+      const cRaw = parseFloat(document.getElementById('p2-c').value);
+      const dRaw = parseFloat(document.getElementById('p2-d').value);
+      const eRaw = parseFloat(document.getElementById('p2-e').value);
+      const sg = parseFloat(document.getElementById('p2-sg').value);
+      const gammaW = parseFloat(document.getElementById('p2-gamma-w').value);
+      const hRaw = parseFloat(document.getElementById('p2-h').value);
+
+      const aUnit = document.getElementById('p2-unit-a').value;
+      const bUnit = document.getElementById('p2-unit-b').value;
+      const cUnit = document.getElementById('p2-unit-c').value;
+      const dUnit = document.getElementById('p2-unit-d').value;
+      const eUnit = document.getElementById('p2-unit-e').value;
+      const hUnit = document.getElementById('p2-unit-h').value;
+
+      const errEl = document.getElementById('p2-error');
+      const noteEl = document.getElementById('p2-note');
+      const stepsEl = document.getElementById('p2-steps-container');
+      const errors = [];
+
+      if (!Number.isFinite(aRaw) || aRaw <= 0) errors.push('Large piston diameter a must be greater than 0.');
+      if (!Number.isFinite(bRaw) || bRaw <= 0) errors.push('Supported load b must be greater than 0.');
+      if (!Number.isFinite(cRaw) || cRaw <= 0) errors.push('Small pump piston diameter c must be greater than 0.');
+      if (!Number.isFinite(dRaw) || dRaw <= 0) errors.push('Hinge-to-pump lever arm d must be greater than 0 (prevents division by zero).');
+      if (!Number.isFinite(eRaw) || eRaw < 0) errors.push('Lever extension e cannot be negative (use 0 if pushing directly above pump piston).');
+      if (!Number.isFinite(sg) || sg <= 0) errors.push('Specific gravity SG must be greater than 0.');
+      if (!Number.isFinite(gammaW) || gammaW <= 0) errors.push('Water unit weight γw must be greater than 0 kN/m³.');
+      if (!Number.isFinite(hRaw)) errors.push('Elevation difference h must be a valid number (default 0).');
+
+      const resetIds = [
+        'p2-out-F', 'p2-out-Fp', 'p2-out-p1',
+        'p2-tbl-gamma-oil', 'p2-tbl-a1', 'p2-tbl-a2', 'p2-tbl-p1',
+        'p2-tbl-p2', 'p2-tbl-fp', 'p2-tbl-rh', 'p2-tbl-ma', 'p2-tbl-f'
+      ];
+
+      // Convert to SI base units (m, kN)
+      const aM = aRaw * p2LenToM[aUnit];
+      const bKN = bRaw * p2ForceToKN[bUnit];
+      const cM = cRaw * p2LenToM[cUnit];
+      const dM = dRaw * p2LenToM[dUnit];
+      const eM = eRaw * p2LenToM[eUnit];
+      const hM = hRaw * p2LenToM[hUnit];
+
+      const gammaOil = sg * gammaW;
+      const a1 = (Math.PI / 4) * aM * aM;
+      const a2 = (Math.PI / 4) * cM * cM;
+      const p1 = errors.length === 0 ? bKN / a1 : NaN;
+      const hydroTerm = gammaOil * hM;
+      const p2 = p1 - hydroTerm;
+
+      if (errors.length === 0 && (!Number.isFinite(p2) || p2 <= 0)) {
+        errors.push(`Oil pressure at small piston p₂ = ${p2Fmt(p2, 2)} kPa must remain positive (> 0). Reduce elevation difference h or increase load b.`);
+      }
+
+      if (errors.length > 0) {
+        errEl.textContent = errors.join(' ');
+        errEl.hidden = false;
+        noteEl.hidden = true;
+        stepsEl.innerHTML = '<div class="step-block"><p class="calc-line">Please fix the input values above to view live step-by-step calculations.</p></div>';
+        resetIds.forEach((id) => { document.getElementById(id).textContent = '—'; });
+        document.getElementById('p2-out-F-sub').textContent = 'Awaiting valid inputs';
+        document.getElementById('p2-out-Fp-sub').textContent = 'Awaiting valid inputs';
+        document.getElementById('p2-out-p1-sub').textContent = 'Awaiting valid inputs';
+        document.getElementById('p2-ma-badge').innerHTML = 'Total MA: <strong>—</strong>';
+        p2State.latest = null;
+        return;
+      }
+
+      errEl.hidden = true;
+
+      // Exact internal calculations
+      const fpKN = p2 * a2;
+      const fpN = fpKN * 1000;
+      const totalArmM = dM + eM;
+      const fKN = (fpKN * dM) / totalArmM;
+      const fN = fKN * 1000;
+      const rhKN = fpKN - fKN;
+      const rhN = rhKN * 1000;
+
+      const maHyd = bKN / fpKN;
+      const maLever = totalArmM / dM;
+      const maTotal = bKN / fKN;
+
+      // Contextual note
+      if (Math.abs(hM) < 0.00001 && cM <= aM) {
+        noteEl.hidden = true;
+      } else {
+        const notes = [];
+        if (cM > aM) notes.push('Note: Small piston diameter c exceeds lifting diameter a, so hydraulic multiplication is less than 1.');
+        if (Math.abs(hM) >= 0.00001) {
+          notes.push(`Hydrostatic adjustment applied: γ_oil · h = ${p2Fmt(hydroTerm, 4)} kPa (${hM > 0 ? 'reduces' : 'increases'} required pump pressure p₂).`);
+        }
+        noteEl.textContent = notes.join(' ');
+        noteEl.hidden = false;
+      }
+
+      p2State.latest = {
+        aRaw, aUnit, aM, bRaw, bUnit, bKN, bN: bKN * 1000,
+        cRaw, cUnit, cM, dRaw, dUnit, dM, eRaw, eUnit, eM,
+        hRaw, hUnit, hM, sg, gammaW, gammaOil,
+        a1, a2, p1, p2, hydroTerm, fpKN, fpN, fKN, fN, rhKN, rhN,
+        totalArmM, maHyd, maLever, maTotal
+      };
+
+      const isEqualElev = Math.abs(hM) < 0.00001;
+      const p2EqText = isEqualElev
+        ? `p<sub>2</sub> = p<sub>1</sub> &minus; &gamma;<sub>oil</sub> &middot; h = ${p2Fmt(p1, 3)} &minus; (${p2Fmt(gammaOil, 4)})(0) = <strong>${p2Fmt(p2, 3)} kPa</strong>`
+        : `p<sub>2</sub> = p<sub>1</sub> &minus; &gamma;<sub>oil</sub> &middot; h = ${p2Fmt(p1, 3)} &minus; (${p2Fmt(gammaOil, 4)})(${p2Fmt(hM, 4)}) = <strong>${p2Fmt(p2, 3)} kPa</strong>`;
+
+      const fpShortcutLine = isEqualElev
+        ? `<div class="calc-line"><em>Direct check (equal elevation):</em> F<sub>p</sub> = b &middot; (c / a)&sup2; = (${p2Fmt(bKN, 3)})(${p2Fmt(cM, 4)} / ${p2Fmt(aM, 4)})&sup2; = <strong>${p2Fmt(fpKN, 5)} kN = ${p2Fmt(fpN, 2)} N</strong></div>`
+        : '';
+
+      // Populate step-by-step calculations
+      stepsEl.innerHTML = `
+        <div class="step-block">
+          <div class="step-head">
+            <div class="step-title"><span class="step-num">STEP 1</span>Unit Conversion to Base SI (m, kN) &amp; Oil Specific Weight</div>
+          </div>
+          <div class="calc-line">a = ${p2Fmt(aRaw, aUnit === 'm' ? 4 : 2)} ${aUnit} = <strong>${p2Fmt(aM, 4)} m</strong> &nbsp;|&nbsp; c = ${p2Fmt(cRaw, cUnit === 'm' ? 4 : 2)} ${cUnit} = <strong>${p2Fmt(cM, 4)} m</strong> &nbsp;|&nbsp; b = <strong>${p2Fmt(bKN, 3)} kN</strong> (${p2Fmt(bKN * 1000, 1)} N)</div>
+          <div class="calc-line">d = ${p2Fmt(dRaw, dUnit === 'm' ? 4 : 2)} ${dUnit} = <strong>${p2Fmt(dM, 4)} m</strong> &nbsp;|&nbsp; e = ${p2Fmt(eRaw, eUnit === 'm' ? 4 : 2)} ${eUnit} = <strong>${p2Fmt(eM, 4)} m</strong> &nbsp;|&nbsp; d + e = <strong>${p2Fmt(totalArmM, 4)} m</strong></div>
+          <div class="calc-line">&gamma;<sub>oil</sub> = SG &middot; &gamma;<sub>w</sub> = (${p2Fmt(sg, 2)})(${p2Fmt(gammaW, 2)} kN/m&sup3;) = <strong>${p2Fmt(gammaOil, 4)} kN/m&sup3;</strong></div>
+        </div>
+
+        <div class="step-block">
+          <div class="step-head">
+            <div class="step-title"><span class="step-num">STEP 2</span>Cross-Sectional Areas of Lifting &amp; Pump Pistons (A<sub>1</sub>, A<sub>2</sub>)</div>
+          </div>
+          <div class="calc-line">A<sub>1</sub> = (&pi;/4) &middot; a&sup2; = (&pi;/4)(${p2Fmt(aM, 4)})&sup2; = <strong>${p2FmtSciOrFixed(a1)} m&sup2;</strong> &nbsp;(${p2Fmt(a1 * 1e6, 2)} mm&sup2;)</div>
+          <div class="calc-line">A<sub>2</sub> = (&pi;/4) &middot; c&sup2; = (&pi;/4)(${p2Fmt(cM, 4)})&sup2; = <strong>${p2FmtSciOrFixed(a2)} m&sup2;</strong> &nbsp;(${p2Fmt(a2 * 1e6, 2)} mm&sup2;)</div>
+        </div>
+
+        <div class="step-block">
+          <div class="step-head">
+            <div class="step-title"><span class="step-num">STEP 3</span>Hydraulic Oil Pressure Beneath Large Lifting Piston (p<sub>1</sub>)</div>
+          </div>
+          <div class="calc-line">p<sub>1</sub> = b / A<sub>1</sub> = ${p2Fmt(bKN, 3)} kN / ${p2FmtSciOrFixed(a1)} m&sup2; = <strong>${p2Fmt(p1, 3)} kPa</strong> &nbsp;(${p2Fmt(p1 / 1000, 4)} MPa)</div>
+        </div>
+
+        <div class="step-block">
+          <div class="step-head">
+            <div class="step-title"><span class="step-num">STEP 4</span>Oil Pressure Beneath Small Pump Piston (p<sub>2</sub>)</div>
+            <span class="status-pill ${isEqualElev ? 'status-safe' : 'status-info'}">${isEqualElev ? 'Equal Elevation (Pascal&rsquo;s Law)' : 'Hydrostatic Adjusted'}</span>
+          </div>
+          <div class="calc-line">${p2EqText}</div>
+          <p class="step-note">${isEqualElev ? 'Since no vertical elevation difference h is specified in the problem statement, both oil surfaces are taken at the same level (h = 0), so p₁ = p₂ and SG does not alter F.' : `Because h = z₂ − z₁ = ${p2Fmt(hM, 4)} m, the oil column contributes γ_oil · h = ${p2Fmt(hydroTerm, 4)} kPa between cylinders.`}</p>
+        </div>
+
+        <div class="step-block">
+          <div class="step-head">
+            <div class="step-title"><span class="step-num">STEP 5</span>Required Force at the Small Pump Piston (F<sub>p</sub>)</div>
+          </div>
+          <div class="calc-line">F<sub>p</sub> = p<sub>2</sub> &middot; A<sub>2</sub> = (${p2Fmt(p2, 3)} kPa)(${p2FmtSciOrFixed(a2)} m&sup2;) = <strong>${p2Fmt(fpKN, 5)} kN = ${p2Fmt(fpN, 2)} N</strong></div>
+          ${fpShortcutLine}
+        </div>
+
+        <div class="step-block">
+          <div class="step-head">
+            <div class="step-title"><span class="step-num">STEP 6</span>Moment Equilibrium About Hinge Pin (F) &amp; Verification</div>
+          </div>
+          <div class="calc-line">&Sigma;M<sub>Hinge</sub> = 0 &nbsp;(CCW+): &nbsp;F<sub>p</sub>(d) &minus; F(d + e) = 0 &nbsp;&rArr;&nbsp; F = [ F<sub>p</sub> &middot; d ] / (d + e)</div>
+          <div class="calc-line">F = (${p2Fmt(fpN, 2)} N)(${p2Fmt(dM, 4)} m) / (${p2Fmt(totalArmM, 4)} m) = <strong>${p2Fmt(fN, 4)} N &approx; ${p2Fmt(fN, 2)} N</strong> &nbsp;(${p2Fmt(fKN, 5)} kN)</div>
+          <div class="calc-line">&Sigma;F<sub>y</sub> = 0 (hinge reaction on lever): &nbsp;R<sub>H</sub> = F<sub>p</sub> &minus; F = ${p2Fmt(fpN, 2)} &minus; ${p2Fmt(fN, 2)} = <strong>${p2Fmt(rhN, 2)} N &darr;</strong></div>
+          <div class="calc-line"><em>Mechanical Advantage check:</em> MA<sub>hyd</sub> = ${p2Fmt(maHyd, 2)} &times; MA<sub>lever</sub> = ${p2Fmt(maLever, 2)} = <strong>${p2Fmt(maTotal, 2)}&times;</strong> &nbsp;&rArr;&nbsp; b / MA = ${p2Fmt(bKN * 1000, 1)} / ${p2Fmt(maTotal, 2)} = <strong>${p2Fmt(fN, 2)} N</strong></div>
+        </div>
+      `;
+
+      // Update Boxed Final Answers
+      document.getElementById('p2-out-F').textContent = `${p2Fmt(fN, 2)} N`;
+      document.getElementById('p2-out-F-sub').textContent = `${p2Fmt(fKN, 5)} kN downward • Exact: ${p2Fmt(fN, 4)} N`;
+
+      document.getElementById('p2-out-Fp').textContent = `${p2Fmt(fpN, 2)} N`;
+      document.getElementById('p2-out-Fp-sub').textContent = `${p2Fmt(fpKN, 5)} kN • MA_hyd = ${p2Fmt(maHyd, 2)}×`;
+
+      document.getElementById('p2-out-p1').textContent = `${p2Fmt(p1, 2)} kPa`;
+      document.getElementById('p2-out-p1-sub').textContent = `${p2Fmt(p1 / 1000, 4)} MPa • ${isEqualElev ? 'p₂ = p₁' : `p₂ = ${p2Fmt(p2, 2)} kPa`}`;
+
+      // Update Summary Table
+      document.getElementById('p2-tbl-gamma-oil').textContent = p2Fmt(gammaOil, 4);
+      document.getElementById('p2-tbl-a1').textContent = p2FmtSciOrFixed(a1);
+      document.getElementById('p2-tbl-a2').textContent = p2FmtSciOrFixed(a2);
+      document.getElementById('p2-tbl-p1').textContent = p2Fmt(p1, 3);
+      document.getElementById('p2-tbl-p2').textContent = p2Fmt(p2, 3);
+      document.getElementById('p2-tbl-fp').textContent = `${p2Fmt(fpN, 2)} N (${p2Fmt(fpKN, 5)} kN)`;
+      document.getElementById('p2-tbl-rh').textContent = `${p2Fmt(rhN, 2)} N`;
+      document.getElementById('p2-tbl-ma').textContent = `${p2Fmt(maHyd, 2)} × ${p2Fmt(maLever, 2)} = ${p2Fmt(maTotal, 2)}`;
+      document.getElementById('p2-tbl-f').textContent = `${p2Fmt(fN, 2)} N (${p2Fmt(fKN, 5)} kN)`;
+
+      document.getElementById('p2-ma-badge').innerHTML = `Total MA: <strong>${p2Fmt(maTotal, 2)}&times;</strong>`;
+
+      p2UpdateSVG(p2State.latest);
+    }
+
+    // Wire live input & unit selector listeners
+    ['p2-a', 'p2-b', 'p2-c', 'p2-d', 'p2-e', 'p2-sg', 'p2-gamma-w', 'p2-h'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', solveP2);
+    });
+    ['p2-unit-a', 'p2-unit-b', 'p2-unit-c', 'p2-unit-d', 'p2-unit-e', 'p2-unit-h'].forEach((id) => {
+      document.getElementById(id).addEventListener('change', solveP2);
+    });
+
+    // Reset button
+    document.getElementById('p2-reset-btn').addEventListener('click', () => {
+      document.getElementById('p2-a').value = '120';
+      document.getElementById('p2-unit-a').value = 'mm';
+      document.getElementById('p2-b').value = '12';
+      document.getElementById('p2-unit-b').value = 'kN';
+      document.getElementById('p2-c').value = '30';
+      document.getElementById('p2-unit-c').value = 'mm';
+      document.getElementById('p2-d').value = '60';
+      document.getElementById('p2-unit-d').value = 'mm';
+      document.getElementById('p2-e').value = '300';
+      document.getElementById('p2-unit-e').value = 'mm';
+      document.getElementById('p2-sg').value = '0.82';
+      document.getElementById('p2-gamma-w').value = '9.81';
+      document.getElementById('p2-h').value = '0';
+      document.getElementById('p2-unit-h').value = 'm';
+      solveP2();
+    });
+
+    // Force & pressure vector overlay toggle
+    document.getElementById('p2-toggle-forces').addEventListener('change', (evt) => {
+      document.getElementById('p2-svg-forces-group').setAttribute('visibility', evt.target.checked ? 'visible' : 'hidden');
+    });
+
+    // Click / focus inspector
+    const inspectorEl = document.getElementById('p2-inspector');
+    document.querySelectorAll('[data-inspect]').forEach((el) => {
+      const inspect = () => {
+        const v = p2State.latest;
+        if (!v) return;
+        const key = el.getAttribute('data-inspect');
+        const info = {
+          load: `<strong>Load b:</strong> ${p2Fmt(v.bKN, 3)} kN (${p2Fmt(v.bN, 1)} N) resting on the large lifting piston.`,
+          bigpiston: `<strong>Large Piston (a):</strong> Dia. = ${p2Fmt(v.aM, 4)} m, Area A₁ = ${p2FmtSciOrFixed(v.a1)} m², Pressure p₁ = ${p2Fmt(v.p1, 3)} kPa.`,
+          oil: `<strong>Hydraulic Oil:</strong> SG = ${p2Fmt(v.sg, 2)}, γ_oil = ${p2Fmt(v.gammaOil, 4)} kN/m³, elevation diff. h = ${p2Fmt(v.hM, 4)} m.`,
+          smallpiston: `<strong>Small Piston (c):</strong> Dia. = ${p2Fmt(v.cM, 4)} m, Area A₂ = ${p2FmtSciOrFixed(v.a2)} m², Force Fₚ = ${p2Fmt(v.fpN, 2)} N ↑.`,
+          hinge: `<strong>Hinge Pin:</strong> Fixed pivot where ΣM = 0 is summed. Reaction on lever Rₕ = ${p2Fmt(v.rhN, 2)} N ↓.`,
+          lever: `<strong>Lever Handle:</strong> Short arm d = ${p2Fmt(v.dM, 4)} m, extension e = ${p2Fmt(v.eM, 4)} m, total = ${p2Fmt(v.totalArmM, 4)} m (MA_lever = ${p2Fmt(v.maLever, 2)}×).`,
+          forceF: `<strong>Applied Force F:</strong> ${p2Fmt(v.fN, 2)} N (${p2Fmt(v.fKN, 5)} kN) downward at grip to hold load b in equilibrium.`
+        };
+        if (info[key]) inspectorEl.innerHTML = info[key];
+      };
+      el.addEventListener('click', inspect);
+      el.addEventListener('focus', inspect);
+      el.addEventListener('keydown', (evt) => {
+        if (evt.key === 'Enter' || evt.key === ' ') {
+          evt.preventDefault();
+          inspect();
+        }
+      });
+    });
+
+    // Print / Save PDF
+    document.getElementById('p2-print-btn').addEventListener('click', () => window.print());
+
+    // Initial calculation on load
+    solveP2();
+  </script>
+
+</body>
+</html>
