@@ -38,7 +38,6 @@
       flex-direction: column;
     }
 
-    /* ===== TOP NAVY BAR ===== */
     .topbar {
       background-color: var(--navy);
       color: #ffffff;
@@ -116,7 +115,6 @@
       outline: none;
     }
 
-    /* ===== MAIN CONTAINER ===== */
     .container {
       width: 100%;
       max-width: 1180px;
@@ -136,7 +134,6 @@
       box-shadow: 0 2px 10px rgba(8, 21, 41, 0.05);
     }
 
-    /* ===== HERO / HOME SECTION ===== */
     .hero-card {
       display: flex;
       justify-content: space-between;
@@ -233,7 +230,6 @@
       letter-spacing: 0.04em;
     }
 
-    /* ===== SUBJECTS SECTION ===== */
     .subject-card {
       border-left: 5px solid var(--yellow);
     }
@@ -276,7 +272,6 @@
       white-space: nowrap;
     }
 
-    /* ===== PROBLEM SOLVER CARDS ===== */
     .problem-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -414,7 +409,6 @@
       padding: 0 20px 30px;
     }
 
-    /* ===== RESPONSIVE ===== */
     @media (max-width: 960px) {
       .problem-grid { grid-template-columns: repeat(2, 1fr); }
     }
@@ -449,7 +443,6 @@
 
   <main class="container">
 
-    <!-- ==================== HOME / OVERVIEW ==================== -->
     <section class="card hero-card" id="home">
       <div class="hero-copy">
         <span class="section-tag">BSCE-3105 &bull; CE 410</span>
@@ -476,7 +469,6 @@
       </div>
     </section>
 
-    <!-- ==================== SUBJECTS / SOLVER CARDS ==================== -->
     <section class="card subject-card" id="subjects">
       <div class="subject-header">
         <div>
@@ -487,7 +479,6 @@
       </div>
 
       <div class="problem-grid">
-        <!-- PROBLEM P1 -->
         <article class="problem-card published">
           <div class="card-top">
             <span class="id-badge">P1</span>
@@ -500,7 +491,7 @@
           <a href="3105-gravity-dam-p1-macatangay.html" class="card-btn">Open P1 Solver</a>
         </article>
 
-        <!-- PROBLEM P2 -->
+        <!-- CHANGE BOTH P2 FILENAMES BELOW IF YOUR UPLOADED FILE IS NAMED DIFFERENTLY -->
         <article class="problem-card published">
           <div class="card-top">
             <span class="id-badge">P2</span>
@@ -513,7 +504,6 @@
           <a href="3105-hydraulic-jack-p2-macatangay.html" class="card-btn">Open P2 Solver</a>
         </article>
 
-        <!-- PROBLEM P3 -->
         <article class="problem-card">
           <div class="card-top">
             <span class="id-badge">P3</span>
